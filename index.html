@@ -1,0 +1,365 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Felix Sun — Automation & Controls</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--ink:#19392e;--paper:#f8f6ee;--rule:#bdc6bb;--quiet:#4d6359;--field:#e1e8dd;--serif:Georgia,'Times New Roman','SimSun',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Segoe UI',Arial,'Microsoft YaHei',sans-serif}body:after{content:'';pointer-events:none;position:fixed;inset:0;opacity:.055;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.9' d='M0 0h160v160H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+main,header,footer{width:min(90%,1460px);margin:auto}
+header,nav,.brand,.links,footer,figcaption,.strip,.row,summary,.floor{display:flex;align-items:center}header,footer,figcaption,.strip,summary{justify-content:space-between}header{height:85px;border-bottom:1px solid var(--ink)}nav,.links{gap:clamp(20px,3vw,50px)}.brand{gap:12px;font:italic 24px var(--serif);letter-spacing:-1px}.brand svg{width:42px}a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:none;cursor:pointer;padding:0}nav,footer,.links{font-size:15px;font-weight:500}nav a:hover,button:hover,footer a:hover{color:#8a5439}#lang{border-left:1px solid var(--rule);padding-left:22px}a:focus-visible,button:focus-visible{outline:2px solid #95623b;outline-offset:4px}
+.hero{display:grid;grid-template-columns:46fr 54fr;gap:3%;padding:clamp(25px,3vw,54px) 0;border-bottom:1px solid}
+.copy{display:flex;flex-direction:column;justify-content:space-between;padding:12px 0 5px}.small,.number,svg text{font:12px/1.5 Consolas,monospace;letter-spacing:.052em;color:var(--quiet)}.eyebrow{display:flex;align-items:center;gap:12px}.eyebrow:before{content:'';width:7px;height:7px;border-radius:100%;background:#557c59}.name{padding:48px 0}h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}h1{font-size:clamp(74px,8.75vw,145px);letter-spacing:-.075em;line-height:1;margin-left:-.03em}h1 em{letter-spacing:-.085em}p{color:var(--quiet);margin:0}#intro{font:clamp(21px,1.85vw,32px)/1.4 var(--serif);letter-spacing:-.024em;max-width:29ch;margin:28px 0 35px;color:#344f42}.links a, .under{border-bottom:1px solid;padding-bottom:4px}.links a:hover,.under:hover{border-bottom-color:transparent}.links b{padding-left:12px;font-weight:400}.strip{max-width:375px;gap:16px;justify-content:start}.strip span+span:before{content:'✳';margin-right:16px}
+figure{margin:0;position:relative;background:var(--field);padding:20px 24px 15px;border:1px solid #cbd6c9;overflow:hidden}.row{gap:10px;justify-content:space-between}#art{width:100%;height:clamp(405px,52vh,650px);display:block}svg text{fill:var(--quiet)}.floor{position:absolute;right:6%;top:50%;transform:translateY(-50%);flex-direction:column;gap:11px}.key{border-radius:50%;border:1px solid #7b9482;width:42px;height:42px;font:italic 22px var(--serif);transition:.28s}.key:hover{background:#f8f6ee88}.key.on{background:var(--ink);color:var(--paper);outline:1px solid var(--ink);outline-offset:2px}.floor .small{margin-bottom:4px}figcaption{border-top:1px solid #a9bbae;padding-top:12px;font:italic 17px var(--serif)}#mode{display:flex;align-items:center;gap:8px;font:13px 'Segoe UI',sans-serif}#mode:before{content:'+';font-size:19px}.eng #mode:before{content:'−'}.diag{display:none}.eng .diag{display:block}.eng .normal{display:none}.eng #car{opacity:.64}.eng .lit polygon{fill:#fbda86}.eng .lit{filter:drop-shadow(0 0 3px #c98)}
+section:not(.hero){padding:48px 0 65px}h2{font-size:clamp(42px,4.5vw,72px);letter-spacing:-.055em;line-height:1.1;margin-bottom:30px}details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule)}summary{cursor:pointer;padding:25px 0;list-style:none;gap:25px}summary::-webkit-details-marker{display:none}h3{font-size:clamp(24px,2.4vw,40px);letter-spacing:-.04em;flex:1}summary:after{content:'+';font:28px var(--serif)}details[open] summary:after{content:'−'}.detail{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:0 5% 35px 45px}.detail p{max-width:58ch}.detail .under{margin-top:18px;display:inline-block}.inset{padding:20px 24px;background:#e9ebe0}#slots{display:flex;gap:7px;margin:14px 0}#slots span{border:1px solid #87988a;height:47px;flex:1;display:grid;place-items:center}.taken:before{content:'';background:var(--ink);width:22px;height:36px;border-radius:6px;box-shadow:inset 0 9px #61776d,inset 0 -9px #61776d}#about{display:grid;grid-template-columns:40% 60%;border-top:1px solid}#about p{font:23px/1.5 var(--serif);max-width:50ch}footer{border-top:1px solid;padding:25px 0 38px;gap:16px;flex-wrap:wrap}
+:lang(zh) #intro,:lang(zh) #about p{font-family:'Microsoft YaHei',sans-serif;font-size:19px;line-height:1.9}:lang(zh) h2,:lang(zh) h3{letter-spacing:0}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:24px}.copy{padding:0}.name{padding:35px 0}.strip{display:none}#art{height:auto}.detail,#about{grid-template-columns:1fr;gap:25px}.detail{padding:0 0 30px}.brand{font-size:0;gap:0}nav{gap:16px;font-size:14px}header{height:70px}#lang{padding-left:12px}#intro{margin:20px 0 26px}.name{padding-bottom:8px}summary .small{display:none}summary{gap:14px}figure{padding:14px 12px}.floor{right:4%;gap:8px}.key{width:34px;height:34px;font-size:18px}.floor .small{font-size:10px}figcaption{font-size:15px}#mode{font-size:12px}#about h2{margin:0}.row.small{font-size:10px}footer{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Edition 03 */
+html{--paper:#f5f4ef;--ink:#101010;--rule:#101010;--quiet:#191919;--blue:#193bf1;--acid:#edff38;--serif:Arial,'Microsoft Yahei',sans-serif}
+body{font-family:Arial,'Microsoft Yahei',sans-serif}body:after{opacity:.09}
+header,main,footer{width:min(100%,1800px)}
+header{height:70px;padding:0 3.5%;border-bottom:3px solid;position:relative}.brand{font:900 23px 'Arial Black',Arial,sans-serif;letter-spacing:-1.5px;text-transform:uppercase;gap:9px}.brand svg{width:37px;stroke-width:3}
+nav,.links,footer{font:700 14px Arial,sans-serif;text-transform:uppercase;letter-spacing:-.03em}
+nav a:hover,button:hover,footer a:hover{color:var(--blue)}
+.hero{grid-template-columns:50% 50%;padding:0;gap:0;border-bottom:3px solid}
+.copy{padding:2.4vw 3.5vw 2vw;min-width:0}
+.small,.number,svg text{font:bold 12px/1.35 Consolas,monospace;letter-spacing:.05em;text-transform:uppercase}
+.eyebrow:before{width:11px;height:11px;border-radius:0;background:var(--ink)}
+.name{padding:2.5vw 0 2vw}h1{font:normal min(15.8vw,282px)/.83 Impact,'Arial Black',sans-serif;letter-spacing:-.018em;text-transform:uppercase;margin-left:-.025em}
+h1 em{display:flex;align-items:center;letter-spacing:inherit;font-style:normal;gap:.058em}
+.star{width:.65em;height:.65em;fill:var(--blue);transition:none}
+
+#intro{font:500 clamp(17px,1.44vw,26px)/1.28 Arial,sans-serif;max-width:36ch;color:var(--ink);letter-spacing:-.035em;margin:2vw 0}
+.links{gap:12px}.links a,.under{padding:13px 17px;border:2px solid var(--ink);font-weight:bold;transition:.18s}.links a:first-child,.under{background:var(--ink);color:var(--paper)}.links a:hover,.under:hover{background:var(--acid);color:black;border-color:black;box-shadow:4px 4px black;transform:translate(-2px,-2px)}
+.strip{max-width:none;justify-content:space-between}.strip span+span:before{content:''}
+figure{background:var(--blue);color:white;border:none;border-left:3px solid black;padding:2.4vw 2.4vw 1.6vw;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+figure:before{position:absolute;content:'';inset:12% 0;background:radial-gradient(circle,#ffffff47 .85px,transparent 1px) 0 0/12px 12px;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 80%,transparent)}
+figure .small,figure button{color:white}#art{height:clamp(450px,44vw,765px);margin:12px 0;transform:translateX(-3%)}#art text{fill:white;font-size:15px}#art>path{stroke:#fff}#art polygon{stroke:#080d24;stroke-width:1.25}#status{color:var(--acid)}
+.floor{right:5%;gap:0;background:var(--blue)}.key{width:clamp(44px,4.6vw,82px);height:clamp(44px,4.6vw,82px);font:normal clamp(26px,2.7vw,53px) Impact,sans-serif;border-radius:0;border:1.5px solid white}.key+.key{border-top:0}.key.on,.key:hover{background:var(--acid);color:black;outline:none}.key:hover:not(.on){background:white}.floor .small{margin-bottom:8px}figcaption{border-top:1px solid white;font:700 17px Arial,sans-serif;letter-spacing:-.04em}#mode{font:bold 13px Arial,sans-serif}#mode:hover,#mode[aria-pressed=true]{color:var(--acid)}
+section:not(.hero){padding:0 3.5% 55px}
+h2,h3{font-weight:900;letter-spacing:-.065em}h2 em{font-style:normal}
+#projects h2{display:flex;gap:.16em;align-items:center;margin:0 -3.77% 10px;background:var(--ink);color:var(--paper);font:normal min(7.5vw,135px)/1 Impact,'Arial Black',sans-serif;text-transform:uppercase;padding:2vw 3.5%;letter-spacing:-.025em}
+#projects h2:after{content:'↘';margin-left:auto;font:normal .95em/1 Arial;color:var(--acid)}
+details{border-top:2px solid}details:first-of-type{border:0}summary:hover{color:var(--blue)}summary:after{font:bold 35px Arial}.detail p{font-size:18px;letter-spacing:-.02em}.inset{background:var(--acid);border:2px solid;box-shadow:5px 5px black}.inset em{font:bold 14px Consolas,monospace;text-transform:uppercase;display:block;margin-bottom:8px}
+#slots span{border:2px solid}#about{border-top:3px solid;padding-top:45px}#about p{font:bold clamp(22px,2.3vw,40px)/1.18 Arial,sans-serif;letter-spacing:-.045em}footer{padding:26px 3.5%;border-top:3px solid}
+:lang(zh) #intro{font-size:clamp(16px,1.4vw,24px);line-height:1.55;letter-spacing:0}
+@media(max-width:900px){.strip{display:flex;font-size:10px}.links{font-size:12px}.links a{padding:11px}.links b{padding-left:4px}#art{height:auto}figure{padding:20px 15px}.floor{right:3%}.key{width:35px;height:35px;font-size:22px}figcaption{font-size:14px}#mode{font-size:11px}.brand{font-size:18px}nav{font-size:12px}}
+@media(max-width:740px){.hero{display:block}.copy{padding:22px 5%}.strip{display:none}header{height:58px}.brand{font-size:0}nav{gap:19px}.name{padding:24px 0 6px}h1{font-size:30vw}#intro{margin:24px 0;max-width:34ch}.links{font-size:14px}figure{border:0;border-top:3px solid;padding:20px 5%}#art{max-height:490px}.floor{right:4%}#projects h2{font-size:12vw;padding:24px 5%}.detail{padding:0 3px 32px}.detail p{font-size:16px}footer{font-size:12px}#about{padding-top:28px}}
+#machine{position:relative}#art{transform:none;height:clamp(365px,39vw,680px)}.floor{right:0}.rack{position:absolute;left:0;top:31%;width:17%;text-align:center;color:white;font:bold 11px Consolas,monospace;letter-spacing:.05em}.digit{display:block;width:clamp(44px,5vw,80px);margin:6px auto 16px;background:#0a1030;padding:8px;border:1px solid #94a1ff}.seg{stroke:#282f49;stroke-width:5;stroke-linecap:square}.seg.active{stroke:var(--acid);filter:drop-shadow(0 0 3px #edff3880)}.waves{display:block;width:70%;margin:6px auto 0;fill:none;stroke:#fff;stroke-width:2.7}.waves path{opacity:.3}.ring .waves path{animation:wave .72s infinite}.ring .waves path:nth-of-type(2){animation-delay:.12s}.ring .waves path:nth-of-type(3){animation-delay:.24s}
+@keyframes wave{0%,100%{opacity:.25}45%{opacity:1;stroke:#edff38}}
+#lab .led{stroke:white;stroke-width:1.6;fill:#142098}.led.live{fill:var(--light)!important;filter:drop-shadow(0 0 6px var(--light));animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{50%{filter:drop-shadow(0 0 12px var(--light)) brightness(1.28)}}
+#lab .rail{display:flex;gap:8px;align-items:stretch;margin-bottom:14px}
+.rail button,#fault{border:1px solid white;padding:10px;font:bold 12px Arial,sans-serif;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:7px}
+#stop{background:#ff432b;color:#100909;border:2px solid #101010;box-shadow:2px 2px black;flex:1}#stop:before{content:'';width:9px;height:9px;background:currentColor}#stop:active{transform:translate(2px,2px);box-shadow:none}#reset{flex:.8}#reset:hover,#fault:hover{background:#fff;color:black}#lab.alarm #status{color:#fff;background:#aa1809;padding:1px 5px}#lab.alarm #reset{color:black;background:var(--acid)}.alarm #car{opacity:1}.alarm .seg.active{stroke:#ff523a}.alarm #beacon{animation:siren 1s infinite;fill:#ff381a}#beacon{fill:#531923;stroke:#171717;stroke-width:2}
+@keyframes siren{50%{fill:#ff9884;filter:drop-shadow(0 0 10px #ff4422)}}
+#lab.eng #car{opacity:1}.panel{margin-top:12px;border-top:1px solid white;padding-top:12px;font:12px/1.55 Consolas,monospace}.signals{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}.panel p{color:white;margin:8px 0 12px}#fault[aria-pressed=true]{background:var(--acid);color:black}.key:disabled{cursor:default}.alarm .key{opacity:.55}#lab{align-self:stretch}#lab .row.small{min-height:20px}.eng .diag{display:block}
+@media(max-width:900px){#art{height:auto}.floor{right:-2%}.rack{font-size:9px}.rail button{font-size:10px;padding:9px 5px}#lab .row.small{font-size:10px}.digit{margin:5px auto 9px;width:37px;padding:6px}}
+@media(prefers-reduced-motion:reduce){.live,.ring .waves path,#lab #beacon{animation:none!important}.ring .waves path{opacity:1;stroke:yellow}}
+#audioBtn{display:block;margin:0 auto;width:100%;min-height:44px;color:white;font:inherit;touch-action:manipulation}#audioBtn:hover,#audioBtn[aria-pressed=true]{color:var(--acid)}#audioBtn .waves{width:clamp(42px,70%,62px);margin:3px auto;stroke:currentColor}#audioBtn[aria-pressed=true] line{display:none}#audioBtn:hover .waves{transform:scale(1.05)}#art .pointer{opacity:0;fill:var(--acid);stroke:none}#art .pointer.active{opacity:1}#art .floorlabel.active{fill:var(--acid);font-weight:bold}#art .floorlabel{font-size:18px}
+#parking{scroll-margin-top:10px}#lot{background:var(--blue);border:3px solid black;margin:20px 0 38px;color:white;padding:clamp(12px,2vw,28px)}#lot .small{color:white}#spaces{color:var(--acid);font-size:16px}#yard{display:block;width:100%;max-width:910px;margin:0 auto}#yard text{font:bold 22px Consolas,monospace;fill:white}.parkintro{max-width:78ch}.parkbar{display:flex;align-items:center;gap:10px;border-top:1px solid;padding-top:16px;flex-wrap:wrap}.parkbar button{background:var(--acid);color:black;padding:13px 20px;border:2px solid black;box-shadow:3px 3px #111;font:bold 15px Arial;text-transform:uppercase}.parkbar #leave{background:white}.parkbar button:disabled{opacity:.55;cursor:default;box-shadow:none}.parkbar button:enabled:hover{transform:translate(-1px,-2px)}#parkstate{margin-left:auto}#parklink{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:740px){#parkstate{width:100%;margin:7px 0 0}.parkbar button{flex:1;padding:11px 4px;font-size:12px}#lot .small{font-size:11px}}
+#lot .console{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,25%);align-items:center;gap:2%;margin:20px 0}
+#hmi{background:#101119;color:white;font:13px/1.35 Consolas,monospace;padding:16px;box-shadow:4px 4px #0c1d8b}
+#hmi .row{padding:5px 0;border-bottom:1px solid #383941}#hmi strong{color:#edff38}#hmi h4{margin:0 0 6px;font-size:15px}#hmi .read{height:4px;background:#34374a}#hmi .read i{display:block;height:100%;background:#748bff}#hmi .detected i{background:#edff38}#hmi small{display:block;margin:14px 0 6px;color:#abb5e8;letter-spacing:.04em}
+#lot #spaces{font-size:17px}#lot .pick{padding:8px;min-width:52px;color:white;background:#101119;border:1px solid white;box-shadow:none}#lot .pick[aria-pressed=true]{background:#fff;color:#111;outline:2px solid black}#lot .pick:disabled{opacity:.45}
+#lot .hit{cursor:pointer;fill:transparent;stroke:transparent;stroke-width:3}#lot .hit:hover,#lot .hit.sel{stroke:#edff38;stroke-dasharray:6 4}#lot .hit[aria-disabled=true]{pointer-events:none;stroke:none}
+#lot .hint{color:white;font-size:14px;margin:4px 0 14px}#yard .sid{font:bold 15px Consolas,monospace;fill:#fff}#yard .echo{opacity:.25}#yard .near .echo{opacity:1;stroke:#edff38}#lot .parkbar{gap:8px}
+@media(max-width:900px){#lot .console{display:block;margin:12px 0}#hmi{margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:12px;padding:12px}#hmi small{margin:0 0 4px}#lot .pick{flex:0 0 28%;min-width:0}#gate,#leave{flex:1 1 43%}#lot #spaces{font-size:13px}#hmi h4{font-size:12px}}
+#lot .pick:before{content:"";display:inline-block;width:8px;height:8px;background:var(--light);margin-right:5px;border:1px solid #111}#lot .hit:hover,#lot .hit.sel{stroke:white}#lot .hit.sel{stroke-dasharray:none}#lot .parkbar button:disabled{cursor:not-allowed}#bio{display:flex;align-items:center;justify-content:space-between;border-top:3px solid;padding:24px 3.5%;font:clamp(34px,5vw,86px)/1 Impact,"Arial Black",sans-serif;text-transform:uppercase}#bio:hover{background:var(--acid)}#bio span:last-child{color:var(--blue)}.brand .yu-mark{display:none}html[lang=zh] .brand #sun{display:none}html[lang=zh] .brand .yu-mark{display:block;stroke-width:0}html[lang=zh] .brand .yu-mark path:last-child{stroke-width:2}</style>
+<header><a class="brand" href="#" aria-label="Felix Sun"><svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" id="sun"></svg><svg class="yu-mark" aria-hidden="true" viewBox="0 0 56 44" fill="currentColor" stroke="none"><path d="M2 22Q17 0 39 18L53 8V36L39 26Q17 44 2 22Z"/><circle cx="15" cy="20" r="2.8" fill="#f5f4ef"/><path d="M23 13Q31 22 23 31" stroke="#f5f4ef" stroke-width="2" fill="none"/></svg>Felix Sun</a><nav><a href="#projects" data-z="作品">Work</a><a href="about.html" data-z="关于">About</a><a href="mailto:zeyusun425@gmail.com" data-z="联系 ↗">Contact ↗</a><button id="lang">中文</button></nav></header>
+<main><section class="hero"><div class="copy"><div class="small eyebrow" data-z="加拿大 · 汉密尔顿">Hamilton, Ontario</div>
+<div class="name"><h1>Felix <em>Sun<svg class="star" aria-hidden="true" viewBox="-50 -50 100 100"><rect x="-7" y="-49" width="14" height="98" transform="rotate(0)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(30)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(60)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(90)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(120)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(150)"/></svg></em></h1><p id="intro" data-z="我在麦克马斯特大学学习自动化。喜欢让机器动起来，也喜欢弄明白它为什么突然不动了。">I study automation at McMaster University. I like making machines move, then figuring out why they sometimes don’t.</p><div class="links"><a href="#projects" data-z="看看作品 ↓">Selected work <b>↓</b></a><a target="_blank" href="Felix-Sun.pdf" data-z="英文简历 ↗">Résumé <b>↗</b></a></div></div>
+<div class="strip small"><span data-z="自动化与控制">Automation & Controls</span><span id="time"></span></div></div>
+<figure id="lab"><div class="row small"><span data-z="图 01 · 交互模型">Fig. 01 / Interactive model</span><span id="status" aria-live="polite"></span></div><div id="machine"><svg viewBox="0 0 560 536" aria-label="Elevator simulation" id="art"></svg>
+<div class="floor"><span class="small" data-z="选层">Floor</span><button class="key" data-n="3">3</button><button class="key on" data-n="2">2</button><button class="key" data-n="1">1</button></div>
+<div class="rack"><span data-z="楼层">LEVEL</span><svg class="digit" viewBox="0 0 40 70" aria-label="Seven segment display"></svg><button type="button" id="audioBtn" aria-pressed="false"><span data-z="蜂鸣器">BUZZER</span><svg class="waves" viewBox="0 0 70 46"><polygon points="7,18 14,18 24,10 24,36 14,28 7,28" fill="white"/><path d="M31 16 Q38 23 31 30"/><path d="M38 10 Q51 23 38 36"/><path d="M46 4 Q65 23 46 42"/><line x1="12" y1="4" x2="52" y2="42" stroke="#193bf1" stroke-width="9"/><line x1="12" y1="4" x2="52" y2="42" stroke="white" stroke-width="4"/></svg></button></div></div>
+<div class="rail"><button id="stop" data-z="紧急停止">Emergency stop</button><button id="reset" data-z="↺ 复位至一楼">↺ Reset to 1</button></div>
+<figcaption><span data-z="三层电梯">Three-floor elevator</span><button id="mode" aria-pressed="false" data-z="工程视图">Engineering view</button></figcaption><div class="panel diag"><div class="signals"><span id="state"></span><span id="motor"></span><span id="bits"></span><span id="timer"></span></div><p id="hint"></p><button id="fault" aria-pressed="false"></button></div></figure></section>
+<section id="projects"><h2 data-z="作品选">Selected work</h2>
+<details open><summary><span class="number">01</span><h3 data-z="三层电梯控制器">Three-floor elevator</h3><span class="small">FPGA / Verilog</span></summary>
+<div class="detail"><div><p data-z="我们用磁簧开关检测轿厢位置，让模型电梯在指定楼层停靠。我参与精简了控制电机的状态机。">Our team used reed switches to detect the car’s position and stop it at the requested floor. I helped simplify the state machine that controlled the motor.</p><a id="try" href="#lab" class="under" data-z="试运行 ↑">Run the model ↑</a></div>
+<div class="inset"><em data-z="调试笔记">Bench notes</em><p data-z="为什么按一次急停，电梯却回到一楼？机械触点在按下瞬间反复接通，控制器读到了好几次指令。">Why did the elevator return to the first floor after one emergency stop? The switch contacts bounced, so the controller read a single press as several commands.</p></div></div></details>
+<details open id="parking"><summary><span class="number">02</span><h3 data-z="停车场闸门与车位监控">Parking gate & occupancy</h3><span class="small">Arduino / LabVIEW / ThingsBoard</span></summary><div class="parkintro"><p data-z="我们通过 LabVIEW 和 ThingsBoard 显示车位与闸门状态。网页指示灯常亮时，我对照本地实时读数，检查两端信号的差异。">We tracked parking availability and gate position locally in LabVIEW and remotely in ThingsBoard. When the web indicator stayed on, I compared it with the live gate signal at the controller.</p></div>
+<div id="lot">
+<div class="row small"><span data-z="图 02 / 自动停车场">Fig. 02 / Automatic parking</span><span id="spaces" aria-live="polite"></span></div>
+<div class="console"><svg viewBox="0 0 800 410" id="yard" role="group" aria-label="Parking gate simulation">
+<defs>
+<pattern id="stripe" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="18" fill="#101010"/></pattern>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#fff" opacity=".25"/></pattern>
+<pattern id="arm" width="16" height="28" patternUnits="userSpaceOnUse"><rect width="16" height="28" fill="white"/><path d="M0 3h16v14H0Z" fill="#ff452c"/></pattern>
+<g id="auto" stroke="#111" stroke-width="2">
+<rect x="-49" y="-21" width="108" height="53" rx="15" fill="#080d28" opacity=".35" stroke="none"/>
+<path d="M-52 -19Q-52 -26 -42 -26L31 -26Q55 -24 55 -13V13Q55 24 31 26H-42Q-52 26 -52 19Z" fill="currentColor"/>
+<path d="M-37 -21L-24 -16H7L27 -21Q36 0 27 21L7 16H-24L-37 21Q-44 0 -37 -21" fill="#111b31"/>
+<path d="M-24 -17H7Q13 0 7 17H-24Q-29 0 -24 -17Z" fill="currentColor"/>
+<path d="M-22 -21H5M-22 21H5M16 -19L14 -30H20L22 -22M16 19L14 30H20L22 22" fill="#111"/>
+<path d="M48 -18V-8M48 8V18" stroke="white" stroke-width="6"/><path d="M-49 -18V-7M-49 7V18" stroke="#ff3826" stroke-width="5"/>
+<path d="M36 -15L41 -13V13L36 15" stroke="#111" opacity=".4" fill="none"/></g>
+</defs>
+<rect width="800" height="410" fill="url(#dots)"/>
+<path d="M0 210H314V24H766V380H314V355H0" fill="#252738" stroke="#101010" stroke-width="5"/>
+<path d="M0 222H312M0 343H312M326 220V36H754V368H326" stroke="white" stroke-width="2" fill="none"/>
+<path d="M0 283H754" stroke="white" stroke-opacity=".48" stroke-dasharray="24 16" stroke-width="3"/>
+<path d="M0 202H315M0 362H315" stroke="#edff38" stroke-width="8"/>
+<path d="M0 202H315M0 362H315" stroke="url(#stripe)" stroke-width="8"/>
+<g id="bays"></g>
+<g transform="translate(30 43)"><path d="M6 6H104V104H6Z" fill="#111"/><rect width="98" height="98" fill="#edff38" stroke="black" stroke-width="4"/><text x="49" y="80" text-anchor="middle" style="font:84px Impact, sans-serif;fill:black">P</text></g>
+<g id="lights" transform="translate(167 67)"><rect width="91" height="49" fill="#101010"/><circle id="redlight" cx="24" cy="24" r="14"/><circle id="greenlight" cx="67" cy="24" r="14"/></g>
+<path id="sensor" d="M97 234H169V330H97ZM242 234H312V330H242Z" stroke="#edff38" stroke-width="2" fill="#edff38" fill-opacity=".035" stroke-dasharray="5 4"/>
+<g id="probes"></g><g id="cars"></g><g id="hits"></g>
+<g transform="translate(206 358)"><rect x="-18" y="-24" width="36" height="56" fill="#edff38" stroke="#111" stroke-width="4"/><rect x="-16" y="6" width="32" height="22" fill="url(#stripe)"/>
+<g id="boom"><rect x="-8" y="-151" width="16" height="154" stroke="#111" stroke-width="3" fill="url(#arm)"/><circle cx="0" cy="-144" r="4" fill="#ff3926"/></g><circle r="10" fill="white" stroke="#111" stroke-width="4"/></g>
+<path d="M411 332h71l-12 -12m12 12 -12 12M675 332h-71l12 -12m-12 12 12 12" fill="none" stroke="#eee" stroke-width="4"/>
+</svg>
+<div id="hmi"><div><h4 data-z="HMI / 实时模拟">HMI / SIMULATION</h4>
+<div class="row"><span data-z="闸杆">Gate</span><strong id="angle"></strong></div>
+<div class="row"><span data-z="信号灯">Signal</span><b id="signal"></b></div>
+<div class="row"><span data-z="场内车辆">On site</span><b id="onsite"></b></div>
+<div class="row"><span data-z="已停稳">Parked</span><b id="parked"></b></div>
+
+<div class="row"><span data-z="占用率">Occupancy</span><strong id="rate"></strong></div></div>
+<div><small data-z="超声波测距 · 模拟值">ULTRASONIC / SIM.</small><div id="ranges"></div></div></div></div>
+<p class="hint" data-z="点击车位或下方编号。选绿灯空位让车驶入，选红灯车位让车驶出。">Select a bay on the map or by number. Choose a green bay to park or a red bay to drive out.</p>
+<div class="parkbar"><button class="pick" id="pick0">01</button><button class="pick" id="pick1">02</button><button class="pick" id="pick2">03</button><button id="gate" data-z="车辆进入 →">Vehicle in →</button><button id="leave" data-z="← 车辆离开">← Vehicle out</button><span class="small" id="parkstate" role="status"></span></div></div></details></section>
+<a id="bio" href="about.html"><span data-z="认识一下鱼">More about Felix</span><span>↗</span></a>
+<footer><a href="mailto:zeyusun425@gmail.com">zeyusun425@gmail.com ↗</a><a href="https://www.linkedin.com/in/zeyu-sun-08191a259/">LinkedIn ↗</a><a href="#" data-z="返回顶部 ↑">Back to top ↑</a></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+let html='<defs><pattern id="fine" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><rect width="3" height="3" fill="#eeeeec"/><path d="M0 0V3" stroke="#8c8d9a" stroke-width="1.2"/></pattern><pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><rect width="3" height="3" fill="#cbd73a"/><path d="M0 0V3" stroke="#284735" stroke-width="1.5"/></pattern><filter id="blur"><feGaussianBlur stdDeviation="10"/></filter></defs><ellipse cx="303" cy="458" rx="150" ry="34" fill="#233950" opacity=".19" filter="url(#blur)"/>'
+const pt=(x,y,z)=>[275+x*.91-y*.61,465+x*.24+y*.36-z]
+function poly(p,f,s='#243e36',w=.85){html+='<polygon points="'+p.join(' ')+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'}
+function ln(a,b,s='#070c22',w=1){html+='<path d="M'+a+' L'+b+'" stroke="'+s+'" stroke-width="'+w+'" fill="none"/>'}
+const steel=['url(#fine)','#a1a5b8','#faf8ec'],dark=['#252942','#111120','#626b90'],white=['#ffffff','url(#fine)','#ffffff'],orange=['#edff38','url(#shade)','#faffae']
+function box(x,y,z,a,b,h,col=steel){
+let p=(i,j,k)=>pt(x+a*i,y+b*j,z+h*k)
+poly([p(0,1,0),p(1,1,0),p(1,1,1),p(0,1,1)],col[0])
+poly([p(1,1,0),p(1,0,0),p(1,0,1),p(1,1,1)],col[1])
+poly([p(0,0,1),p(1,0,1),p(1,1,1),p(0,1,1)],col[2])}
+function txt(x,y,t,cl=''){html+='<text x="'+x+'" y="'+y+'" class="'+cl+'">'+t+'</text>'}
+function bolt(x,y,z){let [a,b]=pt(x,y,z);html+='<circle cx="'+a+'" cy="'+b+'" r="2.3" fill="#233950" stroke="white" stroke-width=".6"/>'}
+box(-103,-92,0,213,184,16,dark);box(-105,-94,16,217,188,8,white)
+for(let x of [-90,90])for(let y of [-78,78]){box(x-7,y-7,24,14,14,6,dark);bolt(x,y,30)}
+for(let x of [-82,72]){box(x,-74,24,10,10,372,steel);box(x+3,-64,24,3,1,371,dark)}
+for(let i=0;i<3;i++){let z=32+115*i;box(-82,-74,z,164,9,9,dark);box(74,-65,z,6,130,6,steel)
+ln(pt(-77,-66,z+6),pt(77,-66,z+113),'#b6c0ff',3);ln(pt(77,-66,z+6),pt(-77,-66,z+113),'#b6c0ff',3)
+html+='<g id="sw'+i+'">';box(73,0,z+12,10,12,10,orange);html+="</g>"
+ln([140,pt(-82,68,z)[1]],pt(-82,68,z),'#718777')
+txt(109,pt(-82,68,z)[1]+5,'0'+(i+1),'floorlabel')
+}
+for(let x of [-70,66])box(x,-5,24,4,10,365,white)
+html+='<g id="ropes">'
+for(let x of [-13,-6,1,8])ln(pt(x,0,398),pt(x,0,0),'#21354a',2)
+html+='</g><g id="car">'
+box(-66,-55,0,132,110,9,dark);box(-63,-52,9,126,104,84,orange)
+box(-55,52,11,97,3,76,dark)
+for(let x of [-51,-6]){box(x,55,12,44,2,71,steel);box(x+3,57,43,37,1,35,dark);box(x+5,58,45,33,1,30,['#20253b','#192b38','#a4c9d4']);ln(pt(x+8,60,46),pt(x+30,60,74),'#c9caff',2)}
+box(44,53,43,13,3,30,dark);box(47,57,63,7,1,5,white)
+for(let j=0;j<5;j++)box(63,-37+j*11,21,1,5,57,dark)
+box(-66,-55,93,132,110,6,orange);box(-43,-28,99,86,56,4,dark)
+for(let i=-35;i<39;i+=7)ln(pt(i,-22,104),pt(i,22,104),'#b8c8b7',2)
+html+='</g>'
+for(let x of [-82,72]){box(x,63,24,10,10,372,white);box(x+3,73,24,3,1,371,steel)
+for(let z of [33,148,263,385]){box(x-2,62,z,14,13,11,dark);bolt(x+5,76,z+5)}}
+for(let z of [32,147,262]){box(-72,64,z,144,8,5,steel);box(-68,73,z,136,2,3,dark)}
+box(-88,-81,395,176,162,10,dark);box(-90,-83,405,180,166,6,white)
+for(let x of [-78,78])for(let y of [-72,72])bolt(x,y,411)
+box(-56,-37,411,110,74,7,steel);box(-43,-24,418,45,48,27,dark)
+for(let i=-40;i<-3;i+=6)box(i,-25,418,2,50,28,steel)
+box(5,-18,418,31,36,21,orange);box(40,-35,411,18,70,8,dark)
+
+for(let i=0;i<17;i++){let r=Math.PI*i/16;$('sun').innerHTML+='<path d="M'+[28+9*Math.cos(r),34-9*Math.sin(r)]+' L'+[28+25*Math.cos(r),34-25*Math.sin(r)]+'"/>'}
+$('sun').innerHTML+='<path d="M2 39H54 M16 34H40"/>'
+ln([55,92],[146,92]);ln([146,92],[250,52]);txt(55,82,'M1')
+
+for(let i=0;i<3;i++){let y=pt(-82,68,32+115*i)[1];html+='<polygon class="pointer" points="85,'+(y-8)+' 100,'+y+' 85,'+(y+8)+'"/>'}
+html+='<circle id="beacon" cx="344" cy="84" r="7"/>'
+$('art').innerHTML=html
+let lastFloor=2,pos=2,target=2,zh=false,from=2,phase='IDLE',elapsed=0,prev=0,stall=false,chime=0,raf=0
+const segments=['M10 5H30','M35 12V28','M35 42V58','M10 65H30','M5 42V58','M5 12V28','M10 35H30']
+document.querySelector('.digit').innerHTML=segments.map(d=>'<path class="seg" d="'+d+'"/>').join('')
+const alarm=()=>phase==='STOP'||phase==='TIMEOUT'
+const moving=()=>['UP','DOWN','HOME'].includes(phase)
+const say=(en,cn)=>zh?cn:en
+function put(id,t){if($(id).textContent!==t)$(id).textContent=t}
+function update(){
+let active=moving(),halt=alarm(),dir=Math.sign(target-pos),floor=[1,2,3].find(i=>Math.abs(pos-i)<.026)||0
+$('lab').classList.toggle('alarm',halt)
+$('lab').classList.toggle('ring',halt||!!chime)
+document.querySelector('.star').style.transform='rotate('+((pos-2)*105)+'deg)'
+Array.from($('ropes').children).forEach((e,i)=>{let x=-13+7*i;e.setAttribute('d','M'+pt(x,0,398)+' L'+pt(x,0,135+(pos-1)*115))})
+$('car').setAttribute('transform','translate(0 '+(-32-(pos-1)*115)+')')
+if(floor)lastFloor=floor
+document.querySelectorAll('.pointer').forEach((l,i)=>{l.classList.toggle('active',i+1===lastFloor);document.querySelectorAll('.floorlabel')[i]?.classList.toggle('active',i+1===lastFloor);$('sw'+i).classList.toggle('lit',i+1===floor)})
+let glyph=halt?'03456':['6','12','01346','01236'][lastFloor]
+document.querySelector('.digit').setAttribute('aria-label',halt?'E':'Level '+lastFloor)
+syncAudio()
+document.querySelectorAll('.seg').forEach((e,i)=>e.classList.toggle('active',glyph.includes(i)))
+put('state','FSM / '+phase)
+put('motor','MOTOR '+(!active?'00':dir>0?'10':'01'))
+put('bits','SW '+[1,2,3].map(i=>+(i===floor)).join(''))
+put('timer',elapsed.toFixed(1)+' / 15s')
+put('status',halt?(phase==='STOP'?say('E-STOP','急停'):say('TIMEOUT','超时')):active?(stall?say('STALL ','卡滞 ')+Math.ceil(15-elapsed)+'s':phase==='HOME'?say('HOMING','回位中'):say('TO ','前往 ')+target):say('FLOOR ','停靠 ')+floor)
+put('hint',halt?say('Motor off. Reset to return to floor 1.','电机已停止。按复位回到一楼。'):stall?say('Stall enabled. Select another floor and watch the 15 s cutoff.','已模拟卡滞。选择其他楼层，观察 15 秒超时保护。'):say('SW shows floor sensors 1–3. Simulate a stall during travel to test the 15 s cutoff.','SW 对应一至三层传感器。运行中模拟卡滞可测试 15 秒超时保护。'))
+put('fault',stall?say('Release stall','解除卡滞'):say('Simulate stall','模拟卡滞'))
+$('fault').setAttribute('aria-pressed',stall);$('fault').disabled=halt||phase==='HOME'
+document.querySelectorAll('.key').forEach(b=>{let on=!halt&&+b.dataset.n===target;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.disabled=halt||active})
+}
+let ctx,volume,audible=false,alarmLoop=0
+function tone(hz,duration,delay=0){
+ if(!audible||document.hidden)return
+ const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain()
+ o.frequency.value=hz;o.type='sine';g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.016);g.gain.exponentialRampToValueAtTime(.0001,t+duration)
+ o.connect(g);g.connect(volume);o.start(t);o.stop(t+duration+.01)
+}
+function ding(){tone(880,.31);tone(660,.42,.18)}
+function warn(){tone(520,.17);tone(520,.17,.23)}
+function syncAudio(){
+ let label=audible?say('Mute buzzer','关闭声音'):say('Enable buzzer','开启声音')
+ if($('audioBtn').title!==label){$('audioBtn').title=label;$('audioBtn').setAttribute('aria-label',label);$('audioBtn').setAttribute('aria-pressed',audible)}
+ if(audible&&alarm()&&!document.hidden){if(!alarmLoop){warn();alarmLoop=setInterval(warn,1600)}}
+ else if(alarmLoop){clearInterval(alarmLoop);alarmLoop=0;volume.gain.setTargetAtTime(0,ctx.currentTime,.005);volume=ctx.createGain();volume.connect(ctx.destination)}
+}
+document.addEventListener('visibilitychange',syncAudio)
+$('audioBtn').onclick=async()=>{
+ if(!ctx){ctx=new AudioContext();volume=ctx.createGain();volume.connect(ctx.destination)}
+ if(ctx.state==='suspended')await ctx.resume()
+ audible=!audible
+ if(!audible)volume.gain.setTargetAtTime(0,ctx.currentTime,.005)
+ else{volume.gain.cancelScheduledValues(ctx.currentTime);volume.gain.setValueAtTime(1,ctx.currentTime);if(!alarm())tone(740,.15)}
+ syncAudio()
+}
+function ring(passing=false){if(passing)tone(880,.31);else ding();clearTimeout(chime);chime=setTimeout(()=>{chime=0;update()},passing?650:1150)}
+function stopNow(reason){cancelAnimationFrame(raf);clearTimeout(chime);chime=0;phase=reason;stall=false;update()}
+function frame(t){
+if(!moving())return
+let dt=Math.max(0,(t-prev)/1000);prev=t;elapsed+=dt
+if(!stall){let before=pos,d=target-pos;pos+=Math.sign(d)*Math.min(Math.abs(d),dt*.43);if(target!==2 && lastFloor!==2 && (Math.abs(pos-2)<.026 || (before-2)*(pos-2)<0)){lastFloor=2;ring(true)}}
+if(Math.abs(pos-target)<.0001){pos=target;phase='IDLE';elapsed=0;ring()}
+else if(elapsed>=15){elapsed=15;stopNow('TIMEOUT');return}
+else raf=requestAnimationFrame(frame)
+update()
+}
+function go(n,home=false){
+if(!home&&(alarm()||moving()))return
+cancelAnimationFrame(raf);clearTimeout(chime);chime=0;elapsed=0;target=n
+if(home)stall=false
+if(pos===target){phase='IDLE'}else{phase=home?'HOME':n>pos?'UP':'DOWN';prev=performance.now();raf=requestAnimationFrame(frame)}
+update()}
+$('stop').onclick=()=>stopNow('STOP')
+$('reset').onclick=()=>go(1,true)
+$('fault').onclick=()=>{stall=!stall;update()}
+document.querySelectorAll('.key').forEach(b=>b.onclick=()=>go(+b.dataset.n))
+$('mode').onclick=()=>$('mode').setAttribute('aria-pressed',$('lab').classList.toggle('eng'))
+$('try').onclick=()=>go(pos===3?1:3)
+const bays=[402,530,658], occupied=[false,false,false]
+let selected=-1,onSite=0,poses=[null,null,null],free=3,busy=false,phaseP='ready',raised=0
+const labels={out:['Approaching exit','驶向出口'],ready:['Ready','等待车辆'],arrive:['Approaching','车辆接近'],detect:['Vehicle detected','检测到车辆'],open:['Opening gate','抬杆中'],cross:['Gate open','车辆通过'],close:['Closing gate','落杆中'],park:['Parking','驶入车位'],reverse:['Reversing','倒车出库'],full:['Lot full','车位已满'],exit:['Departing','车辆离开']}
+bays.forEach((x,i)=>{
+ $('bays').insertAdjacentHTML('beforeend','<path d="M'+(x-58)+' 200V55h116v145" fill="none" stroke="white" stroke-width="3"/><text x="'+x+'" y="135" text-anchor="middle">0'+(i+1)+'</text><rect id="bay'+i+'" x="'+(x-21)+'" y="180" width="42" height="7" fill="#39ed80"/>')
+ $('cars').insertAdjacentHTML('beforeend','<use id="car'+i+'" href="#auto" visibility="hidden" color="'+['#edff38','#fff','#ff8768'][i]+'"/>')
+})
+function selectBay(i){if(!busy){selected=i;parking()}}
+const sensors=[133,279,...bays]
+sensors.forEach((x,k)=>{
+ const id=['A','B','01','02','03'][k],y=k<2?214:53
+ $('probes').insertAdjacentHTML('beforeend','<g id="probe'+k+'" transform="translate('+x+' '+y+')"><path class="echo" d="M-8 14 Q0 20 8 14 M-15 21 Q0 32 15 21 M-22 29 Q0 46 22 29" fill="none" stroke="#a9dfff" stroke-width="3"/><rect x="-19" y="-10" width="38" height="20" stroke="black" stroke-width="2" fill="#5ababa"/><circle cx="-9" r="7" fill="#191c2c" stroke="white" stroke-width="2"/><circle cx="9" r="7" fill="#191c2c" stroke="white" stroke-width="2"/><text class="sid" y="-18" text-anchor="middle">'+id+'</text></g>')
+ $('ranges').insertAdjacentHTML('beforeend','<div class="row"><span id="labS'+k+'"></span><b id="cm'+k+'"></b></div><div class="read" id="meter'+k+'"><i></i></div>')
+ if(k>=2){let i=k-2
+ $('hits').insertAdjacentHTML('beforeend','<rect id="hit'+i+'" class="hit" x="'+(x-49)+'" y="63" width="98" height="132"/>')
+ $('hit'+i).onclick=$('pick'+i).onclick=()=>selectBay(i)
+ }
+})
+function hmi(){
+ put('angle',Math.round(raised*90)+'°')
+ put('signal',raised===1?say('GO','通行'):say('STOP','停止'))
+ put('onsite',String(onSite))
+ put('parked',String(3-free));put('rate',Math.round((3-free)*100/3)+'%')
+ sensors.forEach((x,k)=>{
+ let y=k<2?214:53,dist=180
+ for(let car of poses)if(car){
+ const [cx,cy,r]=car,rad=r*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad)
+ let near=0,far=180
+ for(let [dx,dy,size] of [[co,si,53],[-si,co,26]]){
+ let u=(x-cx)*dx+(y-cy)*dy
+ if(Math.abs(dy)<.0001){if(Math.abs(u)>size)far=-1;continue}
+ let a=(-size-u)/dy,b=(size-u)/dy
+ near=Math.max(near,Math.min(a,b));far=Math.min(far,Math.max(a,b))
+ }
+ if(near<=far)dist=Math.min(dist,Math.round(near))
+ }
+ const active=dist<80
+ put('labS'+k,[say('A Entry','A 入口'),say('B Exit','B 出口'),'01','02','03'][k])
+ put('cm'+k,dist===180?'≥180 cm':dist+' cm')
+ $('probe'+k).classList.toggle('near',active)
+ $('meter'+k).classList.toggle('detected',active)
+ $('meter'+k).firstChild.style.width=(180-dist)/1.8+'%'
+ })
+}
+function place(i,x,y,r){poses[i]=[x,y,r];hmi();let car=$('car'+i);car.setAttribute('visibility','visible');car.setAttribute('transform','translate('+x+' '+y+') rotate('+r+')')}
+function lift(u){
+ raised=u;hmi()
+ $('boom').setAttribute('transform','rotate('+(-83*u)+') scale(1 '+(1-.67*u)+')')
+ $('redlight').setAttribute('fill',u===1?'#642925':'#ff4831')
+ $('greenlight').setAttribute('fill',u===1?'#aaff41':'#324533')
+}
+lift(0)
+function drive(ms,fn){return new Promise(done=>{let t=performance.now();function step(now){let u=Math.max(0,Math.min(1,(now-t)/ms));fn(u*u*(3-2*u));if(u<1)requestAnimationFrame(step);else done()}requestAnimationFrame(step)})}
+function setP(p){phaseP=p;parking()}
+async function trip(enter){
+ if(busy||selected<0||occupied[selected]===enter)return
+ busy=true
+ let i=selected,x=bays[i]
+ function bend(t){let a=t*Math.PI/2;place(i,x-85+85*Math.sin(a),198+85*Math.cos(a),-90*t)}
+ function turn(t){if(t<.7)bend(t/.7);else place(i,x,198-75*(t-.7)/.3,-90)}
+ if(enter){setP('arrive');await drive(1150,t=>place(i,-60+193*t,283,0))}
+ else{
+ setP('reverse')
+ await drive(1120,t=>place(i,x,123+118*t,-90))
+ occupied[i]=false;parking()
+ await drive(850,t=>{let a=t*Math.PI/2;place(i,x+42-42*Math.cos(a),241+42*Math.sin(a),-90-90*t)})
+ phaseP='out';parking()
+ await drive(780+(x-402)*3,t=>place(i,x+42+(279-x-42)*t,283,-180))
+ }
+ setP('detect');await drive(350,()=>{})
+ setP('open');await drive(740,lift)
+ setP('cross');await drive(1400,t=>place(i,enter?133+146*t:279-146*t,283,enter?0:-180))
+ onSite+=enter?1:-1
+ setP('close');await drive(740,t=>lift(1-t))
+ if(enter){setP('park');await drive(400+(x-410)*3,t=>place(i,279+(x-85-279)*t,283,0));await drive(1550,turn);occupied[i]=true;selected=i}
+ else{setP('exit');await drive(950,t=>place(i,133-193*t,283,-180));poses[i]=null;$('car'+i).setAttribute('visibility','hidden')}
+ selected=-1;busy=false;setP(occupied.every(Boolean)?'full':'ready')
+}
+
+
+function parking(){
+ free=occupied.filter(x=>!x).length
+ hmi()
+ occupied.forEach((v,i)=>{
+ const chosen=selected===i
+ $('pick'+i).style.setProperty('--light',v?'#ff3838':'#39ed80')
+ $('pick'+i).disabled=busy
+ $('pick'+i).setAttribute('aria-pressed',chosen)
+ $('pick'+i).setAttribute('aria-label',say('Select bay ','选择车位 ')+(i+1)+(v?say(' occupied',' 已占用'):say(' free',' 空位')))
+ $('hit'+i).setAttribute('aria-disabled',busy)
+ $('hit'+i).classList.toggle('sel',chosen)
+ })
+ put('spaces',free+(zh?' / 3 空位':' / 3 FREE'))
+ put('parkstate',busy?labels[phaseP][zh?1:0]:selected<0?(free?say('Select a bay','请选择车位'):say('Full · Select a car','满位 · 请选择车辆')):'0'+(selected+1)+(occupied[selected]?say(' / Occupied',' · 已占用'):say(' / Free',' · 空位')))
+ $('gate').disabled=busy||selected<0||occupied[selected];$('leave').disabled=busy||selected<0||!occupied[selected]
+ $('sensor').setAttribute('fill-opacity',['detect','open','cross'].includes(phaseP)?.24:.035)
+ occupied.forEach((v,i)=>$('bay'+i).setAttribute('fill',v?'#ff3838':'#39ed80'))
+}
+$('gate').onclick=()=>trip(true)
+$('leave').onclick=()=>trip(false)
+if(location.hash==='#parking')requestAnimationFrame(()=>$('parking').scrollIntoView({behavior:'instant'}))
+$('lang').onclick=()=>{zh=!zh;document.documentElement.lang=zh?'zh':'en';document.querySelectorAll('[data-z]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=zh?e.dataset.z:e.dataset.en});$('lang').textContent=zh?'EN':'中文';update();parking()}
+function clock(){$('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit'})+' ET'}
+parking();update();clock();setInterval(clock,10000)
+function profileLinks(){document.querySelectorAll('a[href^="about.html"]').forEach(a=>a.href=zh?'about.html?lang=zh':'about.html')}
+$('lang').addEventListener('click',profileLinks)
+if(new URLSearchParams(location.search).get('lang')==='zh')$('lang').click()
+
+</script></html>
+
+
+
+
