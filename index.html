@@ -120,7 +120,7 @@ details{border-top:2px solid}details:first-of-type{border:0}summary:hover{color:
 <div><small data-z="超声波测距 · 模拟值">ULTRASONIC / SIM.</small><div id="ranges"></div></div></div></div>
 <p class="hint" data-z="点击车位或下方编号。选绿灯空位让车驶入，选红灯车位让车驶出。">Select a bay on the map or by number. Choose a green bay to park or a red bay to drive out.</p>
 <div class="parkbar"><button class="pick" id="pick0">01</button><button class="pick" id="pick1">02</button><button class="pick" id="pick2">03</button><button id="gate" data-z="车辆进入 →">Vehicle in →</button><button id="leave" data-z="← 车辆离开">← Vehicle out</button><span class="small" id="parkstate" role="status"></span></div></div></details></section>
-<a id="bio" href="about.html"><span data-z="认识一下鱼">More about Felix</span><span>↗</span></a>
+<a id="bio" href="about.html"><span data-z="认识一下<i class=fish-key style=font-style:normal>鱼</i>">More about Felix</span><span>↗</span></a>
 <footer><a href="mailto:zeyusun425@gmail.com">zeyusun425@gmail.com ↗</a><a href="https://www.linkedin.com/in/zeyu-sun-08191a259/">LinkedIn ↗</a><a href="#" data-z="返回顶部 ↑">Back to top ↑</a></footer></main>
 <script>
 const $=id=>document.getElementById(id)
@@ -358,7 +358,7 @@ function profileLinks(){document.querySelectorAll('a[href^="about.html"]').forEa
 $('lang').addEventListener('click',profileLinks)
 if(new URLSearchParams(location.search).get('lang')==='zh')$('lang').click()
 
-</script></html>
+</script><style>html[lang=zh] :is(.yu-mark,.fish-key){touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:pointer}html[lang=zh] .holding-fish{background:linear-gradient(currentColor,currentColor) left bottom/100% 3px no-repeat;animation:fishhold .9s linear}@keyframes fishhold{from{background-size:0 3px}}</style><script>(()=>{let timer,key,id,x,y;const target=e=>document.documentElement.lang==='zh'&&e.target.closest('.fish-key,.yu-mark');function cancel(){clearTimeout(timer);key?.classList.remove('holding-fish');key=null}document.addEventListener('pointerdown',e=>{cancel();if(!e.isPrimary||e.button!==0||!(key=target(e)))return;id=e.pointerId;x=e.clientX;y=e.clientY;key.classList.add('holding-fish');timer=setTimeout(()=>{if(key?.isConnected&&document.documentElement.lang==='zh')location.assign('/admin/');cancel()},900)});document.addEventListener('pointermove',e=>{if(key&&e.pointerId===id&&Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});for(const event of ['pointerup','pointercancel','blur','pagehide','scroll'])window.addEventListener(event,cancel,true);for(const event of ['contextmenu','dragstart'])document.addEventListener(event,e=>{if(target(e))e.preventDefault()})})()</script></html>
 
 
 
