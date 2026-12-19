@@ -30,7 +30,7 @@ footer{padding:26px 3.5%;border-top:3px solid;flex-wrap:wrap;gap:12px}html[lang=
 .brand .yu-mark{display:none}html[lang=zh] .brand #sun{display:none}html[lang=zh] .brand .yu-mark{display:block;stroke-width:0}html[lang=zh] .brand .yu-mark path:last-child{stroke-width:2}</style><header><a class="brand" href="index.html" aria-label="Felix Sun"><svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" id="sun"></svg><svg class="yu-mark" aria-hidden="true" viewBox="0 0 56 44" fill="currentColor" stroke="none"><path d="M2 22Q17 0 39 18L53 8V36L39 26Q17 44 2 22Z"/><circle cx="15" cy="20" r="2.8" fill="#f5f4ef"/><path d="M23 13Q31 22 23 31" stroke="#f5f4ef" stroke-width="2" fill="none"/></svg>Felix Sun</a><nav><a href="index.html#projects" data-z="作品">Work</a><a href="#profile" aria-current="page" data-z="关于">About</a><a href="mailto:zeyusun425@gmail.com" data-z="联系 ↗">Contact ↗</a><button id="lang">中文</button></nav></header>
 
 <main><section id="profile"><div class="intro"><a class="back" href="index.html" data-z="← 返回首页">← Home</a>
-<h1 data-z="我是孙泽宇。<span>叫我鱼。</span>">Zeyu Sun<span>Call me Felix.</span></h1>
+<h1 data-z="我是孙泽宇。<span>叫我<i class=fish-key style=font-style:normal>鱼</i>。</span>">Zeyu Sun<span>Call me Felix.</span></h1>
 <p data-z="我在麦克马斯特大学读自动化工程技术。平时爱装电脑、折腾硬件，出门喜欢带上相机。">I study automation at McMaster University. I built my own PC and love tinkering with hardware. When I head out, I like to take my camera along.</p>
 <div class="actions"><a href="index.html#lab" data-z="试试电梯 ↗">Try the elevator ↗</a><a href="Felix-Sun.pdf" target="_blank" data-z="英文简历 ↗">Résumé ↗</a></div></div>
 <a class="art" id="gallery" href="photography.html"><div class="label"><span data-z="实验室之外">Off the bench</span><span>↗</span></div>
@@ -57,6 +57,6 @@ document.querySelectorAll('a[href^="index.html"]').forEach(a=>a.href='index.html
 }
 $('lang').onclick=()=>{zh=!zh;apply()}
 zh=new URLSearchParams(location.search).get('lang')==='zh';apply()
-</script></html>
+</script><style>html[lang=zh] :is(.yu-mark,.fish-key){touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:pointer}html[lang=zh] .holding-fish{background:linear-gradient(currentColor,currentColor) left bottom/100% 3px no-repeat;animation:fishhold .9s linear}@keyframes fishhold{from{background-size:0 3px}}</style><script>(()=>{let timer,key,id,x,y;const target=e=>document.documentElement.lang==='zh'&&e.target.closest('.fish-key,.yu-mark');function cancel(){clearTimeout(timer);key?.classList.remove('holding-fish');key=null}document.addEventListener('pointerdown',e=>{cancel();if(!e.isPrimary||e.button!==0||!(key=target(e)))return;id=e.pointerId;x=e.clientX;y=e.clientY;key.classList.add('holding-fish');timer=setTimeout(()=>{if(key?.isConnected&&document.documentElement.lang==='zh')location.assign('/admin/');cancel()},900)});document.addEventListener('pointermove',e=>{if(key&&e.pointerId===id&&Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});for(const event of ['pointerup','pointercancel','blur','pagehide','scroll'])window.addEventListener(event,cancel,true);for(const event of ['contextmenu','dragstart'])document.addEventListener(event,e=>{if(target(e))e.preventDefault()})})()</script></html>
 
 
