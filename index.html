@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Felix Sun, automation engineering student at McMaster. Explore an FPGA elevator, an Arduino parking controller and a Raspberry Pi Linux monitor."><title>Felix Sun — Automation & Controls</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Felix Sun, automation engineering student at McMaster. Explore an FPGA elevator, an Arduino parking controller and FinPulse, an open-source Raspberry Pi system monitor."><title>Felix Sun — Automation & Controls</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;--ink:#19392e;--paper:#f8f6ee;--rule:#bdc6bb;--quiet:#4d6359;--field:#e1e8dd;--serif:Georgia,'Times New Roman','SimSun',serif}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Segoe UI',Arial,'Microsoft YaHei',sans-serif}body:after{content:'';pointer-events:none;position:fixed;inset:0;opacity:.055;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.9' d='M0 0h160v160H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
@@ -64,40 +64,65 @@ details{border-top:2px solid}details:first-of-type{border:0}summary:hover{color:
 #lot .hit{cursor:pointer;fill:transparent;stroke:transparent;stroke-width:3}#lot .hit:hover,#lot .hit.sel{stroke:#edff38;stroke-dasharray:6 4}#lot .hit[aria-disabled=true]{pointer-events:none;stroke:none}
 #lot .hint{color:white;font-size:14px;margin:4px 0 14px}#yard .sid{font:bold 15px Consolas,monospace;fill:#fff}#yard .echo{opacity:.25}#yard .near .echo{opacity:1;stroke:#edff38}#lot .parkbar{gap:8px}
 @media(max-width:900px){#lot .console{display:block;margin:12px 0}#hmi{margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:12px;padding:12px}#hmi small{margin:0 0 4px}#lot .pick{flex:0 0 28%;min-width:0}#gate,#leave{flex:1 1 43%}#lot #spaces{font-size:13px}#hmi h4{font-size:12px}}
-#lot .pick:before{content:"";display:inline-block;width:8px;height:8px;background:var(--light);margin-right:5px;border:1px solid #111}#lot .hit:hover,#lot .hit.sel{stroke:white}#lot .hit.sel{stroke-dasharray:none}#lot .parkbar button:disabled{cursor:not-allowed}#bio{display:flex;align-items:center;justify-content:space-between;border-top:3px solid;padding:24px 3.5%;font:clamp(34px,5vw,86px)/1 Impact,"Arial Black",sans-serif;text-transform:uppercase}#bio:hover{background:var(--acid)}#bio span:last-child{color:var(--blue)}.brand .yu-mark{display:none}html[lang=zh] .brand #sun{display:none}html[lang=zh] .brand .yu-mark{display:block;stroke-width:0}html[lang=zh] .brand .yu-mark path:last-child{stroke-width:2}/* Yu System Monitor — local styles for the case study */
-#yu-monitor .ym-meta,.ym-label,.ym-switch,.ym-axis,.ym-path,.ym-plan b{font:700 13px/1.5 Consolas,monospace}
-#yu-monitor .ym-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:0 0 22px}
-.ym-meta strong{background:var(--blue);color:white;padding:5px 10px}
-
-#yu-monitor .ym-meta img{width:38px;height:38px;border-radius:9px}
-#yu-monitor .ym-viewer{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,3fr);gap:3%;margin:0 0 34px;border-top:2px solid;padding-top:22px}
-.ym-menu{display:flex;flex-direction:column;align-items:stretch;gap:0}
-.ym-menu button{display:flex;align-items:center;text-align:left;gap:12px;padding:14px 10px;border-bottom:1px solid;font:700 17px/1.25 var(--serif)}
-.ym-menu button b{font:700 12px Consolas,monospace}
-.ym-menu button:hover{background:var(--acid);color:#101010}
-.ym-menu button[aria-pressed=true]{background:var(--blue);color:white}
-.ym-menu button[aria-pressed=true]:after{content:'→';margin-left:auto}
-.ym-menu .ym-label{margin-bottom:16px}
-.ym-menu small{margin-top:16px;font:13px/1.5 var(--serif)}
-#yu-monitor .ym-viewer figure{background:none;color:var(--ink);border:0;padding:0;box-shadow:none}
-.ym-viewer figcaption b.small{display:none}.ym-viewer figure[hidden]{display:none}
+#lot .pick:before{content:"";display:inline-block;width:8px;height:8px;background:var(--light);margin-right:5px;border:1px solid #111}#lot .hit:hover,#lot .hit.sel{stroke:white}#lot .hit.sel{stroke-dasharray:none}#lot .parkbar button:disabled{cursor:not-allowed}#bio{display:flex;align-items:center;justify-content:space-between;border-top:3px solid;padding:24px 3.5%;font:clamp(34px,5vw,86px)/1 Impact,"Arial Black",sans-serif;text-transform:uppercase}#bio:hover{background:var(--acid)}#bio span:last-child{color:var(--blue)}.brand .yu-mark{display:none}html[lang=zh] .brand #sun{display:none}html[lang=zh] .brand .yu-mark{display:block;stroke-width:0}html[lang=zh] .brand .yu-mark path:last-child{stroke-width:2}/* FinPulse case study */
+#yu-monitor [hidden]{display:none!important}
+#yu-monitor .ym-viewer{display:grid;grid-template-columns:minmax(300px,30fr) minmax(0,66fr);gap:4%;align-items:start;padding:4px 0 30px}
+#yu-monitor .fp-text-only{display:block}
+#yu-monitor .ym-meta,.ym-label,.ym-switch,.ym-axis,.ym-plan b,.fp-heading,.fp-mark,.fp-node small,.fp-data{font:700 13px/1.5 Consolas,monospace}
+.ym-meta{display:flex;align-items:center;gap:12px}
+.ym-meta b{display:block;font:900 24px/1.1 var(--serif);letter-spacing:-.05em}
+.ym-meta span{display:block;margin-top:3px;color:var(--blue)}
+#yu-monitor .fp-lead :is(.detail,.parkintro){display:block;padding:18px 0!important}
+#yu-monitor .fp-lead p{font:500 clamp(16px,1.28vw,21px)/1.48 var(--serif);letter-spacing:-.015em}
+.fp-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;font:bold 15px var(--serif)}
+.fp-links .under{padding:12px 16px}
+.fp-links a:last-child{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.fp-links a:last-child:hover{background:var(--acid);color:#111}
+.ym-menu{margin-top:clamp(20px,2vw,34px)}
+.fp-versions,.fp-tabs{display:flex;gap:22px;border-bottom:2px solid;align-items:stretch}
+.fp-versions button,.fp-tabs button{font:700 15px/1.4 var(--serif);padding:10px 0;border-bottom:4px solid transparent}
+.fp-versions button[aria-pressed=true],.fp-tabs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.ym-menu>button{display:flex;align-items:center;width:100%;text-align:left;gap:15px;padding:13px 12px;border-bottom:1px solid;font:700 17px/1.25 var(--serif)}
+.ym-menu>button b,.fp-tabs b{font:700 12px Consolas,monospace}
+.ym-menu>button:hover{background:var(--acid);color:#101010}
+.ym-menu>button[aria-pressed=true]{background:var(--blue);color:white;border-color:black}
+.ym-menu>button[aria-pressed=true]:after{content:'→';margin-left:auto}
+#yu-monitor .ym-viewer figure{background:none;color:var(--ink);border:0;padding:0;box-shadow:none;overflow:visible}
+.ym-viewer figcaption b.small{display:none}
 .ym-viewer figure a{background:#10151e}
-.ym-viewer figure img{width:100%;object-fit:contain;aspect-ratio:1.83}
-#yu-monitor .ym-viewer figcaption{font:15px/1.45 var(--serif);justify-content:start;color:var(--ink)}
-#yu-monitor .ym-viewer .media-caption:after{content:' ↗';color:var(--blue)}
+#yu-monitor .ym-viewer figure>div{box-shadow:5px 5px var(--ink)}
+#yu-monitor .ym-viewer figcaption{font:15px/1.48 var(--serif);letter-spacing:0;justify-content:start;color:var(--ink);border:0;padding:17px 0 0!important}
+.fp-mark{flex:none;background:var(--ink);color:white;padding:3px 8px}
+#yu-monitor .ym-viewer .media-caption:after{content:' ↗';color:var(--blue);font-weight:bold}
 #yu-monitor .ym-viewer .project-media{display:block!important;padding:0!important}
 #yu-monitor .ym-more{border-block:2px solid}
 #yu-monitor .ym-more summary{font-weight:bold;padding:14px 0}
-@media(max-width:760px){
- #yu-monitor .ym-viewer{grid-template-columns:1fr;gap:14px}
- .ym-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
- .ym-menu .ym-label,.ym-menu small{grid-column:1/-1;margin:4px 0}
- .ym-menu button{justify-content:center;padding:9px 2px;font-size:13px;min-height:44px;border:1px solid}
- .ym-menu button:nth-of-type(4){grid-column:span 2}.ym-menu button b,.ym-menu button[aria-pressed=true]:after{display:none}
- .ym-viewer figure img{aspect-ratio:auto}
-}
 .ym-case{padding-bottom:32px}
-.ym-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:4%;align-items:center}
+.fp-tabs{gap:clamp(20px,4vw,60px)}
+.fp-tabs button{display:flex;align-items:baseline;gap:12px;font-size:clamp(18px,1.75vw,26px);letter-spacing:-.03em}
+.ym-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:4%;align-items:center;padding:30px 0}
+.fp-sim{background:#10151e;color:white;padding:clamp(18px,2vw,32px);--mint:#46e6ad}
+.fp-heading,.fp-controls{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.fp-heading{color:#d3dce7;letter-spacing:.06em;text-transform:uppercase}
+.fp-time{color:var(--mint);text-transform:none}
+.fp-map{display:grid;grid-template-columns:22fr 12fr 32fr 12fr 22fr;align-items:center;padding:20px 0 26px;color:var(--mint)}
+.fp-map svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;display:block;width:100%}
+.fp-node{text-align:center;display:grid;justify-items:center;gap:3px;font-size:16px}
+.fp-node svg{width:48px;margin-bottom:6px}
+.fp-node strong{line-height:1.25;color:white}
+.fp-data{display:grid;gap:12px;text-align:center;color:#c9d4e4}
+.fp-data div{display:grid;place-content:center;height:76px;background:#1b2839;border:1px solid #405065}
+.fp-data b{font-size:clamp(18px,1.7vw,26px);line-height:1.3;color:white}
+.fp-map .fp-fork{height:176px}
+.fp-fork path{vector-effect:non-scaling-stroke;stroke-width:1.8}
+.fp-closed :is(.fp-window,.fp-out){color:#a1acba}
+.fp-closed .fp-trace{display:none}
+.fp-closed .fp-out{stroke-dasharray:4 6}
+.fp-closed .fp-count{color:var(--mint)}
+.fp-controls{justify-content:start;border-top:1px solid #445269;padding-top:18px;font:15px/1.45 var(--serif)}
+.fp-toggle{flex:none;background:var(--acid);color:black;font-weight:bold;padding:12px 16px}
+.fp-toggle:hover{background:white;color:black}
+.fp-toggle:focus-visible,.ym-menu>button:focus-visible{outline:3px solid #52adff;outline-offset:2px}
 .ym-plot{background:#101010;color:var(--paper);padding:clamp(15px,2vw,32px)}
 .ym-top,.ym-axis,.ym-switch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .ym-switch{gap:0;border:1px solid #ccc}
@@ -111,13 +136,44 @@ details{border-top:2px solid}details:first-of-type{border:0}summary:hover{color:
 .ym-copy h4{font:900 clamp(28px,3vw,48px)/1.05 var(--serif);letter-spacing:-.05em;margin:10px 0 16px}
 .ym-copy p,.ym-spec p,.ym-plan p{font-size:16px;line-height:1.55;margin:8px 0}
 .ym-label{color:var(--blue);text-transform:uppercase}
-.ym-path{margin:28px 0 14px;padding:14px 0;border-block:2px solid;display:flex;flex-wrap:wrap;gap:6px 16px}
-.ym-path b{color:var(--blue)}
 .ym-spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 4%;padding:12px 0 22px}
 .ym-spec h4{margin:0;font:900 21px/1.25 var(--serif);letter-spacing:-.03em}
-.ym-plan{border-top:1px solid;display:grid;grid-template-columns:1fr 3fr;gap:12px;align-items:baseline;padding-top:8px}
-@media(max-width:880px){.ym-grid,.ym-plan{grid-template-columns:1fr;gap:18px}.ym-spec{grid-template-columns:1fr 1fr}.ym-plan{gap:2px}}
-@media(max-width:580px){.ym-spec{grid-template-columns:1fr;gap:10px}.ym-plot svg{margin-top:18px}.ym-switch{width:100%}.ym-switch button{flex:1}.ym-axis{font-size:11px}.ym-copy h4{line-height:1.14}}
+.ym-plan{border-top:1px solid;display:grid;grid-template-columns:1fr 3fr;gap:12px;align-items:baseline;padding:12px 0}
+#yu-monitor:lang(zh) :is(p,h4,button){letter-spacing:0}
+#yu-monitor:lang(zh) h4{line-height:1.2}
+@media(max-width:1130px){
+ #yu-monitor .ym-viewer{gap:3%;grid-template-columns:minmax(278px,31fr) minmax(0,66fr)}
+ #yu-monitor .ym-viewer figcaption{display:block!important}
+ .fp-mark{display:table;margin-bottom:6px}
+ .fp-links{gap:12px;font-size:14px}.fp-links .under{padding:11px 12px}
+ .ym-menu{margin-top:10px}.ym-menu>button{padding:10px}
+ .fp-node{font-size:14px}.fp-controls{font-size:14px}
+}
+@media(max-width:950px){
+ #yu-monitor .ym-viewer,.ym-grid,.ym-plan{grid-template-columns:1fr;gap:18px}
+ .ym-menu{display:flex;gap:5px;flex-wrap:wrap}.fp-versions{width:100%}.fp-versions button{min-height:44px}
+ .ym-menu>button{font-size:15px;flex:1 1 28%;padding:10px 3px;min-height:44px;justify-content:center;border:1px solid;text-align:center}
+ .ym-menu>button b,.ym-menu>button[aria-pressed=true]:after{display:none}
+ .ym-spec{grid-template-columns:1fr 1fr}.ym-plan{gap:2px}
+ #yu-monitor .fp-lead :is(.detail,.parkintro){padding:12px 0!important}
+ .fp-node{font-size:16px}.fp-data b{font-size:23px}
+}
+@media(max-width:580px){
+ #yu-monitor>summary{gap:10px}
+ #yu-monitor>summary h3{font-size:clamp(19px,5.5vw,24px);line-height:1.15}
+ .ym-spec{grid-template-columns:1fr;gap:10px}.ym-plot svg{margin-top:18px}.ym-switch{width:100%}.ym-switch button{flex:1}.ym-axis{font-size:11px}.ym-copy h4{line-height:1.14}
+ .fp-tabs{gap:15px;justify-content:space-between}.fp-tabs button{font-size:15px;gap:6px}.fp-tabs b{display:none}
+ .ym-grid{padding:18px 0 24px}.ym-meta b{font-size:21px}
+ .fp-sim{padding:14px 10px}.fp-node svg{width:35px}.fp-node,.fp-controls,.ym-menu>button{font-size:13px}
+ .fp-map{grid-template-columns:25fr 8fr 34fr 8fr 25fr;padding:10px 0 14px}
+ .fp-map .fp-fork{height:146px}.fp-data{font-size:11px;gap:9px}.fp-data div{height:64px}.fp-data b{font-size:17px}
+ .fp-toggle{padding:12px 10px}.fp-controls{gap:10px;padding-top:12px}
+ .fp-node small{font-size:11px}.fp-heading{font-size:12px;letter-spacing:0}
+ #yu-monitor .ym-viewer figure>div{box-shadow:3px 3px black}
+}
+@media(max-width:375px){.fp-tabs button{font-size:14px}.fp-node{font-size:11px}.fp-controls{flex-wrap:wrap}.fp-data{font-size:10px}.fp-data b{font-size:15px}}
+
+#yu-monitor .ym-copy h4{text-wrap:balance}
 details:is([data-project=lift],[data-project=parking]) .project-media figure:only-child{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:4%;background:none;color:var(--ink);padding:0;border:0}
 .project-media figure:only-child figcaption{font:18px/1.45 var(--serif);color:var(--ink)}
 .project-media figure:only-child figcaption b{display:none}
@@ -158,7 +214,7 @@ details:is([data-project=lift],[data-project=parking]) .project-media figure:onl
 </style>
 <header><a class="brand" href="#" aria-label="Felix Sun"><svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" id="sun"></svg><svg class="yu-mark" aria-hidden="true" viewBox="0 0 56 44" fill="currentColor" stroke="none"><path d="M2 22Q17 0 39 18L53 8V36L39 26Q17 44 2 22Z"/><circle cx="15" cy="20" r="2.8" fill="#f5f4ef"/><path d="M23 13Q31 22 23 31" stroke="#f5f4ef" stroke-width="2" fill="none"/></svg>Felix Sun</a><nav><a href="#projects" data-z="作品">Work</a><a href="about.html" data-z="关于">About</a><a href="mailto:zeyusun425@gmail.com" data-z="联系 ↗">Contact ↗</a><button id="lang">中文</button></nav></header>
 <main><section class="hero"><div class="copy"><div class="small eyebrow" data-z="加拿大 · 汉密尔顿">Hamilton, Ontario</div>
-<div class="name"><h1>Felix <em>Sun<svg class="star" aria-hidden="true" viewBox="-50 -50 100 100"><rect x="-7" y="-49" width="14" height="98" transform="rotate(0)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(30)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(60)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(90)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(120)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(150)"/></svg></em></h1><p id="intro" data-z="我在麦克马斯特大学学习自动化。我用 FPGA 控制模型电梯，也用 Python 记录树莓派的运行状态。">I study automation at McMaster University. I worked on an FPGA elevator controller with my team and built a Linux monitor for my Raspberry Pi.</p><div class="links"><a href="#projects" data-z="看看作品 ↓">Selected work <b>↓</b></a><a target="_blank" href="Felix-Sun.pdf" data-z="英文简历 ↗">Résumé <b>↗</b></a></div></div>
+<div class="name"><h1>Felix <em>Sun<svg class="star" aria-hidden="true" viewBox="-50 -50 100 100"><rect x="-7" y="-49" width="14" height="98" transform="rotate(0)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(30)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(60)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(90)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(120)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(150)"/></svg></em></h1><p id="intro" data-z="我在麦克马斯特大学学习自动化。我用 FPGA 控制模型电梯，也为树莓派开发了开源监控工具 FinPulse。">I study automation at McMaster University. I worked on an FPGA elevator controller with my team and built FinPulse, an open-source monitor for my Raspberry Pi.</p><div class="links"><a href="#projects" data-z="看看作品 ↓">Selected work <b>↓</b></a><a target="_blank" href="Felix-Sun.pdf" data-z="英文简历 ↗">Résumé <b>↗</b></a></div></div>
 <div class="strip small"><span data-z="自动化与控制">Automation & Controls</span><span id="time"></span></div></div>
 <figure id="lab"><div class="row small"><span data-z="图 01 · 交互模型">Fig. 01 / Interactive model</span><span id="status" aria-live="polite"></span></div><div id="machine"><svg viewBox="0 0 560 536" aria-label="Elevator simulation" id="art"></svg>
 <div class="floor"><span class="small" data-z="选层">Floor</span><button class="key" data-n="3">3</button><button class="key on" data-n="2">2</button><button class="key" data-n="1">1</button></div>
@@ -217,12 +273,49 @@ details:is([data-project=lift],[data-project=parking]) .project-media figure:onl
 <div class="tbValue"><span data-z="P1 距离">P1 Distance</span><b id="tbD1"></b></div><div class="tbLamp"><span data-z="P1 红灯">P1 Red</span><i id="tbR1" class="red" role="img"></i></div><div class="tbLamp"><span data-z="P1 绿灯">P1 Green</span><i id="tbG1" class="green" role="img"></i></div><div class="tbValue"><span data-z="P2 距离">P2 Distance</span><b id="tbD2"></b></div><div class="tbLamp"><span data-z="P2 红灯">P2 Red</span><i id="tbR2" class="red" role="img"></i></div><div class="tbLamp"><span data-z="P2 绿灯">P2 Green</span><i id="tbG2" class="green" role="img"></i></div><div class="tbValue"><span data-z="P3 距离">P3 Distance</span><b id="tbD3"></b></div><div class="tbLamp"><span data-z="P3 红灯">P3 Red</span><i id="tbR3" class="red" role="img"></i></div><div class="tbLamp"><span data-z="P3 绿灯">P3 Green</span><i id="tbG3" class="green" role="img"></i></div>
 <div class="tbValue"><span data-z="入口距离">Entrance Distance</span><b id="tbD0"></b></div><div class="tbLamp"><span data-z="入口检测">Entrance Detected</span><i id="tbEntry" class="green" role="img"></i></div>
 </div><footer id="tbHint"></footer></div></div></details>
-<details data-project="project" style="overflow-wrap:anywhere"><summary><span class="number">03</span><h3 style="min-width:0" data-z="树莓派系统监控">Raspberry Pi System Monitor</h3><span class="small" style="min-width:0" data-z="Raspberry Pi 5 / Python / SQLite · v8.1.1">Raspberry Pi 5 / Python / SQLite · v8.1.1</span></summary><div class="detail"><div><p style="white-space:pre-line" data-z="我为树莓派 5 做了一款 Linux 桌面监控工具。最初它只显示 CPU 温度，现在能对照四核负载、查看进程，还能从 SQLite 回看读数和告警。">I built a Linux desktop monitor for my Raspberry Pi 5. It started with a CPU temperature readout. Now I can compare all four cores, inspect processes and review readings and alarms in SQLite.</p></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="我关掉程序改代码，重新打开时，图上却多了一条长斜线。程序在关闭期间没有采样。我把曲线从缺测处断开，让读者看得出哪些时段没有数据。">I closed the app to edit the code. When I reopened it, the chart showed a slope across the time it was off. I changed the plot to show exactly where measurements stopped and resumed.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Dashboard · Four cores, temperature and aggregate network rates. The window title reads v8.1." src="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="仪表盘 · 四核负载、温度和整机网络速率。原窗口标题为 v8.1。">Dashboard · Four cores, temperature and aggregate network rates. The window title reads v8.1.</span></figcaption></figure><figure data-media="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Analytics · This view plots 3,419 readings as 585 points. Grey bands mark gaps in sampling." src="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">02</b><span class="media-caption" data-z="历史分析 · 这次查询有 3,419 条记录，绘成 585 个点。灰色区标出采样中断。">Analytics · This view plots 3,419 readings as 585 points. Grey bands mark gaps in sampling.</span></figcaption></figure><figure data-media="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Processes · Of the 220 processes shown here, labwc leads at 20% CPU." src="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">03</b><span class="media-caption" data-z="进程管理 · 这次共列出 220 个进程，labwc 的 CPU 占用最高，为 20%。">Processes · Sorting by CPU usage shows which processes are using the processor.</span></figcaption></figure><figure data-media="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Data Center · SQLite readings at a glance. Readings and alarm events export to separate CSV files." src="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">04</b><span class="media-caption" data-z="数据中心 · 这里显示的是 SQLite 记录的摘要，读数和告警可以分别导出 CSV。">Data Center · SQLite readings at a glance. Readings and alarm events export to separate CSV files.</span></figcaption></figure><figure data-media="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Settings · In this configuration the display refreshes every 500 ms, but the database gets a reading every 10 seconds." src="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">05</b><span class="media-caption" data-z="设置 · 这里设为每 500 毫秒刷新画面，每 10 秒保存一次读数。">Settings · In this configuration the display refreshes every 500 ms, but the database gets a reading every 10 seconds.</span></figcaption></figure></div></details></section>
+<details data-project="project" style="overflow-wrap:anywhere"><summary><span class="number">03</span><h3 style="min-width:0" data-z="FinPulse · 树莓派系统监控">FinPulse · Raspberry Pi System Monitor</h3><span class="small" style="min-width:0" data-z="Python / SQLite / systemd · v10.0">Python / SQLite / systemd · v10.0</span></summary><div class="detail"><div><p style="white-space:pre-line" data-z="我最初只想看树莓派 5 的 CPU 温度。现在，哪怕关掉窗口，我也能在回来后查到负载何时升高、报警持续了多久。">I started with a CPU temperature readout for my Raspberry Pi 5. Now I can close the window and come back to see when the load spiked and how long an alarm lasted.</p><a class="under project-link" style="display:block;width:fit-content;margin-top:16px" href="https://github.com/BoiledYu/FinPulse" rel="noopener noreferrer" target="_blank" data-z="查看项目 ↗">View project ↗</a></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="早期版本把采集写在界面里。我关掉窗口改代码，重新打开时，图上多了一条横跨空白时段的斜线。">In the original app, the dashboard also collected the readings. I closed it to edit the code and came back to a line drawn across a period with no samples.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/978436cf612ef552601c2f92b773c320c701c584.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/978436cf612ef552601c2f92b773c320c701c584.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Overview · The temperature peaks a few seconds after each burst of CPU activity." src="project-media/978436cf612ef552601c2f92b773c320c701c584.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="概览 · 对照四核负载、内存和温度，观察 CPU 峰值过后温度的变化。">Overview · The temperature peaks a few seconds after each burst of CPU activity.</span></figcaption></figure><figure data-media="project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Analytics · Two gaps in an hour of samples. The shaded bands preserve the time each gap lasted." src="project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">02</b><span class="media-caption" data-z="历史分析 · 一小时内有两段缺测。灰色区域保留了中断的时间跨度。">Analytics · Two gaps in an hour of samples. The shaded bands preserve the time each gap lasted.</span></figcaption></figure><figure data-media="project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Smart Alarm · The alarm trips at 75 °C and clears at 70 °C. The event log keeps each transition." src="project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">03</b><span class="media-caption" data-z="智能报警 · 温度达到 75 °C 触发报警，降至 70 °C 才恢复。下方保留每次状态变化。">Smart Alarm · The alarm trips at 75 °C and clears at 70 °C. The event log keeps each transition.</span></figcaption></figure><figure data-media="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Dashboard · Four cores, temperature and aggregate network rates. The window title reads v8.1." src="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">04</b><span class="media-caption" data-z="仪表盘 · 四核负载、温度和整机网络速率。原窗口标题为 v8.1。">Dashboard · Four cores, temperature and aggregate network rates. The window title reads v8.1.</span></figcaption></figure><figure data-media="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Analytics · This view plots 3,419 readings as 585 points. Grey bands mark gaps in sampling." src="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">05</b><span class="media-caption" data-z="历史分析 · 这次查询有 3,419 条记录，绘成 585 个点。灰色区标出采样中断。">Analytics · This view plots 3,419 readings as 585 points. Grey bands mark gaps in sampling.</span></figcaption></figure><figure data-media="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Processes · Sorting by CPU usage shows which processes are using the processor." src="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">06</b><span class="media-caption" data-z="进程管理 · 这次共列出 220 个进程，labwc 的 CPU 占用最高，为 20%。">Processes · Sorting by CPU usage shows which processes are using the processor.</span></figcaption></figure><figure data-media="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Data Center · SQLite readings at a glance. Readings and alarm events export to separate CSV files." src="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">07</b><span class="media-caption" data-z="数据中心 · 这里显示的是 SQLite 记录的摘要，读数和告警可以分别导出 CSV。">Data Center · SQLite readings at a glance. Readings and alarm events export to separate CSV files.</span></figcaption></figure><figure data-media="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Settings · In this configuration the display refreshes every 500 ms, but the database gets a reading every 10 seconds." src="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">08</b><span class="media-caption" data-z="设置 · 这里设为每 500 毫秒刷新画面，每 10 秒保存一次读数。">Settings · In this configuration the display refreshes every 500 ms, but the database gets a reading every 10 seconds.</span></figcaption></figure></div></details></section>
 <!-- Outside the Studio-generated rows so editing project content keeps the illustration. -->
 <template id="ym-study">
 <div class="ym-case">
-<div class="ym-grid">
-<div class="ym-plot">
+  <div class="fp-tabs" role="group" aria-label="Engineering examples / 工程案例">
+    <button type="button" aria-pressed="true" aria-controls="fp-flow"><b>01</b><span data-z="后台采集">Background collection</span></button>
+    <button type="button" aria-pressed="false" aria-controls="fp-gaps"><b>02</b><span data-z="缺测与曲线">Gaps in the chart</span></button>
+  </div>
+  <div class="ym-grid" id="fp-flow">
+    <div class="fp-sim">
+      <div class="fp-heading"><span data-z="数据流 / 模拟读数">Data flow / Simulation</span><span class="fp-time">+00 s</span></div>
+      <div class="fp-map">
+        <div class="fp-node">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="3"/><path d="M4 17h5m-5 7h5m-5 7h5m30-14h5m-5 7h5m-5 7h5M17 4v5m7-5v5m7-5v5M17 39v5m7-5v5m7-5v5M14 25h6l3-9 5 15 2-6h5"/></svg>
+          <strong data-z="采集器">Collector</strong><small>systemd</small>
+        </div>
+        <svg class="fp-fork" viewBox="0 0 80 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80H36V40H76M36 80V120H76M67 33L76 40L67 47M67 113L76 120L67 127"/></svg>
+        <div class="fp-data"><div><span data-z="实时快照">JSON snapshot</span><b class="fp-temp">52.0 °C</b></div><div><span data-z="SQLite 记录">SQLite rows</span><b class="fp-count">120</b></div></div>
+        <svg class="fp-fork fp-out" viewBox="0 0 80 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40H36V120H0M36 80H76M67 73L76 80L67 87"/></svg>
+        <div class="fp-node fp-window">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="7" width="42" height="29" rx="2"/><path d="M24 36V42M15 42H33"/><path class="fp-trace" d="M8 26L14 20L20 24L28 15L34 21L40 17"/></svg>
+          <strong data-z="仪表盘">Dashboard</strong><small><span data-z="已打开">Open</span><span data-z="已关闭" hidden>Closed</span></small>
+        </div>
+      </div>
+      <div class="fp-controls">
+        <button type="button" class="fp-toggle"><span data-z="模拟关闭窗口">Close dashboard</span><span hidden data-z="重新打开">Reopen dashboard</span></button>
+        <div role="status">
+          <span data-z="试着关闭窗口，观察接下来 30 秒的记录。">Close the window to simulate 30 seconds of collection.</span>
+          <span hidden data-z="窗口已关闭，采集器仍在写入数据。">The window is closed. The collector is still writing.</span>
+          <span hidden data-z="新增 3 条记录。重新打开窗口查看结果。">Three rows added. Reopen the window to reconnect.</span>
+          <span hidden data-z="已重新连接。窗口关闭期间的 3 条记录都在。">Reconnected. All three readings are in the history.</span>
+        </div>
+      </div>
+    </div>
+    <div class="ym-copy">
+      <div class="ym-label" data-z="架构 / v10.0">Architecture / v10.0</div>
+      <h4 data-z="关掉窗口，还会采样吗？">What keeps running when I close the window?</h4>
+      <p data-z="我把采集器从 Tkinter 界面里拆了出来，交给 systemd 独立运行。默认每秒刷新一次 JSON 快照，每 10 秒存一条读数到 SQLite。">I moved collection out of Tkinter and into a systemd user service. By default the collector refreshes a JSON snapshot every second and writes a reading to SQLite every 10 seconds.</p>
+      <p data-z="重新打开时，界面读取最新快照和历史记录。若心跳过期，就隐藏旧读数，避免把它当成实时数据。">When I reopen the dashboard, it reads the latest snapshot and history. If the heartbeat expires, it hides stale values.</p>
+    </div>
+  </div>
+  <div class="ym-grid" id="fp-gaps" hidden>
+    <div class="ym-plot">
 <div class="ym-top"><span data-z="CPU 温度 / 示意数据，非实测" class="ym-label" style="color:#fff">CPU TEMP / ILLUSTRATIVE DATA</span>
 <div class="ym-switch" role="group" aria-label="Chart version / 图表版本">
 <button type="button" aria-pressed="false" data-z="v8.1 修复前">v8.1 Before</button><button type="button" aria-pressed="true" data-z="v8.1.1 修复后">v8.1.1 Fixed</button>
@@ -240,76 +333,163 @@ details:is([data-project=lift],[data-project=parking]) .project-media figure:onl
 <div aria-live="polite"><p class="ym-new" data-z="50 秒到 100 秒之间没有读数。灰色代表缺测，不能据此判断设备故障或温度为零。">No readings between 50 and 100 seconds. The grey band marks a gap in sampling. It tells us nothing about the temperature in between.</p>
 <p class="ym-old" data-z="橙色斜线连起了两次读数，看似持续降温，但中间没有一个采样点。">The orange line suggests steady cooling, even though there isn’t a single reading along it.</p></div>
 </div>
-<div class="ym-copy">
-<div class="ym-label" data-z="绘图修复 / v8.1 → v8.1.1">Chart fix / v8.1 → v8.1.1</div>
-<h4 data-z="这 50 秒里，温度一直在下降吗？">Did it cool steadily for 50 seconds?</h4>
-<p data-z="我先检查原始时间戳。相邻读数的间隔超过当前采样周期的三倍，就从这里断开。默认每 10 秒采样一次，超过 30 秒才分段。">I check the raw timestamps first. If two readings are more than three sampling intervals apart, I split the series. With the default 10-second interval, that means a gap over 30 seconds.</p>
-<p data-z="每段分别降采样、绘图。SQLite 里的原始记录不变，统计值仍由完整样本计算。切换版本，可以对照同一组示意数据。">I downsample and draw each segment separately. The SQLite records stay intact, and statistics still use all samples in the selected period. Switch versions to compare the same example.</p>
-</div></div>
-<details class="ym-more"><summary data-z="技术细节、开发历程与后续计划">Implementation, build history &amp; next steps</summary><div class="ym-path"><span>Linux · sysfs / psutil / vcgencmd</span><b>→ Python</b><span data-z="→ Tkinter 仪表盘与告警">→ Tkinter dashboard &amp; alerts</span><b>→ SQLite</b><span data-z="→ 历史分析 / CSV">→ Analytics / CSV</span></div>
-<div class="ym-spec">
-<div><h4 data-z="实时仪表盘">Live dashboard</h4><p data-z="查看 CPU 温度、四核负载、频率、内存、磁盘、开机时长和整机上下行速率。硬件状态检查可提示欠压与降频。">I can check temperature, load on each core, clock speed, RAM, disk usage, uptime and aggregate upload and download rates. Hardware flags warn of undervoltage or throttling.</p></div>
-<div><h4 data-z="进程管理">Process Manager</h4><p data-z="按名称、PID 或用户查找进程，按资源占用排序。请求结束进程前，程序会核对进程身份、检查受保护项并要求确认。">Search by name, PID or user and sort by resource use. Before requesting termination, the app checks process identity and protected entries and asks for confirmation.</p></div>
-<div><h4 data-z="数据中心">Data Center</h4><p data-z="默认每秒刷新界面，每 10 秒写一次读数。SQLite 保留读数和告警事件，可分别导出 CSV。关闭桌面应用后采集停止。">By default, the display refreshes every second and logs a reading every 10 seconds. Readings and alarm events export to separate CSV files. Closing the app stops collection.</p></div>
-<div><h4 data-z="设置中心">Settings Center</h4><p data-z="用 JSON 保存告警阈值、界面刷新与采样周期、读数保留期限和主题。我曾暂时调低温度阈值来验证报警，随后恢复设置。">JSON stores thresholds, refresh and sampling intervals, retention and theme. I tested an alarm by temporarily lowering its threshold, then restored the setting.</p></div>
-<div><h4 data-z="分析中心">Analytics Center</h4><p data-z="选择时间范围，查看温度、CPU、内存或磁盘趋势与最小值、平均值、最大值和样本数。早期记录没有保存当时的采样周期，断点判断仍有局限。">Filter by time to inspect temperature, CPU, RAM or disk trends alongside min, mean, max and sample count. Older records lack interval metadata, so changing the interval can affect gap detection.</p></div>
-<div><h4 data-z="从原型到桌面应用">Testing on the Pi</h4><p data-z="我配置环境、选择功能、逐版修改代码并在实机排错，最后通过自定义 SVG 图标从系统菜单启动。这个过程把自动化课程中的数据采集、HMI 和历史记录串了起来。">I set up the Pi, chose the features and tested each iteration on hardware. I deployed it with an SVG menu launcher, bringing data acquisition, HMI design and historical logging into one project.</p></div>
-</div>
-<div class="ym-plan"><b data-z="开发历程">Build history</b><p data-z="v1 温度窗口 → v2–3 仪表与滚动曲线 → v4 告警 → v5 三栏布局 → v7 进程 → v7.1 日志 → v8 设置 → v8.1 分析 → v8.1.1 断点检测">v1 Temperature → v2–3 Gauges and trends → v4 Alerts → v5 Three-column layout → v7 Processes → v7.1 Logging → v8 Settings → v8.1 Analytics → v8.1.1 Gap detection</p></div>
-<div class="ym-plan"><b class="ym-label" data-z="后续计划 · 尚未实现">Planned / not shipped</b><p data-z="v8.2 告警延迟与回差 · v9.0 分网卡监控 · v9.1 后台采集服务 · v10.0 打包与测试。另考虑用 Flask 实现手机浏览器访问。">v8.2 Alarm delay and hysteresis · v9.0 Per-interface network monitoring · v9.1 Background collection · v10.0 Packaging and testing. A mobile browser view using Flask is under consideration.</p></div>
-</details></div></template>
+    <div class="ym-copy">
+      <div class="ym-label" data-z="绘图修复 / v8.1 → v8.1.1">Chart fix / v8.1 → v8.1.1</div>
+      <h4 data-z="这 50 秒里，温度一直在下降吗？">Did it cool steadily for 50 seconds?</h4>
+      <p data-z="我先检查原始时间戳。相邻读数的间隔超过当前采样周期的三倍，就从这里断开。默认每 10 秒采一次，超过 30 秒才分段。">I split the series when two timestamps are more than three sampling intervals apart. With the default 10-second interval, that means a gap over 30 seconds.</p>
+      <p data-z="分段后再分别降采样，既保留峰值，也避免跨过空白连线。切换修复前后，可以对照同一组示意数据。">I downsample each segment separately to preserve peaks and keep missing intervals visible. Switch versions to compare the same samples.</p>
+    </div>
+  </div>
+  <details class="ym-more"><summary data-z="报警逻辑、测试与版本历程">Alarm logic, testing and version history</summary>
+    <div class="ym-spec">
+      <div><h4 data-z="触发和恢复">Alarm thresholds</h4><p data-z="默认 CPU 占用率达到 90% 并持续 10 秒才报警，降至 85% 才恢复。确认只表示已看到报警，故障仍会保留到恢复。">By default, CPU usage must stay at or above 90% for 10 seconds to trigger an alarm. It clears at 85% or below. Acknowledging the alarm leaves it visible until recovery.</p></div>
+      <div><h4 data-z="分网卡监控">Per-interface traffic</h4><p data-z="分别记录各网卡收发的字节数。用两次计数之差除以经过的时间得到速率。网卡计数重置后，先等待下一次读数。">FinPulse divides the change in each interface’s byte counters by the elapsed time. When a counter resets, the rate stays blank until the next sample.</p></div>
+      <div><h4 data-z="Linux 自动化测试">Linux verification</h4><p data-z="v10.0 在 Ubuntu 上通过 28 项自动化测试。另测了安装与重装、临时服务重启和 10 个页面的语言切换。树莓派固件和实际温度报警需在硬件上验证。">All 28 tests passed on Ubuntu for v10.0. Separate checks covered reinstallation, service restarts and language switching on 10 pages. Pi firmware and thermal alarms still need hardware checks.</p></div>
+    </div>
+    <div class="ym-plan"><b data-z="开发历程">Build history</b><p data-z="v1 温度窗口 → v4 告警 → v7 进程管理 → v8.1.1 曲线断点 → v10.0 后台采集、双语界面与开源发布">v1 Temperature display → v4 Alarms → v7 Process manager → v8.1.1 Gap detection → v10.0 Background collection, bilingual dashboard and open-source release</p></div>
+  </details>
+</div></template>
+
+
+
+
 <script>
 (()=>{
   const row = [...document.querySelectorAll('#projects > details[data-project="project"]')]
-    .find(item => /Raspberry Pi System Monitor|树莓派系统监控/i.test(item.querySelector('h3')?.textContent + ' ' + item.querySelector('h3')?.dataset.z))
+    .find(item => item.querySelector('.project-link')?.href === 'https://github.com/BoiledYu/FinPulse' ||
+      /FinPulse|Raspberry Pi System Monitor|树莓派系统监控/i.test(item.querySelector('h3')?.textContent + ' ' + item.querySelector('h3')?.dataset.z))
   if (!row) return
   row.id = 'yu-monitor'
-  row.querySelector('summary').insertAdjacentHTML('afterend',
-    '<div class="ym-meta"><img src="project-media/yu-monitor.svg" alt="" width="38" height="38"><strong data-z="v8.1.1 · 已在个人树莓派部署">v8.1.1 · Deployed on my Pi</strong><span data-z="个人工程项目 / 2026 年 12 月 · 持续迭代">Personal project / Dec 2026 · In development</span><span>Raspberry Pi 5 · Raspberry Pi OS · Python · Tkinter · psutil · SQLite</span></div>')
+  const find = selector => row.querySelector(selector)
+  const info = find('.detail, .parkintro')
+  const notes = find('.inset p')
+  const source = find('.project-link')
+  const gallery = find('.project-media')
+  const figures = [...row.querySelectorAll('figure[data-media]')]
+  const viewer = document.createElement('div')
+  viewer.className = 'ym-viewer'
+  info.before(viewer)
+  viewer.innerHTML = `<div class="fp-lead">
+    <div class="ym-meta"><img src="project-media/yu-monitor.svg" width="46" height="46" alt=""><div><b>FinPulse v10.0</b><span data-z="开源项目 · MIT 许可证">Open source · MIT license</span></div></div>
+    <div class="fp-links"><a href="https://github.com/BoiledYu/FinPulse/actions/runs/51003714924" target="_blank" rel="noopener noreferrer" data-z="✓ 28 项测试通过 ↗">✓ 28 tests passed ↗</a></div>
+  </div>`
+  const lead = find('.fp-lead')
+  const links = find('.fp-links')
+  links.before(info)
+  if (source) {
+    if(source.href==='https://github.com/BoiledYu/FinPulse'){
+      source.textContent='GitHub ↗'
+      source.dataset.z='GitHub 源码 ↗'
+    }
+    source.removeAttribute('style')
+    links.prepend(source)
+  }
   row.append(document.getElementById('ym-study').content.cloneNode(true))
-  // Keep the Studio media records as the source, including after a reorder.
-  const gallery = row.querySelector('.project-media')
-  if (gallery && !gallery.querySelector('video')) {
-    const figures = [...gallery.querySelectorAll('figure[data-media]')]
-    const viewer = document.createElement('div')
-    viewer.className = 'ym-viewer'
-    viewer.innerHTML = '<div class="ym-menu" role="group" aria-label="Screenshots / 实机截图"><div class="ym-label" data-z="实机截图 / 树莓派 5">On device / Raspberry Pi 5</div></div>'
-    const menu = viewer.firstChild
-    gallery.before(viewer)
+  if (notes) {
+    find('#fp-gaps .ym-copy h4').after(notes)
+    find('.inset').remove()
+  }
+  if (figures.length && !gallery.querySelector('video')) {
     viewer.append(gallery)
     gallery.setAttribute('aria-live','polite')
+    const menu = document.createElement('div')
+    menu.className='ym-menu'
+    menu.setAttribute('role','group')
+    menu.setAttribute('aria-label','Screenshots / 界面截图')
+    lead.append(menu)
+    // Classify by immutable media names to keep the labels accurate after Studio reorders.
+    const demo = new Set(["project-media/978436cf612ef552601c2f92b773c320c701c584.jpg","project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg","project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg"])
+    const archive = new Set(["project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg","project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg","project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg","project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg","project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg"])
+    const group = figure => demo.has(figure.dataset.media)?'demo':archive.has(figure.dataset.media)?'archive':'other'
+    const types = [...new Set(figures.map(group))]
+    const labels = {demo:['v10.0','v10.0'],archive:['v8.1 · On device','v8.1 · 实机'],other:['More','其他']}
+    const tabs = document.createElement('div')
+    tabs.className='fp-versions'
+    menu.append(tabs)
+    const versions = types.map(kind=>{
+      const tab=document.createElement('button')
+      tab.type='button'
+      tab.textContent=labels[kind][0]
+      tab.dataset.z=labels[kind][1]
+      tab.onclick=()=>select(figures.findIndex(f=>group(f)===kind))
+      tabs.append(tab)
+      return tab
+    })
     const buttons = figures.map((figure,i)=>{
-      const button = document.createElement('button')
-      const caption = figure.querySelector('.media-caption')
-      const name = document.createElement('span')
-      const number = String(i+1).padStart(2,'0')
-      button.type = 'button'
-      const counter = document.createElement('b')
-      counter.textContent = number
-      name.textContent = caption.textContent.split(' · ')[0] || 'Image '+number
-      name.dataset.z = caption.dataset.z.split(' · ')[0] || '图 '+number
-      button.append(counter,name)
-      button.onclick = ()=>select(i)
+      const button=document.createElement('button')
+      button.type='button'
+      const caption=figure.querySelector('.media-caption')
+      const number=String(figures.slice(0,i+1).filter(f=>group(f)===group(figure)).length).padStart(2,'0')
+      const name=document.createElement('span'),index=document.createElement('b')
+      name.textContent=caption.textContent.split(' · ')[0]||'Image '+number
+      name.dataset.z=caption.dataset.z.split(' · ')[0]||'图 '+number
+      index.textContent=number
+      button.append(index,name)
+      button.onclick=()=>select(i)
       menu.append(button)
+      if(group(figure)!=='other'){
+        const mark=document.createElement('span')
+        mark.className='fp-mark'
+        const mock=group(figure)==='demo'
+        mark.textContent=mock?'v10.0 · Simulated data':'v8.1 · Raspberry Pi 5'
+        mark.dataset.z=mock?'v10.0 · 模拟数据':'v8.1 · 树莓派 5 实机'
+        caption.before(mark)
+      }
       return button
     })
     function select(index){
+      const active=group(figures[index])
+      versions.forEach((b,i)=>b.setAttribute('aria-pressed',String(types[i]===active)))
       figures.forEach((figure,i)=>{
-        figure.hidden = i!==index
+        figure.hidden=i!==index
+        buttons[i].hidden=group(figure)!==active
         buttons[i].setAttribute('aria-pressed',String(i===index))
       })
     }
-    menu.insertAdjacentHTML('beforeend','<small data-z="点击图片放大。截图已裁切，隐私字段已遮挡。">Open an image for detail. Screenshots cropped for privacy.</small>')
     select(0)
+  } else {
+    viewer.classList.add('fp-text-only')
   }
-  const plot = row.querySelector('.ym-plot')
-  const controls = plot.querySelectorAll('button')
-  controls.forEach((button,index) => button.addEventListener('click',()=>{
-    plot.toggleAttribute('data-old', index===0)
-    controls.forEach(other=>other.setAttribute('aria-pressed',String(other===button)))
+  const tabs=[...row.querySelectorAll('.fp-tabs button')]
+  tabs.forEach(tab=>tab.onclick=()=>tabs.forEach(other=>{
+    other.setAttribute('aria-pressed',String(other===tab))
+    document.getElementById(other.getAttribute('aria-controls')).hidden=other!==tab
   }))
-
+  const plot=find('.ym-plot')
+  const controls=plot.querySelectorAll('button')
+  controls.forEach((button,index)=>button.onclick=()=>{
+    plot.toggleAttribute('data-old',index===0)
+    controls.forEach(other=>other.setAttribute('aria-pressed',String(other===button)))
+  })
+  const sim=find('.fp-sim'),toggle=find('.fp-toggle')
+  let closed=false,timer,step=0,base=120
+  function show(selector,index){
+    sim.querySelectorAll(selector).forEach((el,i)=>el.hidden=i!==index)
+  }
+  function advance(n){
+    step=n
+    find('.fp-temp').textContent=['52.0','53.4','55.1','54.6'][n]+' °C'
+    find('.fp-count').textContent=base+n
+    find('.fp-time').textContent='+'+String(n*10).padStart(2,'0')+' s'
+    show('[role=status] span',n===3?2:1)
+    if(n<3)timer=setTimeout(()=>advance(n+1),700)
+  }
+  toggle.onclick=()=>{
+    closed=!closed
+    sim.classList.toggle('fp-closed',closed)
+    show('.fp-toggle span',+closed)
+    show('.fp-window small span',+closed)
+    clearTimeout(timer)
+    if(closed) advance(matchMedia('(prefers-reduced-motion: reduce)').matches?3:0)
+    else {
+      if(step<3)advance(3)
+      base+=3
+      show('[role=status] span',3)
+    }
+  }
 })()
+
+
 </script>
 <a id="bio" href="about.html"><span data-z="认识一下<i class=fish-key style=font-style:normal>鱼</i>">More about Felix</span><span>↗</span></a>
 <footer><a href="mailto:zeyusun425@gmail.com">zeyusun425@gmail.com ↗</a><a href="https://www.linkedin.com/in/zeyu-sun-08191a259/">LinkedIn ↗</a><a href="#" data-z="返回顶部 ↑">Back to top ↑</a></footer></main>
@@ -627,7 +807,7 @@ bayNote.textContent='The ThingsBoard backup covers two bays (P1 and P2). This st
 bayNote.style.cssText='border-top:1px solid;padding-top:14px;font-size:16px;line-height:1.5'
 $('lot').before(bayNote)
 function locateProject(){
- const id=location.hash==='#dashboard'?'parking':location.hash.slice(1)
+ const id=location.hash==='#dashboard'?'parking':location.hash==='#finpulse'?'yu-monitor':location.hash.slice(1)
  if(['parking','lift','yu-monitor'].includes(id))document.getElementById(id)?.scrollIntoView({behavior:'instant'})
 }
 locateProject()
