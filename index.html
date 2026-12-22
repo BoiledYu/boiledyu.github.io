@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Felix Sun — Automation & Controls</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Felix Sun, automation engineering student at McMaster. Explore an FPGA elevator, an Arduino parking controller and a Raspberry Pi Linux monitor."><title>Felix Sun — Automation & Controls</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;--ink:#19392e;--paper:#f8f6ee;--rule:#bdc6bb;--quiet:#4d6359;--field:#e1e8dd;--serif:Georgia,'Times New Roman','SimSun',serif}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Segoe UI',Arial,'Microsoft YaHei',sans-serif}body:after{content:'';pointer-events:none;position:fixed;inset:0;opacity:.055;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.9' d='M0 0h160v160H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
@@ -7,7 +7,7 @@ header,nav,.brand,.links,footer,figcaption,.strip,.row,summary,.floor{display:fl
 .hero{display:grid;grid-template-columns:46fr 54fr;gap:3%;padding:clamp(25px,3vw,54px) 0;border-bottom:1px solid}
 .copy{display:flex;flex-direction:column;justify-content:space-between;padding:12px 0 5px}.small,.number,svg text{font:12px/1.5 Consolas,monospace;letter-spacing:.052em;color:var(--quiet)}.eyebrow{display:flex;align-items:center;gap:12px}.eyebrow:before{content:'';width:7px;height:7px;border-radius:100%;background:#557c59}.name{padding:48px 0}h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}h1{font-size:clamp(74px,8.75vw,145px);letter-spacing:-.075em;line-height:1;margin-left:-.03em}h1 em{letter-spacing:-.085em}p{color:var(--quiet);margin:0}#intro{font:clamp(21px,1.85vw,32px)/1.4 var(--serif);letter-spacing:-.024em;max-width:29ch;margin:28px 0 35px;color:#344f42}.links a, .under{border-bottom:1px solid;padding-bottom:4px}.links a:hover,.under:hover{border-bottom-color:transparent}.links b{padding-left:12px;font-weight:400}.strip{max-width:375px;gap:16px;justify-content:start}.strip span+span:before{content:'✳';margin-right:16px}
 figure{margin:0;position:relative;background:var(--field);padding:20px 24px 15px;border:1px solid #cbd6c9;overflow:hidden}.row{gap:10px;justify-content:space-between}#art{width:100%;height:clamp(405px,52vh,650px);display:block}svg text{fill:var(--quiet)}.floor{position:absolute;right:6%;top:50%;transform:translateY(-50%);flex-direction:column;gap:11px}.key{border-radius:50%;border:1px solid #7b9482;width:42px;height:42px;font:italic 22px var(--serif);transition:.28s}.key:hover{background:#f8f6ee88}.key.on{background:var(--ink);color:var(--paper);outline:1px solid var(--ink);outline-offset:2px}.floor .small{margin-bottom:4px}figcaption{border-top:1px solid #a9bbae;padding-top:12px;font:italic 17px var(--serif)}#mode{display:flex;align-items:center;gap:8px;font:13px 'Segoe UI',sans-serif}#mode:before{content:'+';font-size:19px}.eng #mode:before{content:'−'}.diag{display:none}.eng .diag{display:block}.eng .normal{display:none}.eng #car{opacity:.64}.eng .lit polygon{fill:#fbda86}.eng .lit{filter:drop-shadow(0 0 3px #c98)}
-section:not(.hero){padding:48px 0 65px}h2{font-size:clamp(42px,4.5vw,72px);letter-spacing:-.055em;line-height:1.1;margin-bottom:30px}details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule)}summary{cursor:pointer;padding:25px 0;list-style:none;gap:25px}summary::-webkit-details-marker{display:none}h3{font-size:clamp(24px,2.4vw,40px);letter-spacing:-.04em;flex:1}summary:after{content:'+';font:28px var(--serif)}details[open] summary:after{content:'−'}.detail{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:0 5% 35px 45px}.detail p{max-width:58ch}.detail .under{margin-top:18px;display:inline-block}.inset{padding:20px 24px;background:#e9ebe0}#slots{display:flex;gap:7px;margin:14px 0}#slots span{border:1px solid #87988a;height:47px;flex:1;display:grid;place-items:center}.taken:before{content:'';background:var(--ink);width:22px;height:36px;border-radius:6px;box-shadow:inset 0 9px #61776d,inset 0 -9px #61776d}#about{display:grid;grid-template-columns:40% 60%;border-top:1px solid}#about p{font:23px/1.5 var(--serif);max-width:50ch}footer{border-top:1px solid;padding:25px 0 38px;gap:16px;flex-wrap:wrap}
+section:not(.hero){padding:48px 0 65px}h2{font-size:clamp(42px,4.5vw,72px);letter-spacing:-.055em;line-height:1.1;margin-bottom:30px}details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule)}summary{cursor:pointer;padding:25px 0;list-style:none;gap:25px}summary::-webkit-details-marker{display:none}h3{font-size:clamp(24px,2.4vw,40px);letter-spacing:-.04em;flex:1}summary:after{content:'+';font:28px var(--serif)}details[open]>summary:after{content:'−'}.detail{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:0 5% 35px 45px}.detail p{max-width:58ch}.detail .under{margin-top:18px;display:inline-block}.inset{padding:20px 24px;background:#e9ebe0}#slots{display:flex;gap:7px;margin:14px 0}#slots span{border:1px solid #87988a;height:47px;flex:1;display:grid;place-items:center}.taken:before{content:'';background:var(--ink);width:22px;height:36px;border-radius:6px;box-shadow:inset 0 9px #61776d,inset 0 -9px #61776d}#about{display:grid;grid-template-columns:40% 60%;border-top:1px solid}#about p{font:23px/1.5 var(--serif);max-width:50ch}footer{border-top:1px solid;padding:25px 0 38px;gap:16px;flex-wrap:wrap}
 :lang(zh) #intro,:lang(zh) #about p{font-family:'Microsoft YaHei',sans-serif;font-size:19px;line-height:1.9}:lang(zh) h2,:lang(zh) h3{letter-spacing:0}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:24px}.copy{padding:0}.name{padding:35px 0}.strip{display:none}#art{height:auto}.detail,#about{grid-template-columns:1fr;gap:25px}.detail{padding:0 0 30px}.brand{font-size:0;gap:0}nav{gap:16px;font-size:14px}header{height:70px}#lang{padding-left:12px}#intro{margin:20px 0 26px}.name{padding-bottom:8px}summary .small{display:none}summary{gap:14px}figure{padding:14px 12px}.floor{right:4%;gap:8px}.key{width:34px;height:34px;font-size:18px}.floor .small{font-size:10px}figcaption{font-size:15px}#mode{font-size:12px}#about h2{margin:0}.row.small{font-size:10px}footer{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -64,19 +64,110 @@ details{border-top:2px solid}details:first-of-type{border:0}summary:hover{color:
 #lot .hit{cursor:pointer;fill:transparent;stroke:transparent;stroke-width:3}#lot .hit:hover,#lot .hit.sel{stroke:#edff38;stroke-dasharray:6 4}#lot .hit[aria-disabled=true]{pointer-events:none;stroke:none}
 #lot .hint{color:white;font-size:14px;margin:4px 0 14px}#yard .sid{font:bold 15px Consolas,monospace;fill:#fff}#yard .echo{opacity:.25}#yard .near .echo{opacity:1;stroke:#edff38}#lot .parkbar{gap:8px}
 @media(max-width:900px){#lot .console{display:block;margin:12px 0}#hmi{margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:12px;padding:12px}#hmi small{margin:0 0 4px}#lot .pick{flex:0 0 28%;min-width:0}#gate,#leave{flex:1 1 43%}#lot #spaces{font-size:13px}#hmi h4{font-size:12px}}
-#lot .pick:before{content:"";display:inline-block;width:8px;height:8px;background:var(--light);margin-right:5px;border:1px solid #111}#lot .hit:hover,#lot .hit.sel{stroke:white}#lot .hit.sel{stroke-dasharray:none}#lot .parkbar button:disabled{cursor:not-allowed}#bio{display:flex;align-items:center;justify-content:space-between;border-top:3px solid;padding:24px 3.5%;font:clamp(34px,5vw,86px)/1 Impact,"Arial Black",sans-serif;text-transform:uppercase}#bio:hover{background:var(--acid)}#bio span:last-child{color:var(--blue)}.brand .yu-mark{display:none}html[lang=zh] .brand #sun{display:none}html[lang=zh] .brand .yu-mark{display:block;stroke-width:0}html[lang=zh] .brand .yu-mark path:last-child{stroke-width:2}</style>
+#lot .pick:before{content:"";display:inline-block;width:8px;height:8px;background:var(--light);margin-right:5px;border:1px solid #111}#lot .hit:hover,#lot .hit.sel{stroke:white}#lot .hit.sel{stroke-dasharray:none}#lot .parkbar button:disabled{cursor:not-allowed}#bio{display:flex;align-items:center;justify-content:space-between;border-top:3px solid;padding:24px 3.5%;font:clamp(34px,5vw,86px)/1 Impact,"Arial Black",sans-serif;text-transform:uppercase}#bio:hover{background:var(--acid)}#bio span:last-child{color:var(--blue)}.brand .yu-mark{display:none}html[lang=zh] .brand #sun{display:none}html[lang=zh] .brand .yu-mark{display:block;stroke-width:0}html[lang=zh] .brand .yu-mark path:last-child{stroke-width:2}/* Yu System Monitor — local styles for the case study */
+#yu-monitor .ym-meta,.ym-label,.ym-switch,.ym-axis,.ym-path,.ym-plan b{font:700 13px/1.5 Consolas,monospace}
+#yu-monitor .ym-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:0 0 22px}
+.ym-meta strong{background:var(--blue);color:white;padding:5px 10px}
+
+#yu-monitor .ym-meta img{width:38px;height:38px;border-radius:9px}
+#yu-monitor .ym-viewer{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,3fr);gap:3%;margin:0 0 34px;border-top:2px solid;padding-top:22px}
+.ym-menu{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.ym-menu button{display:flex;align-items:center;text-align:left;gap:12px;padding:14px 10px;border-bottom:1px solid;font:700 17px/1.25 var(--serif)}
+.ym-menu button b{font:700 12px Consolas,monospace}
+.ym-menu button:hover{background:var(--acid);color:#101010}
+.ym-menu button[aria-pressed=true]{background:var(--blue);color:white}
+.ym-menu button[aria-pressed=true]:after{content:'→';margin-left:auto}
+.ym-menu .ym-label{margin-bottom:16px}
+.ym-menu small{margin-top:16px;font:13px/1.5 var(--serif)}
+#yu-monitor .ym-viewer figure{background:none;color:var(--ink);border:0;padding:0;box-shadow:none}
+.ym-viewer figcaption b.small{display:none}.ym-viewer figure[hidden]{display:none}
+.ym-viewer figure a{background:#10151e}
+.ym-viewer figure img{width:100%;object-fit:contain;aspect-ratio:1.83}
+#yu-monitor .ym-viewer figcaption{font:15px/1.45 var(--serif);justify-content:start;color:var(--ink)}
+#yu-monitor .ym-viewer .media-caption:after{content:' ↗';color:var(--blue)}
+#yu-monitor .ym-viewer .project-media{display:block!important;padding:0!important}
+#yu-monitor .ym-more{border-block:2px solid}
+#yu-monitor .ym-more summary{font-weight:bold;padding:14px 0}
+@media(max-width:760px){
+ #yu-monitor .ym-viewer{grid-template-columns:1fr;gap:14px}
+ .ym-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .ym-menu .ym-label,.ym-menu small{grid-column:1/-1;margin:4px 0}
+ .ym-menu button{justify-content:center;padding:9px 2px;font-size:13px;min-height:44px;border:1px solid}
+ .ym-menu button:nth-of-type(4){grid-column:span 2}.ym-menu button b,.ym-menu button[aria-pressed=true]:after{display:none}
+ .ym-viewer figure img{aspect-ratio:auto}
+}
+.ym-case{padding-bottom:32px}
+.ym-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:4%;align-items:center}
+.ym-plot{background:#101010;color:var(--paper);padding:clamp(15px,2vw,32px)}
+.ym-top,.ym-axis,.ym-switch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ym-switch{gap:0;border:1px solid #ccc}
+.ym-switch button{padding:10px 14px;color:white}
+.ym-switch button[aria-pressed=true]{color:#111;background:var(--acid)}
+.ym-switch button:focus-visible{outline:3px solid #68ebff;outline-offset:3px}
+.ym-plot svg{display:block;width:100%;margin:14px 0 4px}
+.ym-axis{font-size:12px;color:#ddd}
+#yu-monitor .ym-plot p{color:var(--paper);font-size:14px;line-height:1.5;margin:18px 0 0}
+.ym-plot[data-old] .ym-new,.ym-plot:not([data-old]) .ym-old{display:none}
+.ym-copy h4{font:900 clamp(28px,3vw,48px)/1.05 var(--serif);letter-spacing:-.05em;margin:10px 0 16px}
+.ym-copy p,.ym-spec p,.ym-plan p{font-size:16px;line-height:1.55;margin:8px 0}
+.ym-label{color:var(--blue);text-transform:uppercase}
+.ym-path{margin:28px 0 14px;padding:14px 0;border-block:2px solid;display:flex;flex-wrap:wrap;gap:6px 16px}
+.ym-path b{color:var(--blue)}
+.ym-spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 4%;padding:12px 0 22px}
+.ym-spec h4{margin:0;font:900 21px/1.25 var(--serif);letter-spacing:-.03em}
+.ym-plan{border-top:1px solid;display:grid;grid-template-columns:1fr 3fr;gap:12px;align-items:baseline;padding-top:8px}
+@media(max-width:880px){.ym-grid,.ym-plan{grid-template-columns:1fr;gap:18px}.ym-spec{grid-template-columns:1fr 1fr}.ym-plan{gap:2px}}
+@media(max-width:580px){.ym-spec{grid-template-columns:1fr;gap:10px}.ym-plot svg{margin-top:18px}.ym-switch{width:100%}.ym-switch button{flex:1}.ym-axis{font-size:11px}.ym-copy h4{line-height:1.14}}
+details:is([data-project=lift],[data-project=parking]) .project-media figure:only-child{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:4%;background:none;color:var(--ink);padding:0;border:0}
+.project-media figure:only-child figcaption{font:18px/1.45 var(--serif);color:var(--ink)}
+.project-media figure:only-child figcaption b{display:none}
+.project-media figure:only-child .media-caption:after{content:' ↗';color:var(--blue)}
+@media(max-width:700px){details:is([data-project=lift],[data-project=parking]) .project-media figure:only-child{display:block}.project-media figure:only-child figcaption{font-size:15px}}
+
+#parking .project-media figure{background:none;border:0;padding:0;box-shadow:none;color:var(--ink)}
+#parking .project-media figure>div{aspect-ratio:1.55}
+#parking .project-media a,#parking .project-media img{height:100%}
+#parking .project-media figcaption{font:16px/1.45 var(--serif)}
+#parking .project-media figcaption b{color:var(--blue)}
+#tb{container-type:inline-size;background:#eee;color:#222;margin-top:22px;font:14px/1.2 Arial,sans-serif;letter-spacing:normal;text-transform:none}
+#tb header,#tb footer{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;background:white;padding:12px 3%;font:14px/1.4 Arial,sans-serif;position:static;min-height:0;height:auto;border:0}
+#tb header span{color:#555;font:700 12px monospace}
+.tbGrid{display:grid;grid-template-columns:1.28fr 1fr 1fr;grid-template-rows:repeat(6,clamp(68px,9cqw,98px));gap:clamp(4px,1cqw,10px);padding:2%;max-width:900px;margin:auto}
+.tbGrid>*,.tbTop>*{background:#e7e8ea;box-shadow:0 2px 5px #0004;border-radius:5px;min-width:0}
+#tb button{border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+#tb button:focus-visible,#tb button:enabled:hover{outline:3px solid var(--blue)}
+#tb button:disabled{cursor:default;opacity:1}
+#tbMode,.tbLamp{display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;color:#555;font-size:clamp(11px,1.6cqw,17px);text-align:center}
+#tb #tbMode{background:#e7e8ea;font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+.tbTop{grid-column:2/4;grid-row:1/3;align-self:start;height:55%;display:grid;grid-template-columns:1fr 1fr;gap:inherit;box-shadow:none}
+.tbLamp i,#tbMode i{height:57%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#818e82,#344339 65%,#161c17);box-shadow:inset 0 0 5px #111,0 1px 5px #0009}
+#tb i.on{background:radial-gradient(#afffaf,#66bc66);box-shadow:inset 0 0 4px #164c18,0 0 6px #36aa46}
+#tb i.red.on{background:radial-gradient(#ff6655,#d73a30);box-shadow:inset 0 0 4px #861305,0 0 6px #cc3827}
+#tb .tbControl,#tb .tbValue{background:white;border-radius:0;padding:6px 3%;font-size:clamp(11px,2cqw,22px)}
+#tb .tbControl{grid-column:1;grid-row:2;font-size:clamp(10px,1.45cqw,15px);display:flex;flex-direction:column;gap:4px}
+#tb #tbGate{flex:1;background:#cb232d;color:white;font:bold clamp(13px,2.4cqw,24px) Arial;display:flex;align-items:center;justify-content:center;gap:.55em;border-radius:3px}
+#tb #tbGate.open{background:#15703d}
+#tbGate i{background:white;width:.86em;height:.7em;border-radius:2px;position:relative;margin-top:.35em}
+#tbGate i:before{content:'';position:absolute;width:.55em;height:.55em;border:.13em solid white;border-bottom:none;border-radius:1em 1em 0 0;bottom:95%;left:18%}
+#tbGate.open i:before{left:64%}
+.tbValue{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.tbValue b{font-weight:400;white-space:nowrap}
+#tb .tbCount{grid-column:2/4;grid-row:2;align-self:end;height:78%;font-size:clamp(15px,3.4cqw,34px)}
+.tbGrid>.tbLamp:last-child{grid-column:2/4}
+@container(max-width:620px){.tbGrid{grid-template-columns:1.6fr 1fr 1fr}.tbValue:not(.tbCount){flex-direction:column;justify-content:center}.tbValue b{font-size:14px}#tb .tbControl{font-size:9px}#tb header,#tb footer{font-size:12px}}
+</style>
 <header><a class="brand" href="#" aria-label="Felix Sun"><svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" id="sun"></svg><svg class="yu-mark" aria-hidden="true" viewBox="0 0 56 44" fill="currentColor" stroke="none"><path d="M2 22Q17 0 39 18L53 8V36L39 26Q17 44 2 22Z"/><circle cx="15" cy="20" r="2.8" fill="#f5f4ef"/><path d="M23 13Q31 22 23 31" stroke="#f5f4ef" stroke-width="2" fill="none"/></svg>Felix Sun</a><nav><a href="#projects" data-z="作品">Work</a><a href="about.html" data-z="关于">About</a><a href="mailto:zeyusun425@gmail.com" data-z="联系 ↗">Contact ↗</a><button id="lang">中文</button></nav></header>
 <main><section class="hero"><div class="copy"><div class="small eyebrow" data-z="加拿大 · 汉密尔顿">Hamilton, Ontario</div>
-<div class="name"><h1>Felix <em>Sun<svg class="star" aria-hidden="true" viewBox="-50 -50 100 100"><rect x="-7" y="-49" width="14" height="98" transform="rotate(0)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(30)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(60)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(90)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(120)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(150)"/></svg></em></h1><p id="intro" data-z="我在麦克马斯特大学学习自动化。喜欢让机器动起来，也喜欢弄明白它为什么突然不动了。">I study automation at McMaster University. I like making machines move, then figuring out why they sometimes don’t.</p><div class="links"><a href="#projects" data-z="看看作品 ↓">Selected work <b>↓</b></a><a target="_blank" href="Felix-Sun.pdf" data-z="英文简历 ↗">Résumé <b>↗</b></a></div></div>
+<div class="name"><h1>Felix <em>Sun<svg class="star" aria-hidden="true" viewBox="-50 -50 100 100"><rect x="-7" y="-49" width="14" height="98" transform="rotate(0)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(30)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(60)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(90)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(120)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(150)"/></svg></em></h1><p id="intro" data-z="我在麦克马斯特大学学习自动化。我用 FPGA 控制模型电梯，也用 Python 记录树莓派的运行状态。">I study automation at McMaster University. I worked on an FPGA elevator controller with my team and built a Linux monitor for my Raspberry Pi.</p><div class="links"><a href="#projects" data-z="看看作品 ↓">Selected work <b>↓</b></a><a target="_blank" href="Felix-Sun.pdf" data-z="英文简历 ↗">Résumé <b>↗</b></a></div></div>
 <div class="strip small"><span data-z="自动化与控制">Automation & Controls</span><span id="time"></span></div></div>
 <figure id="lab"><div class="row small"><span data-z="图 01 · 交互模型">Fig. 01 / Interactive model</span><span id="status" aria-live="polite"></span></div><div id="machine"><svg viewBox="0 0 560 536" aria-label="Elevator simulation" id="art"></svg>
 <div class="floor"><span class="small" data-z="选层">Floor</span><button class="key" data-n="3">3</button><button class="key on" data-n="2">2</button><button class="key" data-n="1">1</button></div>
-<div class="rack"><span data-z="楼层">LEVEL</span><svg class="digit" viewBox="0 0 40 70" aria-label="Seven segment display"></svg><button type="button" id="audioBtn" aria-pressed="false"><span data-z="蜂鸣器">BUZZER</span><svg class="waves" viewBox="0 0 70 46"><polygon points="7,18 14,18 24,10 24,36 14,28 7,28" fill="white"/><path d="M31 16 Q38 23 31 30"/><path d="M38 10 Q51 23 38 36"/><path d="M46 4 Q65 23 46 42"/><line x1="12" y1="4" x2="52" y2="42" stroke="#193bf1" stroke-width="9"/><line x1="12" y1="4" x2="52" y2="42" stroke="white" stroke-width="4"/></svg></button></div></div>
+<div class="rack"><span data-z="楼层">LEVEL</span><svg class="digit" viewBox="0 0 40 70" aria-label="Seven segment display"></svg><button type="button" id="audioBtn" aria-pressed="true"><span data-z="蜂鸣器">BUZZER</span><svg class="waves" viewBox="0 0 70 46"><polygon points="7,18 14,18 24,10 24,36 14,28 7,28" fill="white"/><path d="M31 16 Q38 23 31 30"/><path d="M38 10 Q51 23 38 36"/><path d="M46 4 Q65 23 46 42"/><line x1="12" y1="4" x2="52" y2="42" stroke="#193bf1" stroke-width="9"/><line x1="12" y1="4" x2="52" y2="42" stroke="white" stroke-width="4"/></svg></button></div></div>
 <div class="rail"><button id="stop" data-z="紧急停止">Emergency stop</button><button id="reset" data-z="↺ 复位至一楼">↺ Reset to 1</button></div>
 <figcaption><span data-z="三层电梯">Three-floor elevator</span><button id="mode" aria-pressed="false" data-z="工程视图">Engineering view</button></figcaption><div class="panel diag"><div class="signals"><span id="state"></span><span id="motor"></span><span id="bits"></span><span id="timer"></span></div><p id="hint"></p><button id="fault" aria-pressed="false"></button></div></figure></section>
 <section id="projects"><h2 data-z="作品选">Selected work</h2>
-<details data-project="lift" style="overflow-wrap:anywhere"><summary><span class="number">01</span><h3 style="min-width:0" data-z="三层电梯控制器">Three-floor elevator</h3><span class="small" style="min-width:0" data-z="FPGA / Verilog">FPGA / Verilog</span></summary><div class="detail"><div><p style="white-space:pre-line" data-z="我们用磁簧开关检测轿厢位置，让模型电梯在指定楼层停靠。我参与精简了控制电机的状态机。">Our team used reed switches to detect the car’s position and stop it at the requested floor. I helped simplify the state machine that controlled the motor.</p><a id="try" href="#lab" class="under" data-z="试运行 ↑">Run the model ↑</a></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="为什么按一次急停，电梯却回到一楼？机械触点在按下瞬间反复接通，控制器读到了好几次指令。">Why did the elevator return to the first floor after one emergency stop? The switch contacts bounced, so the controller read a single press as several commands.</p></div></div></details>
-<details id="parking" data-project="parking" style="overflow-wrap:anywhere"><summary><span class="number">02</span><h3 style="min-width:0" data-z="停车场闸门与车位监控">Parking gate &amp; occupancy</h3><span class="small" style="min-width:0" data-z="Arduino / LabVIEW / ThingsBoard">Arduino / LabVIEW / ThingsBoard</span></summary><div class="parkintro" style="padding-bottom:24px"><p style="white-space:pre-line" data-z="我们通过 LabVIEW 和 ThingsBoard 显示车位与闸门状态。网页指示灯常亮时，我对照本地实时读数，检查两端信号的差异。">We tracked parking availability and gate position locally in LabVIEW and remotely in ThingsBoard. When the web indicator stayed on, I compared it with the live gate signal at the controller.</p></div><div id="lot">
+<details data-project="lift" style="overflow-wrap:anywhere"><summary><span class="number">01</span><h3 style="min-width:0" data-z="三层电梯控制器">Three-floor elevator</h3><span class="small" style="min-width:0" data-z="FPGA / Verilog">FPGA / Verilog</span></summary><div class="detail"><div><p style="white-space:pre-line" data-z="我们的三层模型电梯用磁簧开关检测轿厢位置。设计初期，我提出了急停功能和一套声光提示方案：每经过一层，蜂鸣器响一声，对应楼层的 LED 亮起；发生异常时，红色 LED 闪烁。我和组员一起设计控制逻辑并编写了 Verilog 代码。">Our three-floor model elevator uses reed switches to detect the car’s position. I proposed an emergency stop and a way to follow the car by sound and light. A buzzer chirps at each floor, even when the car passes through. Each floor has its own LED, and a flashing red LED signals an abnormal condition. My teammates and I designed the control logic and wrote the Verilog code together.</p><a id="try" href="#lab" class="under" data-z="试运行 ↑">Run the model ↑</a></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="为什么按一次急停，电梯却回到一楼？机械触点在按下瞬间反复接通，控制器读到了好几次指令。">Why did the elevator return to the first floor after one emergency stop? The switch contacts bounced, so the controller read a single press as several commands.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/9a7b066a7e9542a35b13cfcbda4037706ad90a9a.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/9a7b066a7e9542a35b13cfcbda4037706ad90a9a.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Elevator prototype · The car and floor switches are on the left. The breadboard on the right carries the floor buttons, LEDs and seven-segment display." src="project-media/9a7b066a7e9542a35b13cfcbda4037706ad90a9a.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="三层电梯实物 · 左侧是轿厢与楼层开关，右侧面包板上有选层按钮、指示灯和七段数码管。">Elevator prototype · The car and floor switches are on the left. The breadboard on the right carries the floor buttons, LEDs and seven-segment display.</span></figcaption></figure></div></details>
+<details id="parking" data-project="parking" style="overflow-wrap:anywhere"><summary><span class="number">02</span><h3 style="min-width:0" data-z="停车场闸门与车位监控">Parking gate &amp; occupancy</h3><span class="small" style="min-width:0" data-z="Arduino / LabVIEW / MQTT / ThingsBoard">Arduino / LabVIEW / MQTT / ThingsBoard</span></summary><div class="detail"><div><p style="white-space:pre-line" data-z="我们的停车场模型能检测车位占用，并在本地和远程显示车位与闸门状态。我设计了线路，连接各个设备，搭建了外壳，并在 LabVIEW 中编写了根据超声波测距判断车位是否有车的逻辑。我还设计并调试了通过 MQTT 接收数据的 ThingsBoard 仪表盘。">Our prototype tracks parking spaces and gate position locally and online. I designed the wiring, connected the hardware and built the enclosure. In LabVIEW, I used ultrasonic distance readings to determine which spaces were occupied. I also designed and debugged the ThingsBoard dashboard that displays the data sent over MQTT.</p></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="我把 P1、P2 的测距值和对应的红绿灯并排放在 ThingsBoard 仪表盘上，方便核对车位状态。调试时，闸门指示灯一直亮着，我就对照 LabVIEW 的实时信号排查差异。">I placed each bay’s distance reading beside its red and green indicators so I could check occupancy at a glance. When the gate indicator stayed on in ThingsBoard, I compared it with the live gate signal in LabVIEW.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/473bf3c372f7be44dee9c05f058e2f6a83560b0e.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/473bf3c372f7be44dee9c05f058e2f6a83560b0e.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Parking prototype · I mounted the ultrasonic sensors on a cardboard enclosure and wired the sensors and indicator LEDs into the circuit." src="project-media/473bf3c372f7be44dee9c05f058e2f6a83560b0e.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="停车场实物 · 我用纸盒固定超声波传感器，并将传感器和指示灯接入原型电路。">Parking prototype · I mounted the ultrasonic sensors on a cardboard enclosure and wired the sensors and indicator LEDs into the circuit.</span></figcaption></figure><figure data-media="project-media/9d3bf3f4f74fa70660dbd50cf3c8d2acf821f6b3.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/9d3bf3f4f74fa70660dbd50cf3c8d2acf821f6b3.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="My original ThingsBoard dashboard · P1 and P2, entrance detection and remote gate control. Static screenshot." src="project-media/9d3bf3f4f74fa70660dbd50cf3c8d2acf821f6b3.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">02</b><span class="media-caption" data-z="我设计的 ThingsBoard 仪表盘原图 · P1、P2 车位、入口检测与远程闸门控制。静态截图。">My original ThingsBoard dashboard · P1 and P2, entrance detection and remote gate control. Static screenshot.</span></figcaption></figure></div><div id="lot">
 <div class="row small"><span data-z="图 02 / 自动停车场">Fig. 02 / Automatic parking</span><span id="spaces" aria-live="polite"></span></div>
 <div class="console"><svg viewBox="0 0 800 410" id="yard" role="group" aria-label="Parking gate simulation">
 <defs>
@@ -107,7 +198,7 @@ details{border-top:2px solid}details:first-of-type{border:0}summary:hover{color:
 <g id="boom"><rect x="-8" y="-151" width="16" height="154" stroke="#111" stroke-width="3" fill="url(#arm)"/><circle cx="0" cy="-144" r="4" fill="#ff3926"/></g><circle r="10" fill="white" stroke="#111" stroke-width="4"/></g>
 <path d="M411 332h71l-12 -12m12 12 -12 12M675 332h-71l12 -12m-12 12 12 12" fill="none" stroke="#eee" stroke-width="4"/>
 </svg>
-<div id="hmi"><div><h4 data-z="HMI / 实时模拟">HMI / SIMULATION</h4>
+<div id="hmi"><div><h4 data-z="HMI / 三车位模拟">HMI / 3-BAY SIMULATION</h4>
 <div class="row"><span data-z="闸杆">Gate</span><strong id="angle"></strong></div>
 <div class="row"><span data-z="信号灯">Signal</span><b id="signal"></b></div>
 <div class="row"><span data-z="场内车辆">On site</span><b id="onsite"></b></div>
@@ -116,7 +207,110 @@ details{border-top:2px solid}details:first-of-type{border:0}summary:hover{color:
 <div class="row"><span data-z="占用率">Occupancy</span><strong id="rate"></strong></div></div>
 <div><small data-z="超声波测距 · 模拟值">ULTRASONIC / SIM.</small><div id="ranges"></div></div></div></div>
 <p class="hint" data-z="点击车位或下方编号。选绿灯空位让车驶入，选红灯车位让车驶出。">Select a bay on the map or by number. Choose a green bay to park or a red bay to drive out.</p>
-<div class="parkbar"><button class="pick" id="pick0">01</button><button class="pick" id="pick1">02</button><button class="pick" id="pick2">03</button><button id="gate" data-z="车辆进入 →">Vehicle in →</button><button id="leave" data-z="← 车辆离开">← Vehicle out</button><span class="small" id="parkstate" role="status"></span></div></div></details></section>
+<div class="parkbar"><button class="pick" id="pick0">01</button><button class="pick" id="pick1">02</button><button class="pick" id="pick2">03</button><button id="gate" data-z="车辆进入 →">Vehicle in →</button><button id="leave" data-z="← 车辆离开">← Vehicle out</button><span class="small" id="parkstate" role="status"></span></div><div id="tb">
+<header><b>Smart_Parking_IoT</b><span data-z="三车位模拟">3-BAY SIMULATION</span></header>
+<div class="tbGrid">
+<button id="tbMode"><span data-z="远程模式">Remote Mode</span><i id="tbRemote" class="green"></i></button>
+<div class="tbTop"><div class="tbLamp"><span data-z="车位已满">Parking Full</span><i id="tbFull" class="red" role="img"></i></div><div class="tbLamp"><span data-z="闸门开启">Gate Open</span><i id="tbOpen" class="green" role="img"></i></div></div>
+<div class="tbControl"><span data-z="闸门控制（远程模式）">Gate Ctrl (Remote mode)</span><button id="tbGate"><i></i><span id="tbStatus"></span></button></div>
+<div class="tbValue tbCount"><span data-z="剩余车位">Available Spaces</span><b id="tbCount"></b></div>
+<div class="tbValue"><span data-z="P1 距离">P1 Distance</span><b id="tbD1"></b></div><div class="tbLamp"><span data-z="P1 红灯">P1 Red</span><i id="tbR1" class="red" role="img"></i></div><div class="tbLamp"><span data-z="P1 绿灯">P1 Green</span><i id="tbG1" class="green" role="img"></i></div><div class="tbValue"><span data-z="P2 距离">P2 Distance</span><b id="tbD2"></b></div><div class="tbLamp"><span data-z="P2 红灯">P2 Red</span><i id="tbR2" class="red" role="img"></i></div><div class="tbLamp"><span data-z="P2 绿灯">P2 Green</span><i id="tbG2" class="green" role="img"></i></div><div class="tbValue"><span data-z="P3 距离">P3 Distance</span><b id="tbD3"></b></div><div class="tbLamp"><span data-z="P3 红灯">P3 Red</span><i id="tbR3" class="red" role="img"></i></div><div class="tbLamp"><span data-z="P3 绿灯">P3 Green</span><i id="tbG3" class="green" role="img"></i></div>
+<div class="tbValue"><span data-z="入口距离">Entrance Distance</span><b id="tbD0"></b></div><div class="tbLamp"><span data-z="入口检测">Entrance Detected</span><i id="tbEntry" class="green" role="img"></i></div>
+</div><footer id="tbHint"></footer></div></div></details>
+<details data-project="project" style="overflow-wrap:anywhere"><summary><span class="number">03</span><h3 style="min-width:0" data-z="树莓派系统监控">Raspberry Pi System Monitor</h3><span class="small" style="min-width:0" data-z="Raspberry Pi 5 / Python / SQLite · v8.1.1">Raspberry Pi 5 / Python / SQLite · v8.1.1</span></summary><div class="detail"><div><p style="white-space:pre-line" data-z="我为树莓派 5 做了一款 Linux 桌面监控工具。最初它只显示 CPU 温度，现在能对照四核负载、查看进程，还能从 SQLite 回看读数和告警。">I built a Linux desktop monitor for my Raspberry Pi 5. It started with a CPU temperature readout. Now I can compare all four cores, inspect processes and review readings and alarms in SQLite.</p></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="我关掉程序改代码，重新打开时，图上却多了一条长斜线。程序在关闭期间没有采样。我把曲线从缺测处断开，让读者看得出哪些时段没有数据。">I closed the app to edit the code. When I reopened it, the chart showed a slope across the time it was off. I changed the plot to show exactly where measurements stopped and resumed.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Dashboard · Four cores, temperature and aggregate network rates. The window title reads v8.1." src="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="仪表盘 · 四核负载、温度和整机网络速率。原窗口标题为 v8.1。">Dashboard · Four cores, temperature and aggregate network rates. The window title reads v8.1.</span></figcaption></figure><figure data-media="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Analytics · This view plots 3,419 readings as 585 points. Grey bands mark gaps in sampling." src="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">02</b><span class="media-caption" data-z="历史分析 · 这次查询有 3,419 条记录，绘成 585 个点。灰色区标出采样中断。">Analytics · This view plots 3,419 readings as 585 points. Grey bands mark gaps in sampling.</span></figcaption></figure><figure data-media="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Processes · Of the 220 processes shown here, labwc leads at 20% CPU." src="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">03</b><span class="media-caption" data-z="进程管理 · 这次共列出 220 个进程，labwc 的 CPU 占用最高，为 20%。">Processes · Sorting by CPU usage shows which processes are using the processor.</span></figcaption></figure><figure data-media="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Data Center · SQLite readings at a glance. Readings and alarm events export to separate CSV files." src="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">04</b><span class="media-caption" data-z="数据中心 · 这里显示的是 SQLite 记录的摘要，读数和告警可以分别导出 CSV。">Data Center · SQLite readings at a glance. Readings and alarm events export to separate CSV files.</span></figcaption></figure><figure data-media="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Settings · In this configuration the display refreshes every 500 ms, but the database gets a reading every 10 seconds." src="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">05</b><span class="media-caption" data-z="设置 · 这里设为每 500 毫秒刷新画面，每 10 秒保存一次读数。">Settings · In this configuration the display refreshes every 500 ms, but the database gets a reading every 10 seconds.</span></figcaption></figure></div></details></section>
+<!-- Outside the Studio-generated rows so editing project content keeps the illustration. -->
+<template id="ym-study">
+<div class="ym-case">
+<div class="ym-grid">
+<div class="ym-plot">
+<div class="ym-top"><span data-z="CPU 温度 / 示意数据，非实测" class="ym-label" style="color:#fff">CPU TEMP / ILLUSTRATIVE DATA</span>
+<div class="ym-switch" role="group" aria-label="Chart version / 图表版本">
+<button type="button" aria-pressed="false" data-z="v8.1 修复前">v8.1 Before</button><button type="button" aria-pressed="true" data-z="v8.1.1 修复后">v8.1.1 Fixed</button>
+</div></div>
+<svg viewBox="0 0 620 212" role="img" aria-label="CPU temperature samples with a 50-second gap / CPU 温度样本中间有 50 秒空缺">
+<defs><pattern id="ym-grid" width="40" height="40" x="10" y="6" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#575757" stroke-width="1.5"/></pattern></defs>
+<rect width="620" height="212" fill="url(#ym-grid)"/>
+<g class="ym-new"><rect x="210" width="200" height="212" fill="#424242"/><path d="M210 0V212M410 0V212" stroke="#aaa" stroke-dasharray="5 6"/>
+<text x="310" y="104" text-anchor="middle" style="font:bold 27px monospace;fill:white">NO DATA</text><text x="310" y="138" text-anchor="middle" style="font:22px monospace;fill:white">50 s</text></g>
+<path class="ym-old" d="M210 42L410 166" stroke="#ff9362" stroke-width="5"/>
+<path d="M10 138L50 119L90 135L130 87L170 102L210 42M410 166L450 149L490 179L530 120L570 132L610 93" fill="none" stroke="#42e6ac" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#101010" stroke="#42e6ac" stroke-width="4"><circle cx="10" cy="138" r="6"/><circle cx="50" cy="119" r="6"/><circle cx="90" cy="135" r="6"/><circle cx="130" cy="87" r="6"/><circle cx="170" cy="102" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="410" cy="166" r="6"/><circle cx="450" cy="149" r="6"/><circle cx="490" cy="179" r="6"/><circle cx="530" cy="120" r="6"/><circle cx="570" cy="132" r="6"/><circle cx="610" cy="93" r="6"/></g>
+</svg>
+<div class="ym-axis" aria-hidden="true"><span>0 s</span><span>50 s</span><span>100 s</span><span>150 s</span></div>
+<div aria-live="polite"><p class="ym-new" data-z="50 秒到 100 秒之间没有读数。灰色代表缺测，不能据此判断设备故障或温度为零。">No readings between 50 and 100 seconds. The grey band marks a gap in sampling. It tells us nothing about the temperature in between.</p>
+<p class="ym-old" data-z="橙色斜线连起了两次读数，看似持续降温，但中间没有一个采样点。">The orange line suggests steady cooling, even though there isn’t a single reading along it.</p></div>
+</div>
+<div class="ym-copy">
+<div class="ym-label" data-z="绘图修复 / v8.1 → v8.1.1">Chart fix / v8.1 → v8.1.1</div>
+<h4 data-z="这 50 秒里，温度一直在下降吗？">Did it cool steadily for 50 seconds?</h4>
+<p data-z="我先检查原始时间戳。相邻读数的间隔超过当前采样周期的三倍，就从这里断开。默认每 10 秒采样一次，超过 30 秒才分段。">I check the raw timestamps first. If two readings are more than three sampling intervals apart, I split the series. With the default 10-second interval, that means a gap over 30 seconds.</p>
+<p data-z="每段分别降采样、绘图。SQLite 里的原始记录不变，统计值仍由完整样本计算。切换版本，可以对照同一组示意数据。">I downsample and draw each segment separately. The SQLite records stay intact, and statistics still use all samples in the selected period. Switch versions to compare the same example.</p>
+</div></div>
+<details class="ym-more"><summary data-z="技术细节、开发历程与后续计划">Implementation, build history &amp; next steps</summary><div class="ym-path"><span>Linux · sysfs / psutil / vcgencmd</span><b>→ Python</b><span data-z="→ Tkinter 仪表盘与告警">→ Tkinter dashboard &amp; alerts</span><b>→ SQLite</b><span data-z="→ 历史分析 / CSV">→ Analytics / CSV</span></div>
+<div class="ym-spec">
+<div><h4 data-z="实时仪表盘">Live dashboard</h4><p data-z="查看 CPU 温度、四核负载、频率、内存、磁盘、开机时长和整机上下行速率。硬件状态检查可提示欠压与降频。">I can check temperature, load on each core, clock speed, RAM, disk usage, uptime and aggregate upload and download rates. Hardware flags warn of undervoltage or throttling.</p></div>
+<div><h4 data-z="进程管理">Process Manager</h4><p data-z="按名称、PID 或用户查找进程，按资源占用排序。请求结束进程前，程序会核对进程身份、检查受保护项并要求确认。">Search by name, PID or user and sort by resource use. Before requesting termination, the app checks process identity and protected entries and asks for confirmation.</p></div>
+<div><h4 data-z="数据中心">Data Center</h4><p data-z="默认每秒刷新界面，每 10 秒写一次读数。SQLite 保留读数和告警事件，可分别导出 CSV。关闭桌面应用后采集停止。">By default, the display refreshes every second and logs a reading every 10 seconds. Readings and alarm events export to separate CSV files. Closing the app stops collection.</p></div>
+<div><h4 data-z="设置中心">Settings Center</h4><p data-z="用 JSON 保存告警阈值、界面刷新与采样周期、读数保留期限和主题。我曾暂时调低温度阈值来验证报警，随后恢复设置。">JSON stores thresholds, refresh and sampling intervals, retention and theme. I tested an alarm by temporarily lowering its threshold, then restored the setting.</p></div>
+<div><h4 data-z="分析中心">Analytics Center</h4><p data-z="选择时间范围，查看温度、CPU、内存或磁盘趋势与最小值、平均值、最大值和样本数。早期记录没有保存当时的采样周期，断点判断仍有局限。">Filter by time to inspect temperature, CPU, RAM or disk trends alongside min, mean, max and sample count. Older records lack interval metadata, so changing the interval can affect gap detection.</p></div>
+<div><h4 data-z="从原型到桌面应用">Testing on the Pi</h4><p data-z="我配置环境、选择功能、逐版修改代码并在实机排错，最后通过自定义 SVG 图标从系统菜单启动。这个过程把自动化课程中的数据采集、HMI 和历史记录串了起来。">I set up the Pi, chose the features and tested each iteration on hardware. I deployed it with an SVG menu launcher, bringing data acquisition, HMI design and historical logging into one project.</p></div>
+</div>
+<div class="ym-plan"><b data-z="开发历程">Build history</b><p data-z="v1 温度窗口 → v2–3 仪表与滚动曲线 → v4 告警 → v5 三栏布局 → v7 进程 → v7.1 日志 → v8 设置 → v8.1 分析 → v8.1.1 断点检测">v1 Temperature → v2–3 Gauges and trends → v4 Alerts → v5 Three-column layout → v7 Processes → v7.1 Logging → v8 Settings → v8.1 Analytics → v8.1.1 Gap detection</p></div>
+<div class="ym-plan"><b class="ym-label" data-z="后续计划 · 尚未实现">Planned / not shipped</b><p data-z="v8.2 告警延迟与回差 · v9.0 分网卡监控 · v9.1 后台采集服务 · v10.0 打包与测试。另考虑用 Flask 实现手机浏览器访问。">v8.2 Alarm delay and hysteresis · v9.0 Per-interface network monitoring · v9.1 Background collection · v10.0 Packaging and testing. A mobile browser view using Flask is under consideration.</p></div>
+</details></div></template>
+<script>
+(()=>{
+  const row = [...document.querySelectorAll('#projects > details[data-project="project"]')]
+    .find(item => /Raspberry Pi System Monitor|树莓派系统监控/i.test(item.querySelector('h3')?.textContent + ' ' + item.querySelector('h3')?.dataset.z))
+  if (!row) return
+  row.id = 'yu-monitor'
+  row.querySelector('summary').insertAdjacentHTML('afterend',
+    '<div class="ym-meta"><img src="project-media/yu-monitor.svg" alt="" width="38" height="38"><strong data-z="v8.1.1 · 已在个人树莓派部署">v8.1.1 · Deployed on my Pi</strong><span data-z="个人工程项目 / 2026 年 12 月 · 持续迭代">Personal project / Dec 2026 · In development</span><span>Raspberry Pi 5 · Raspberry Pi OS · Python · Tkinter · psutil · SQLite</span></div>')
+  row.append(document.getElementById('ym-study').content.cloneNode(true))
+  // Keep the Studio media records as the source, including after a reorder.
+  const gallery = row.querySelector('.project-media')
+  if (gallery && !gallery.querySelector('video')) {
+    const figures = [...gallery.querySelectorAll('figure[data-media]')]
+    const viewer = document.createElement('div')
+    viewer.className = 'ym-viewer'
+    viewer.innerHTML = '<div class="ym-menu" role="group" aria-label="Screenshots / 实机截图"><div class="ym-label" data-z="实机截图 / 树莓派 5">On device / Raspberry Pi 5</div></div>'
+    const menu = viewer.firstChild
+    gallery.before(viewer)
+    viewer.append(gallery)
+    gallery.setAttribute('aria-live','polite')
+    const buttons = figures.map((figure,i)=>{
+      const button = document.createElement('button')
+      const caption = figure.querySelector('.media-caption')
+      const name = document.createElement('span')
+      const number = String(i+1).padStart(2,'0')
+      button.type = 'button'
+      const counter = document.createElement('b')
+      counter.textContent = number
+      name.textContent = caption.textContent.split(' · ')[0] || 'Image '+number
+      name.dataset.z = caption.dataset.z.split(' · ')[0] || '图 '+number
+      button.append(counter,name)
+      button.onclick = ()=>select(i)
+      menu.append(button)
+      return button
+    })
+    function select(index){
+      figures.forEach((figure,i)=>{
+        figure.hidden = i!==index
+        buttons[i].setAttribute('aria-pressed',String(i===index))
+      })
+    }
+    menu.insertAdjacentHTML('beforeend','<small data-z="点击图片放大。截图已裁切，隐私字段已遮挡。">Open an image for detail. Screenshots cropped for privacy.</small>')
+    select(0)
+  }
+  const plot = row.querySelector('.ym-plot')
+  const controls = plot.querySelectorAll('button')
+  controls.forEach((button,index) => button.addEventListener('click',()=>{
+    plot.toggleAttribute('data-old', index===0)
+    controls.forEach(other=>other.setAttribute('aria-pressed',String(other===button)))
+  }))
+
+})()
+</script>
 <a id="bio" href="about.html"><span data-z="认识一下<i class=fish-key style=font-style:normal>鱼</i>">More about Felix</span><span>↗</span></a>
 <footer><a href="mailto:zeyusun425@gmail.com">zeyusun425@gmail.com ↗</a><a href="https://www.linkedin.com/in/zeyu-sun-08191a259/">LinkedIn ↗</a><a href="#" data-z="返回顶部 ↑">Back to top ↑</a></footer></main>
 <script>
@@ -170,6 +364,33 @@ ln([55,92],[146,92]);ln([146,92],[250,52]);txt(55,82,'M1')
 for(let i=0;i<3;i++){let y=pt(-82,68,32+115*i)[1];html+='<polygon class="pointer" points="85,'+(y-8)+' 100,'+y+' 85,'+(y+8)+'"/>'}
 html+='<circle id="beacon" cx="344" cy="84" r="7"/>'
 $('art').innerHTML=html
+const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
+let demo=!motionPref.matches,demoTimer=0
+function scheduleRide(delay=1450){
+ clearTimeout(demoTimer)
+ if(demo&&!document.hidden&&phase==='IDLE')
+   demoTimer=setTimeout(()=>go(pos===3?1:3),delay)
+}
+function takeControl(event){
+ if(!demo)return
+ demo=false
+ clearTimeout(demoTimer)
+ if(moving()){
+   cancelAnimationFrame(raf)
+   phase='IDLE'
+   if(!event.target?.closest?.('.key,#stop,#reset,#try'))go(Math.round(pos))
+ }
+ update()
+}
+$('lab').addEventListener('click',takeControl,true)
+$('try').addEventListener('click',takeControl,true)
+motionPref.addEventListener('change',e=>{if(e.matches)takeControl(e)})
+document.addEventListener('visibilitychange',()=>{
+ if(!demo)return
+ if(document.hidden){clearTimeout(demoTimer);cancelAnimationFrame(raf)}
+ else if(moving()){prev=performance.now();raf=requestAnimationFrame(frame)}
+ else scheduleRide()
+})
 let lastFloor=2,pos=2,target=2,zh=false,from=2,phase='IDLE',elapsed=0,prev=0,stall=false,chime=0,raf=0
 const segments=['M10 5H30','M35 12V28','M35 42V58','M10 65H30','M5 42V58','M5 12V28','M10 35H30']
 document.querySelector('.digit').innerHTML=segments.map(d=>'<path class="seg" d="'+d+'"/>').join('')
@@ -198,11 +419,11 @@ put('status',halt?(phase==='STOP'?say('E-STOP','急停'):say('TIMEOUT','超时')
 put('hint',halt?say('Motor off. Reset to return to floor 1.','电机已停止。按复位回到一楼。'):stall?say('Stall enabled. Select another floor and watch the 15 s cutoff.','已模拟卡滞。选择其他楼层，观察 15 秒超时保护。'):say('SW shows floor sensors 1–3. Simulate a stall during travel to test the 15 s cutoff.','SW 对应一至三层传感器。运行中模拟卡滞可测试 15 秒超时保护。'))
 put('fault',stall?say('Release stall','解除卡滞'):say('Simulate stall','模拟卡滞'))
 $('fault').setAttribute('aria-pressed',stall);$('fault').disabled=halt||phase==='HOME'
-document.querySelectorAll('.key').forEach(b=>{let on=!halt&&+b.dataset.n===target;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.disabled=halt||active})
+document.querySelectorAll('.key').forEach(b=>{let on=!halt&&+b.dataset.n===target;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.disabled=halt||(active&&!demo)})
 }
-let ctx,volume,audible=false,alarmLoop=0
+let ctx,volume,audible=true,alarmLoop=0
 function tone(hz,duration,delay=0){
- if(!audible||document.hidden)return
+ if(!audible||!ctx||ctx.state!=="running"||document.hidden)return
  const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain()
  o.frequency.value=hz;o.type='sine';g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.016);g.gain.exponentialRampToValueAtTime(.0001,t+duration)
  o.connect(g);g.connect(volume);o.start(t);o.stop(t+duration+.01)
@@ -212,16 +433,27 @@ function warn(){tone(520,.17);tone(520,.17,.23)}
 function syncAudio(){
  let label=audible?say('Mute buzzer','关闭声音'):say('Enable buzzer','开启声音')
  if($('audioBtn').title!==label){$('audioBtn').title=label;$('audioBtn').setAttribute('aria-label',label);$('audioBtn').setAttribute('aria-pressed',audible)}
- if(audible&&alarm()&&!document.hidden){if(!alarmLoop){warn();alarmLoop=setInterval(warn,1600)}}
+ if(audible&&ctx&&alarm()&&!document.hidden){if(!alarmLoop){warn();alarmLoop=setInterval(warn,1600)}}
  else if(alarmLoop){clearInterval(alarmLoop);alarmLoop=0;volume.gain.setTargetAtTime(0,ctx.currentTime,.005);volume=ctx.createGain();volume.connect(ctx.destination)}
 }
 document.addEventListener('visibilitychange',syncAudio)
-$('audioBtn').onclick=async()=>{
- if(!ctx){ctx=new AudioContext();volume=ctx.createGain();volume.connect(ctx.destination)}
- if(ctx.state==='suspended')await ctx.resume()
+function enableAudio(){
+ if(!audible||!window.AudioContext)return
+ try{
+   if(!ctx){ctx=new AudioContext();volume=ctx.createGain();volume.connect(ctx.destination)}
+   if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+ }catch{audible=false}
+}
+$('lab').addEventListener('click',e=>{if(!e.target.closest('#audioBtn'))enableAudio()},true)
+$('try').addEventListener('click',enableAudio)
+$('audioBtn').onclick=()=>{
  audible=!audible
- if(!audible)volume.gain.setTargetAtTime(0,ctx.currentTime,.005)
- else{volume.gain.cancelScheduledValues(ctx.currentTime);volume.gain.setValueAtTime(1,ctx.currentTime);if(!alarm())tone(740,.15)}
+ enableAudio()
+ if(volume){
+   volume.gain.cancelScheduledValues(ctx.currentTime)
+   volume.gain.setTargetAtTime(audible?1:0,ctx.currentTime,.005)
+   if(audible&&!alarm())tone(740,.15)
+ }
  syncAudio()
 }
 function ring(passing=false){if(passing)tone(880,.31);else ding();clearTimeout(chime);chime=setTimeout(()=>{chime=0;update()},passing?650:1150)}
@@ -230,7 +462,7 @@ function frame(t){
 if(!moving())return
 let dt=Math.max(0,(t-prev)/1000);prev=t;elapsed+=dt
 if(!stall){let before=pos,d=target-pos;pos+=Math.sign(d)*Math.min(Math.abs(d),dt*.43);if(target!==2 && lastFloor!==2 && (Math.abs(pos-2)<.026 || (before-2)*(pos-2)<0)){lastFloor=2;ring(true)}}
-if(Math.abs(pos-target)<.0001){pos=target;phase='IDLE';elapsed=0;ring()}
+if(Math.abs(pos-target)<.0001){pos=target;phase='IDLE';elapsed=0;ring();scheduleRide()}
 else if(elapsed>=15){elapsed=15;stopNow('TIMEOUT');return}
 else raf=requestAnimationFrame(frame)
 update()
@@ -265,7 +497,41 @@ sensors.forEach((x,k)=>{
  $('hit'+i).onclick=$('pick'+i).onclick=()=>selectBay(i)
  }
 })
+let remote=false
+function lamp(id,on){
+ const el=$('tb'+id)
+ el.classList.toggle('on',on)
+ el.setAttribute('aria-label',on?say('On','亮'):say('Off','灭'))
+}
+function dashboard(){
+ lamp('Full',free===0);lamp('Open',raised===1);lamp('Remote',remote)
+ put('tbCount',String(free))
+ occupied.forEach((v,i)=>{lamp('R'+(i+1),v);lamp('G'+(i+1),!v)})
+ $('tbMode').disabled=busy
+ $('tbMode').setAttribute('aria-pressed',String(remote))
+ $('tbGate').disabled=busy||!remote
+ $('tbGate').classList.toggle('open',raised===1)
+ $('tbGate').setAttribute('aria-label',raised===1?say('Close gate','关闭闸门'):say('Open gate','开启闸门'))
+ put('tbStatus',raised===1?say('Open','已开启'):raised===0?say('Closed','已关闭'):Math.round(raised*90)+'°')
+}
+async function manualGate(){
+ if(busy||!remote)return
+ const start=raised
+ busy=true
+ setP(start?'close':'open')
+ await drive(740,t=>lift(start?1-t:t))
+ busy=false
+ setP('ready')
+}
+$('tbGate').onclick=manualGate
+$('tbMode').onclick=async()=>{
+ if(busy)return
+ if(remote&&raised)await manualGate()
+ remote=!remote
+ parking()
+}
 function hmi(){
+ dashboard()
  put('angle',Math.round(raised*90)+'°')
  put('signal',raised===1?say('GO','通行'):say('STOP','停止'))
  put('onsite',String(onSite))
@@ -284,6 +550,8 @@ function hmi(){
  if(near<=far)dist=Math.min(dist,Math.round(near))
  }
  const active=dist<80
+ if(k!==1)put('tbD'+(k?k-1:0),dist===180?'≥180 cm':dist+' cm')
+ if(!k)lamp('Entry',active)
  put('labS'+k,[say('A Entry','A 入口'),say('B Exit','B 出口'),'01','02','03'][k])
  put('cm'+k,dist===180?'≥180 cm':dist+' cm')
  $('probe'+k).classList.toggle('near',active)
@@ -302,7 +570,7 @@ lift(0)
 function drive(ms,fn){return new Promise(done=>{let t=performance.now();function step(now){let u=Math.max(0,Math.min(1,(now-t)/ms));fn(u*u*(3-2*u));if(u<1)requestAnimationFrame(step);else done()}requestAnimationFrame(step)})}
 function setP(p){phaseP=p;parking()}
 async function trip(enter){
- if(busy||selected<0||occupied[selected]===enter)return
+ if(busy||(remote&&!raised)||selected<0||occupied[selected]===enter)return
  busy=true
  let i=selected,x=bays[i]
  function bend(t){let a=t*Math.PI/2;place(i,x-85+85*Math.sin(a),198+85*Math.cos(a),-90*t)}
@@ -317,10 +585,10 @@ async function trip(enter){
  await drive(780+(x-402)*3,t=>place(i,x+42+(279-x-42)*t,283,-180))
  }
  setP('detect');await drive(350,()=>{})
- setP('open');await drive(740,lift)
+ if(!remote){setP('open');await drive(740,lift)}
  setP('cross');await drive(1400,t=>place(i,enter?133+146*t:279-146*t,283,enter?0:-180))
  onSite+=enter?1:-1
- setP('close');await drive(740,t=>lift(1-t))
+ if(!remote){setP('close');await drive(740,t=>lift(1-t))}
  if(enter){setP('park');await drive(400+(x-410)*3,t=>place(i,279+(x-85-279)*t,283,0));await drive(1550,turn);occupied[i]=true;selected=i}
  else{setP('exit');await drive(950,t=>place(i,133-193*t,283,-180));poses[i]=null;$('car'+i).setAttribute('visibility','hidden')}
  selected=-1;busy=false;setP(occupied.every(Boolean)?'full':'ready')
@@ -342,15 +610,31 @@ function parking(){
  put('spaces',free+(zh?' / 3 空位':' / 3 FREE'))
  put('parkstate',busy?labels[phaseP][zh?1:0]:selected<0?(free?say('Select a bay','请选择车位'):say('Full · Select a car','满位 · 请选择车辆')):'0'+(selected+1)+(occupied[selected]?say(' / Occupied',' · 已占用'):say(' / Free',' · 空位')))
  $('gate').disabled=busy||selected<0||occupied[selected];$('leave').disabled=busy||selected<0||!occupied[selected]
+ put('tbHint',remote?say('Remote mode · Use the lock to open or close the gate. Switch off Remote Mode to return to automatic control.','远程模式 · 点击锁形按钮开关闸门。关闭远程模式可恢复自动控制。'):say('Automatic mode · Select a bay above to move a car. Click Remote Mode for manual gate control. Simulated readings only.','自动模式 · 在上方选车位让车辆进出。点击「远程模式」可手动控制闸门。读数均为模拟值。'))
+ if(remote&&!raised&&!busy){
+ $('gate').disabled=$('leave').disabled=true
+ put('parkstate',say('Open gate below first','请先在下方开启闸门'))
+ }
  $('sensor').setAttribute('fill-opacity',['detect','open','cross'].includes(phaseP)?.24:.035)
  occupied.forEach((v,i)=>$('bay'+i).setAttribute('fill',v?'#ff3838':'#39ed80'))
 }
 $('gate').onclick=()=>trip(true)
 $('leave').onclick=()=>trip(false)
-if(location.hash==='#parking')requestAnimationFrame(()=>$('parking').scrollIntoView({behavior:'instant'}))
-$('lang').onclick=()=>{zh=!zh;document.documentElement.lang=zh?'zh':'en';document.querySelectorAll('[data-z]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=zh?e.dataset.z:e.dataset.en});$('lang').textContent=zh?'EN':'中文';update();parking()}
+document.querySelector('[data-project="lift"]').id='lift'
+const bayNote=document.createElement('p')
+bayNote.dataset.z='ThingsBoard 备份中有两个车位（P1、P2）。下方网页演示扩展到三个车位，独立运行。'
+bayNote.textContent='The ThingsBoard backup covers two bays (P1 and P2). This standalone web simulation adds a third bay.'
+bayNote.style.cssText='border-top:1px solid;padding-top:14px;font-size:16px;line-height:1.5'
+$('lot').before(bayNote)
+function locateProject(){
+ const id=location.hash==='#dashboard'?'parking':location.hash.slice(1)
+ if(['parking','lift','yu-monitor'].includes(id))document.getElementById(id)?.scrollIntoView({behavior:'instant'})
+}
+locateProject()
+addEventListener('hashchange',locateProject)
+$('lang').onclick=()=>{zh=!zh;document.documentElement.lang=zh?'zh':'en';document.querySelectorAll('[data-z]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=zh?e.dataset.z:e.dataset.en});document.querySelectorAll('.project-media figure').forEach(f=>{const img=f.querySelector('img'),label=f.querySelector('.media-caption');if(img&&label?.textContent)img.alt=label.textContent});$('lang').textContent=zh?'EN':'中文';update();parking()}
 function clock(){$('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit'})+' ET'}
-parking();update();clock();setInterval(clock,10000)
+enableAudio();scheduleRide(850);parking();update();clock();setInterval(clock,10000)
 function profileLinks(){document.querySelectorAll('a[href^="about.html"]').forEach(a=>a.href=zh?'about.html?lang=zh':'about.html')}
 $('lang').addEventListener('click',profileLinks)
 if(new URLSearchParams(location.search).get('lang')==='zh')$('lang').click()
