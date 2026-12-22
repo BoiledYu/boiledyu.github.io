@@ -1,0 +1,84 @@
+#journal{--jblue:#193bf1;--jlime:#edff38;--jpaper:#f5f4ef;--jmono:bold 13px/1.4 Consolas,monospace;padding:0;background:var(--jpaper);color:#101010;font:16px/1.6 Arial,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+#journal *{box-sizing:border-box}
+#journal button,#journal select,#journal input,#journal a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-decoration:none;border-radius:0}
+#journal :focus-visible{outline:3px solid var(--jblue);outline-offset:3px}
+#journal .j-head,#journal .j-bar,#journal .j-tools,#journal .j-tabs,#journal .j-meta,#journal .j-end,#journal .j-zoom-bar,#journal .j-strip{display:flex;align-items:center;gap:12px}
+#journal .j-head{padding:2vw 3.5%;background:var(--jblue);color:white;justify-content:space-between;border-block:3px solid black}
+#journal h2{margin:0;font:normal min(6.6vw,120px)/1 Impact,'Arial Black',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+#journal:lang(zh) h2{font:900 clamp(40px,6.2vw,108px)/1.15 'Microsoft YaHei',sans-serif;letter-spacing:-.045em}
+#journal .j-counter{display:flex;align-items:center;gap:12px;font:var(--jmono);color:var(--jlime)}
+#journal .j-counter b{font:bold clamp(36px,5vw,80px)/1 Arial;letter-spacing:-.07em}
+#journal .j-counter span:before{content:"";display:block;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px);margin-bottom:5px}
+#journal .j-bar{flex-wrap:wrap;justify-content:space-between;margin:0 3.5%;padding:19px 0;border-bottom:2px solid}
+#journal .j-tabs{flex-wrap:wrap;gap:5px}
+#journal .j-bar :is(button,select,input),#journal .j-end button{padding:9px 14px;font:bold 14px/1.35 Arial,"Microsoft YaHei",sans-serif;border:1.5px solid #171717;min-height:41px}
+#journal .j-bar button[aria-pressed=true],#journal .j-end button{background:#111;color:var(--jlime)}
+#journal .j-bar button:hover,#journal .j-end button:hover{background:var(--jlime);color:black}
+#journal .j-tools{gap:6px}
+#journal .j-tools input{width:clamp(145px,16vw,260px);cursor:text;background:#fff;min-width:0;font-weight:400}
+#journal .j-entry{display:grid;grid-template-columns:clamp(144px,15vw,235px) minmax(0,1fr);margin:0 3.5%;scroll-margin-top:16px}
+#journal time{font:var(--jmono);padding:37px 15px 0 0;letter-spacing:.03em}
+#journal time b{display:block;font-size:clamp(16px,1.45vw,25px);letter-spacing:-.04em}
+#journal time span{color:#555;font-size:12px;letter-spacing:0}
+#journal .j-body{position:relative;border-left:2px solid;padding:36px 0 42px clamp(24px,3.5vw,70px);min-width:0}
+#journal .j-body:before{content:"";position:absolute;top:41px;left:-10px;background:var(--jblue);width:14px;height:14px;border:2px solid #101010;outline:4px solid var(--jpaper)}
+#journal .j-entry+.j-entry .j-body:after{content:"";position:absolute;top:0;left:4%;right:0;border-top:1px solid #aaa}
+#journal .j-meta{font:var(--jmono);flex-wrap:wrap;gap:10px;margin-bottom:16px}
+#journal .j-meta span{background:var(--jlime);border:1px solid;padding:3px 10px;text-transform:uppercase}
+#journal .j-meta small{font-size:12px;color:#555}
+#journal .j-meta a{margin-left:auto;color:var(--jblue)}
+#journal .j-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4.5%;align-items:start}
+#journal h3{font:900 clamp(26px,2.6vw,48px)/1.15 Arial,"Microsoft YaHei",sans-serif;letter-spacing:-.045em;margin:0 0 16px}
+#journal h3:lang(zh){letter-spacing:-.025em;line-height:1.3}
+#journal .j-copy{max-width:76ch}
+#journal p{white-space:pre-wrap;font-size:clamp(16px,1.24vw,21px);line-height:1.65;color:inherit;margin:0}
+#journal p:lang(zh){line-height:1.85}
+#journal .j-note{margin-top:22px;border-left:4px solid var(--jblue);padding:0 0 0 16px}
+#journal .j-note strong,#journal .j-read{color:var(--jblue);font:var(--jmono);text-transform:uppercase}
+#journal .j-read{margin-top:12px}
+#journal .j-note p{font-size:1em;margin-top:4px}
+#journal .j-gallery{width:fit-content;max-width:100%;min-width:0;margin-inline:auto}
+#journal .j-main{cursor:zoom-in;display:block;position:relative;max-width:100%;margin-inline:auto;border:2px solid #101010}
+#journal .j-main img{display:block;width:auto;height:auto;max-width:100%;max-height:min(62vh,clamp(320px,30vw,520px))}
+#journal .j-caption,#journal .j-strip{contain:inline-size}
+#journal .j-main span{position:absolute;bottom:0;right:0;padding:6px 10px;color:#fff;background:#101010;font:var(--jmono)}
+#journal .j-caption{font:13px/1.55 Arial,sans-serif;color:#454545;margin-top:7px}
+#journal .j-strip{overflow:auto;gap:6px;padding:5px 0}
+#journal .j-strip button{border:2px solid transparent;padding:2px;flex:none}
+#journal .j-strip button[aria-pressed=true]{border-color:var(--jblue)}
+#journal .j-strip img{display:block;width:62px;height:42px;object-fit:cover}
+#journal .j-end{justify-content:center;padding:18px 0 38px}
+#journal .j-end:empty{display:none}
+#journal .j-blank{padding:32px 3.5%}
+#journal .j-zoom{width:min(95vw,1400px);background:#111;color:white;border:0;padding:16px}
+#journal .j-zoom::backdrop{background:#000d}
+#journal .j-zoom-bar{margin-bottom:14px;font:var(--jmono)}
+#journal .j-zoom-bar button{border:1px solid;padding:10px 14px}
+#journal .j-zoom-bar button:disabled{opacity:.35}
+#journal .j-zoom-bar button:last-child{margin-left:auto;color:var(--jlime)}
+#journal .j-zoom img{display:block;width:100%;height:68vh;object-fit:contain}
+#journal .j-zoom p{text-align:center;margin-top:12px;font-size:14px}
+@media(max-width:850px){
+ #journal .j-grid{display:block}
+ #journal .j-gallery{margin-top:24px}
+ #journal .j-main img{max-height:58vh}
+ #journal .j-tools{width:100%}
+ #journal .j-tools input{flex:1;font-size:16px}
+}
+@media(max-width:600px){
+ body>header nav{gap:clamp(7px,2.6vw,16px);font-size:clamp(10px,3vw,12px)}
+ body>header #lang{padding-left:8px}
+ #journal .j-head{padding:22px 4%}
+ #journal h2{font-size:8vw}
+ #journal .j-counter span{display:none}
+ #journal .j-bar{padding:14px 0}
+ #journal .j-bar :is(button,select){padding:7px 10px;font-size:13px}
+ #journal .j-entry{display:block;position:relative;border-left:2px solid;margin-left:6%}
+ #journal .j-body{border:none;padding:10px 0 30px 20px}
+ #journal .j-body:before,#journal .j-entry+.j-entry .j-body:after{display:none}
+ #journal time{display:flex;align-items:center;gap:10px;padding:24px 0 0 20px}
+ #journal time:before{content:"";position:absolute;left:-9px;background:var(--jblue);width:12px;height:12px;border:2px solid;outline:3px solid var(--jpaper)}
+ #journal .j-entry+.j-entry time{border-top:1px solid #aaa}
+ #journal .j-meta{margin-bottom:12px}
+ #journal .j-gallery{margin-top:16px}
+}

@@ -1,0 +1,196 @@
+// Shared by the homepage and the Studio preview.
+function journalView(root,entries,preview=false){
+ const zh=document.documentElement.lang==='zh', t=(cn,en)=>zh?cn:en
+ const labels={lab:['实验','Lab'],debug:['调试','Debugging'],build:['制作','Build'],study:['学习','Learning'],review:['复盘','Reflection']}
+ const category=k=>labels[k]?t(...labels[k]):k
+ const pick=p=>t(...p)||t(p[1],p[0])
+ const add=(parent,tag,cls,value)=>{
+   const el=document.createElement(tag)
+   if(cls)el.className=cls
+   if(value!=null)el.textContent=value
+   parent.append(el)
+   return el
+ }
+ const button=(parent,cls,value,fn)=>{
+   const btn=add(parent,'button',cls,value)
+   btn.type='button';btn.onclick=fn
+   return btn
+ }
+ const formatter=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+ const rows=entries.map(entry=>({...entry,stamp:formatter.format(new Date(entry.publishedAt))}))
+ const state=root.filters??={topic:'',month:'',q:'',limit:3}
+ root.replaceChildren()
+ const head=add(root,'div','j-head')
+ add(head,'h2','',t('工程日记','Engineering Journal'))
+ const counter=add(head,'div','j-counter')
+ add(counter,'span','',t('记录','ENTRIES'))
+ add(counter,'b','',String(rows.length).padStart(2,'0'))
+ if(!rows.length){
+   add(root,'p','j-blank',t('还没有公开的记录。','No entries published yet.'))
+   return
+ }
+ const bar=add(root,'div','j-bar'),tabs=add(bar,'div','j-tabs')
+ const topics=['',...new Set(rows.map(r=>r.category))]
+ for(const k of topics){
+   const btn=button(tabs,'',k?category(k):t('全部','All'),()=>{state.topic=k;filter()})
+   btn.dataset.topic=k
+ }
+ const controls=add(bar,'div','j-tools')
+ const month=add(controls,'select')
+ month.setAttribute('aria-label',t('按发布月份筛选','Publication month'))
+ month.add(new Option(t('全部月份','All months'),''))
+ for(const k of new Set(rows.map(r=>r.stamp.slice(0,7))))month.add(new Option(k,k))
+ month.value=state.month
+ month.onchange=()=>{state.month=month.value;filter()}
+ const input=add(controls,'input')
+ input.type='search';input.placeholder=t('搜索日记…','Search entries…')
+ input.setAttribute('aria-label',input.placeholder)
+ input.value=state.q
+ input.oninput=()=>{state.q=input.value;filter()}
+ const list=add(root,'div','j-list')
+ const end=add(root,'div','j-end')
+ const light=add(root,'dialog','j-zoom')
+ light.setAttribute('aria-label',t('查看照片','Photo viewer'))
+ const zoomBar=add(light,'div','j-zoom-bar')
+ const prev=button(zoomBar,'','←',()=>show(-1)),number=add(zoomBar,'span')
+ const next=button(zoomBar,'','→',()=>show(1))
+ button(zoomBar,'',t('关闭 ×','Close ×'),()=>light.close())
+ const photo=add(light,'img'),caption=add(light,'p')
+ let album=[],idx=0
+ function show(step){
+   idx=(idx+step+album.length)%album.length
+   photo.src=album[idx].path
+   caption.textContent=photo.alt=pick(album[idx].caption)
+   number.textContent=(idx+1)+' / '+album.length
+   prev.disabled=next.disabled=album.length===1
+ }
+ light.onkeydown=e=>{if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)}
+ light.onclick=e=>{if(e.target===light)light.close()}
+ function draw(row){
+   const article=add(list,'article','j-entry')
+   article.id='entry-'+row.id
+   const time=add(article,'time')
+   time.dateTime=row.publishedAt
+   add(time,'b','',row.stamp.slice(0,10).replaceAll('-','.'))
+   add(time,'span','',t('发布 ','Posted ')+row.stamp.slice(11,16)+' ET')
+   const body=add(article,'div','j-body')
+   const meta=add(body,'div','j-meta')
+   add(meta,'span','',category(row.category))
+   if(row.eventDate)add(meta,'small','',t('记录日期 ','Entry date ')+row.eventDate)
+   if(!preview){
+     const link=add(meta,'a','',t('复制链接 ↗','Copy link ↗'))
+     link.href='#'+article.id
+     link.setAttribute('aria-label',t('复制链接','Copy link')+' · '+pick(row.title))
+     link.onclick=async e=>{
+       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+       e.preventDefault()
+       const url=new URL(location.pathname,location.origin)
+       url.searchParams.set('lang',zh?'zh':'en');url.hash=article.id
+       try{
+         await navigator.clipboard.writeText(url.href)
+         link.textContent=t('已复制 ✓','Copied ✓')
+         setTimeout(()=>link.textContent=t('复制链接 ↗','Copy link ↗'),1800)
+       }catch{prompt(t('复制这篇日记的链接','Copy this link'),url.href)}
+     }
+   }
+   const grid=add(body,'div',row.media.length?'j-grid':'')
+   const content=add(grid,'div','j-copy')
+   const preferred=zh?0:1,lang=row.title[preferred]?preferred:1-preferred
+   content.lang=lang?'en':'zh'
+   add(content,'h3','',row.title[lang])
+   const p=add(content,'p','',row.body[lang])
+   if(!preview&&p.textContent.length>520){
+     p.textContent=row.body[lang].slice(0,500)+'…'
+     const expand=button(content,'j-read',t('展开全文 ↓','Read more ↓'),()=>{
+       const open=expand.getAttribute('aria-expanded')!=='true'
+       expand.setAttribute('aria-expanded',String(open))
+       p.textContent=open?row.body[lang]:row.body[lang].slice(0,500)+'…'
+       expand.textContent=open?t('收起 ↑','Show less ↑'):t('展开全文 ↓','Read more ↓')
+       if(!open)article.scrollIntoView()
+     })
+     expand.setAttribute('aria-expanded','false')
+   }
+   if(row.lesson[lang]){
+     const note=add(content,'div','j-note')
+     add(note,'strong','',t('收获','Takeaway'))
+     add(note,'p','',row.lesson[lang])
+   }
+   if(!row.media.length)return
+   const gallery=add(grid,'div','j-gallery')
+   const main=button(gallery,'j-main','',()=>{album=row.media;idx=active;show(0);light.showModal()})
+   main.setAttribute('aria-label',t('放大照片','Enlarge photo'))
+   const image=add(main,'img'),badge=add(main,'span')
+   image.loading='lazy'
+   const desc=add(gallery,'div','j-caption')
+   const strip=add(gallery,'div','j-strip')
+   let active=0
+   function select(i){
+     active=i;image.src=row.media[i].path
+     desc.textContent=pick(row.media[i].caption)
+     image.alt=desc.textContent||row.title[lang]
+     badge.textContent=(row.media.length>1?(i+1)+' / '+row.media.length+'  ':'')+'↗'
+     Array.from(strip.children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+   }
+   if(row.media.length>1)row.media.forEach((m,i)=>{
+     const thumb=button(strip,'','',()=>select(i))
+     const img=add(thumb,'img');img.alt=pick(m.caption)||t('照片 ','Photo ')+(i+1)
+     img.loading='lazy';img.src=m.path
+   })
+   select(0)
+ }
+ function render(){
+   const query=state.q.trim().toLowerCase()
+   const matches=rows.filter(r=>(!state.topic||r.category===state.topic)&&r.stamp.startsWith(state.month)&&
+     [r.stamp,r.eventDate,category(r.category),...r.title,...r.body,...r.lesson,...r.media.flatMap(m=>m.caption)].join(' ').toLowerCase().includes(query))
+   for(const b of tabs.children)b.setAttribute('aria-pressed',String(state.topic===b.dataset.topic))
+   list.replaceChildren();end.replaceChildren()
+   matches.slice(0,state.limit).forEach(draw)
+   if(!matches.length){
+     add(end,'span','',t('没有匹配的记录。','No entries found.'))
+     button(end,'',t('清除筛选','Clear filters'),()=>{state.topic=state.q=state.month=input.value=month.value='';filter()})
+   }else if(matches.length>state.limit){
+     button(end,'',t('更早的记录 ↓','Older entries ↓')+'   '+state.limit+' / '+matches.length,()=>{
+       state.limit+=5;render()
+     })
+   }
+ }
+ function filter(){
+   state.limit=3
+   if(!preview&&location.hash.startsWith('#entry-'))history.replaceState(null,'','#journal')
+   render()
+ }
+ root.locate=()=>{
+   const target=rows.findIndex(r=>'#entry-'+r.id===location.hash)
+   if(target<0)return
+   if(!document.getElementById('entry-'+rows[target].id)){
+     state.topic=state.q=state.month=input.value=month.value=''
+     state.limit=target+1;render()
+   }
+   document.getElementById('entry-'+rows[target].id)?.scrollIntoView({behavior:'instant'})
+ }
+ render()
+}
+;(()=>{
+ const root=document.getElementById('journal')
+ if(!root)return
+ let entries
+ const draw=()=>{if(entries)journalView(root,entries)}
+ document.getElementById('lang').addEventListener('click',draw)
+ window.addEventListener('hashchange',()=>root.locate?.())
+ async function load(){
+   try{
+     const r=await fetch('journal.json',{cache:'no-cache'})
+     if(!r.ok)throw Error()
+     entries=await r.json()
+     draw()
+     if(location.hash==='#journal')root.scrollIntoView({behavior:'instant'})
+     else root.locate?.()
+   }catch{
+     entries=null
+     const retry=document.createElement('button')
+     retry.textContent='重新加载日记 / Retry journal ↻'
+     retry.onclick=load;root.replaceChildren(retry)
+   }
+ }
+ load()
+})()
