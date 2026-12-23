@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>进入工作间</title>
+<a href="https://boiledyu-studio.boiledyu.workers.dev/">返回工作间</a>
+<script>
+if(window.top===window.self){
+ let saved=false
+ try{
+ localStorage.setItem('yu.off','1')
+ localStorage.removeItem('yu.last')
+ localStorage.removeItem('yu.ipUntil')
+ sessionStorage.removeItem('yu.flow')
+ saved=localStorage.getItem('yu.off')==='1'
+ }catch{}
+ location.replace('https://boiledyu-studio.boiledyu.workers.dev/'+(saved?'':'#storage-blocked'))
+}
+</script></html>
