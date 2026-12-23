@@ -226,7 +226,7 @@ details:is([data-project=lift],[data-project=parking]) .project-media figure:onl
 @container(max-width:620px){.tbGrid{grid-template-columns:1.6fr 1fr 1fr}.tbValue:not(.tbCount){flex-direction:column;justify-content:center}.tbValue b{font-size:14px}#tb .tbControl{font-size:9px}#tb header,#tb footer{font-size:12px}}
 </style>
 <link rel="stylesheet" href="journal.css"><script defer src="journal.js"></script>
-<header><a class="brand" href="#" aria-label="Felix Sun"><img src="felix-f-08.svg" alt="" width="37" height="37" draggable="false" class="yu-mark">Felix Sun</a><nav><a href="#projects" data-z="作品">Work</a><a href="#journal" data-z="日记">Journal</a><a href="about.html" data-z="关于">About</a><a href="mailto:zeyusun425@gmail.com" data-z="联系 ↗">Contact ↗</a><button id="lang">中文</button></nav></header>
+<header><a class="brand" href="#" aria-label="Felix Sun"><img src="felix-f-08.svg" alt="" width="37" height="37" draggable="false" class="yu-mark">Felix Sun</a><nav><a href="#projects" data-z="作品">Work</a><a href="#journal" data-z="日记">Journal</a><a href="about.html" data-z="关于">About</a><a href="contact.html" data-z="联系">Contact</a><button id="lang">中文</button></nav></header>
 <main><section class="hero"><div class="copy"><div class="small eyebrow" data-z="加拿大 · 汉密尔顿">Hamilton, Ontario</div>
 <div class="name"><h1>Felix <em>Sun<svg class="star" aria-hidden="true" viewBox="-50 -50 100 100"><rect x="-7" y="-49" width="14" height="98" transform="rotate(0)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(30)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(60)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(90)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(120)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(150)"/></svg></em></h1><p id="intro" data-z="我在麦克马斯特大学学习自动化。我用 FPGA 控制模型电梯，也为树莓派开发了开源监控工具 FinPulse。">I study automation at McMaster University. I worked on an FPGA elevator controller with my team and built FinPulse, an open-source monitor for my Raspberry Pi.</p><div class="links"><a href="#projects" data-z="看看作品 ↓">Selected work <b>↓</b></a><a target="_blank" href="Felix-Sun.pdf" data-z="英文简历 ↗">Résumé <b>↗</b></a></div></div>
 <div class="strip small"><span data-z="自动化与控制">Automation & Controls</span><span id="time"></span></div></div>
@@ -507,7 +507,7 @@ details:is([data-project=lift],[data-project=parking]) .project-media figure:onl
 </script>
 <section id="journal" aria-label="Engineering Journal"><h2 data-z="工程日记">Engineering Journal</h2></section>
 <a id="bio" href="about.html"><span data-z="认识一下<i class=fish-key style=font-style:normal>鱼</i>">More about Felix</span><span>↗</span></a>
-<footer><a href="mailto:zeyusun425@gmail.com">zeyusun425@gmail.com ↗</a><a href="https://www.linkedin.com/in/zeyu-sun-08191a259/">LinkedIn ↗</a><a href="#" data-z="返回顶部 ↑">Back to top ↑</a></footer></main>
+<footer><a href="contact.html" data-z="联系方式 →">Contact →</a><a href="#" data-z="返回顶部 ↑">Back to top ↑</a></footer></main>
 <script>
 const $=id=>document.getElementById(id)
 let html='<defs><pattern id="fine" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><rect width="3" height="3" fill="#eeeeec"/><path d="M0 0V3" stroke="#8c8d9a" stroke-width="1.2"/></pattern><pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><rect width="3" height="3" fill="#cbd73a"/><path d="M0 0V3" stroke="#284735" stroke-width="1.5"/></pattern><filter id="blur"><feGaussianBlur stdDeviation="10"/></filter></defs><ellipse cx="303" cy="458" rx="150" ry="34" fill="#233950" opacity=".19" filter="url(#blur)"/>'
@@ -828,7 +828,7 @@ addEventListener('hashchange',locateProject)
 $('lang').onclick=()=>{zh=!zh;document.documentElement.lang=zh?'zh':'en';document.querySelectorAll('[data-z]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=zh?e.dataset.z:e.dataset.en});document.querySelectorAll('.project-media figure').forEach(f=>{const img=f.querySelector('img'),label=f.querySelector('.media-caption');if(img&&label?.textContent)img.alt=label.textContent});$('lang').textContent=zh?'EN':'中文';update();parking()}
 function clock(){$('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit'})+' ET'}
 enableAudio();scheduleRide(850);parking();update();clock();setInterval(clock,10000)
-function profileLinks(){document.querySelectorAll('a[href^="about.html"]').forEach(a=>a.href=zh?'about.html?lang=zh':'about.html')}
+function profileLinks(){document.querySelectorAll('a[href^="contact.html"]').forEach(a=>a.href=zh?'contact.html?lang=zh':'contact.html');document.querySelectorAll('a[href^="about.html"]').forEach(a=>a.href=zh?'about.html?lang=zh':'about.html')}
 $('lang').addEventListener('click',profileLinks)
 if(new URLSearchParams(location.search).get('lang')==='zh')$('lang').click()
 
