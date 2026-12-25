@@ -9,7 +9,9 @@ Personal portfolio and engineering journal for **Felix Sun (Zeyu Sun)**, hosted 
 ├── index.html          # Main portfolio page (hero, interactive demos, selected work, journal mount)
 ├── about.html          # Education, experience, engineering workflow, interests
 ├── contact.html        # Contact directory & copy-to-clipboard actions
-├── photography.html    # Dark-themed photography gallery preview
+├── photography.html    # Dark-themed photography gallery (reads `photos.json` + lightbox)
+├── photos.json         # Photography gallery metadata (titles, EXIF, layout; managed with Studio)
+├── photos/             # Photography gallery images
 ├── journal.json        # Bilingual engineering journal data (managed with Studio)
 ├── journal.js          # Journal rendering, filtering, search, and lightbox viewer
 ├── journal.css         # Styles for the Engineering Journal section

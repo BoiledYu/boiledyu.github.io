@@ -24,7 +24,9 @@ Multiple AI coding agents (e.g. Codex, Antigravity) and the owner's Cloudflare W
 ├── index.html          # Main portfolio page (hero + FPGA elevator demo, projects + parking/FinPulse demos, #journal mount)
 ├── about.html          # Background, education, experience, workflow, interests
 ├── contact.html        # Contact directory & copy-to-clipboard UI
-├── photography.html    # Dark-themed photography preview gallery (intentionally separate visual layout)
+├── photography.html    # Dark-themed photography gallery (reads `photos.json`, uncropped grid + lightbox)
+├── photos.json         # Photography gallery manifest (`src`, optional `en`/`zh`/`exif`, `wide`; Studio-synced)
+├── photos/             # Photography gallery images (`photos.json`)
 ├── journal.json        # Bilingual Engineering Journal entries (Studio-synced)
 ├── journal.js          # Shared by homepage & Studio preview (`journalView(root, entries, preview)`)
 ├── journal.css         # Styles for `#journal` (plus mobile header nav spacing on index.html)
@@ -62,13 +64,16 @@ Multiple AI coding agents (e.g. Codex, Antigravity) and the owner's Cloudflare W
 
 ## 4. Known Early-Stage / Deferred Content
 
-- `photography.html` currently uses 3 sample SVG illustrations (`Last light`, `Hard angles`, `Blue hour`) until real photos are provided by the owner.
 - `journal.json` currently has 1 entry (`01`); filters and search are already implemented and tested for future entries.
 
 ---
 
 ## 5. Recent Handoff Log
 
+- **2026-12-25 (Antigravity)** — Photography gallery & Studio `photos.json` architecture:
+  - Replaced the 3 sample SVG illustrations in `photography.html` with 18 real photographs in `photos/`, backed by `photos.json` (supporting blank titles → index-only, single-language fallback, bilingual titles, optional EXIF exposure line, `wide` feature toggle, uncropped 2-column grid, single-screen portrait lightbox, and Chinese heading `光影集`).
+  - Updated `about.html` camera card label (`Photography preview ↗` → `Photography ↗`), and upgraded the private `boiledyu-studio` Worker (`E:\AIWorks\CodexWorks\简历\online-studio`) to upload photos individually via `/photo-upload` and publish `photos.json` atomically with automatic client-side EXIF extraction.
+  - Updated `Felix-Sun.pdf` to the revised 1-page LaTeX-style résumé (`e5e5036`).
 - **2026-12-25 (Antigravity)** — Consistency & accessibility polish:
   - Unified header nav (`Work`, `Journal`, `About`, `Contact`, `#lang`), bilingual `.brand` (`Felix Sun` ↔ `孙泽宇`), localized `document.title`, and `<= 600px` mobile nav rules across `about.html` and `contact.html` to match `index.html`.
   - Replaced mixed bilingual `aria-label` strings with `data-z-aria` across `index.html` and `about.html`, and localized dialog button `aria-label`s and `document.title` in `photography.html`.
