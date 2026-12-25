@@ -49,18 +49,18 @@
     "wide": false
   },
   {
-    "src": "photos/meteor.jpg",
-    "en": "Meteor",
-    "zh": "流星",
-    "exif": "",
-    "wide": false
-  },
-  {
     "src": "photos/aurora.jpg",
     "en": "Aurora",
     "zh": "极光",
     "exif": "",
     "wide": true
+  },
+  {
+    "src": "photos/meteor.jpg",
+    "en": "Meteor",
+    "zh": "流星",
+    "exif": "",
+    "wide": false
   },
   {
     "src": "photos/day-moon.jpg",
