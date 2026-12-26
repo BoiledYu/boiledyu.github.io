@@ -249,6 +249,48 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
 </style>
 <link rel="stylesheet" href="showcase.css">
 <script defer src="showcase.js"></script>
+<style id="replay-links">
+.replay-link { display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 12px;background:var(--acid);color:#101010;font:700 14px/1.1 Arial,"Microsoft YaHei",sans-serif;text-decoration:none;text-transform:none;letter-spacing:0;white-space:nowrap }
+.replay-link::before { content:'';width:0;height:0;border:5px solid transparent;border-left:8px solid currentColor;border-right:0 }
+.replay-link:hover,.replay-link:focus-visible { background:white;color:var(--blue);outline:2px solid currentColor;outline-offset:-2px }
+#lot > .row.small { gap:10px;margin-bottom:10px }
+#lot .replay-link { margin-left:auto }
+#lab figcaption { flex-wrap:wrap;gap:8px }
+#lab .replay-link { margin-left:auto }
+#lab .replay-link + #mode { margin-left:4px }
+#projects.showcase:has(> .rp-all)>h2::after { display:none }
+#projects > .rp-all { grid-area:1/1;align-self:center;justify-self:end;z-index:1;min-width:115px;min-height:46px;padding:8px 18px;font-size:16px }
+#projects > .rp-all:focus-visible { outline:3px solid white;outline-offset:3px }
+@media(max-width:740px){
+ #projects > .rp-all { font-size:13px;gap:6px;padding:0 10px;min-height:44px;min-width:0 }
+ html:lang(en) #projects.showcase:has(> .rp-all)>h2 { font-size:clamp(32px,10.75vw,63px);min-height:calc(42px + 11.8vw) }
+}
+@media(max-width:380px){
+ #projects > .rp-all { font-size:12px;padding:0 8px }
+ html:lang(en) #projects.showcase:has(> .rp-all)>h2 { font-size:10.25vw }
+}
+#projects .ym-case > .replay-link { color:#101010;background:var(--acid);margin:0 0 0 12px;vertical-align:middle;border:2px solid #101010;min-height:50px }
+#projects .ym-case > .replay-link::after { content:'↗';margin-left:auto;font:18px Arial }
+#projects .ym-case > .replay-link:hover { background:#101010;color:white }
+#replay-error { display:flex;align-items:center;flex-wrap:wrap;gap:10px;position:fixed;z-index:20;bottom:2vh;left:50%;width:max-content;max-width:94vw;padding:14px;transform:translateX(-50%);background:#101010;color:white }
+#replay-error button { background:var(--acid);color:#101010;padding:0 12px;font:700 14px Arial;min-height:44px }
+@media(max-width:950px){
+ #projects .ym-case > .replay-link { display:flex;width:100%;gap:8px;padding:0 14px;min-height:44px;margin:10px 0 0 }
+}
+@media(max-width:620px){
+ #lot > .row.small { flex-wrap:wrap;gap:5px }
+ #lot .replay-link { padding:0 8px;font-size:12px;gap:4px }
+ #lot #spaces { font-size:13px }
+ #lab figcaption { gap:4px }
+ #lab .replay-link { padding:4px 7px;margin-left:0;font-size:12px }
+ #lab .replay-link + #mode { margin-left:0 }
+}
+@media(max-width:375px){
+ #lot > .row.small > span:first-child { display:none }
+ #lot .replay-link { margin-left:0 }
+}
+</style>
+<script defer src="replay.js"></script>
 <a class="skip-main" href="#main" data-z="跳至主要内容">Skip to content</a>
 <header><a class="brand" href="#" aria-label="Felix Sun"><svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" id="sun"></svg><svg class="yu-mark" aria-hidden="true" viewBox="0 0 56 44" fill="currentColor" stroke="none"><path d="M2 22Q17 0 39 18L53 8V36L39 26Q17 44 2 22Z"/><circle cx="15" cy="20" r="2.8" fill="#f5f4ef"/><path d="M23 13Q31 22 23 31" stroke="#f5f4ef" stroke-width="2" fill="none"/></svg><span data-z="孙泽宇">Felix Sun</span></a><nav><a href="#projects" data-z="作品">Work</a><a href="#journal" data-z="日记">Journal</a><a href="about.html" data-z="关于">About</a><a href="contact.html" data-z="联系">Contact</a><button id="lang">中文</button></nav></header>
 <main id="main" tabindex="-1"><section class="hero"><div class="copy"><div class="small eyebrow"><span data-z="加拿大 · 汉密尔顿">Hamilton, Ontario</span><span class="discipline" data-z="自动化与控制">Automation &amp; Controls</span></div>
@@ -623,10 +665,10 @@ const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
 let demo=!motionPref.matches,demoTimer=0,inView=true
 function scheduleRide(delay=1450){
  clearTimeout(demoTimer)
- if(demo&&inView&&!document.hidden&&phase==='IDLE')demoTimer=setTimeout(()=>go(pos===3?1:3),delay)
+ if(demo&&inView&&!document.hidden&&!document.querySelector('#replay[open]')&&phase==='IDLE')demoTimer=setTimeout(()=>go(pos===3?1:3),delay)
 }
 function takeControl(event){
- if(!demo||event.target?.closest?.('#autoRide,#audioBtn'))return
+ if(!demo||event.target?.closest?.('#autoRide,#audioBtn,.replay-link'))return
  demo=false
  clearTimeout(demoTimer)
  if(moving()){
@@ -647,7 +689,7 @@ motionPref.addEventListener('change',e=>{if(e.matches)takeControl(e)})
 function syncDemo(){
  if(!demo)return
  clearTimeout(demoTimer);cancelAnimationFrame(raf)
- if(document.hidden||!inView)return
+ if(document.hidden||!inView||document.querySelector('#replay[open]'))return
  if(moving()){prev=performance.now();raf=requestAnimationFrame(frame)}
  else scheduleRide()
 }
@@ -656,6 +698,7 @@ if('IntersectionObserver' in window){
  const visibility=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncDemo()})
  visibility.observe($('lab'))
 }
+const liftLimits={speed:.43,switchZone:.026,timeout:15}
 let lastFloor=2,pos=2,target=2,zh=false,from=2,phase='IDLE',elapsed=0,prev=0,stall=false,chime=0,raf=0
 const segments=['M10 5H30','M35 12V28','M35 42V58','M10 65H30','M5 42V58','M5 12V28','M10 35H30']
 document.querySelector('.digit').innerHTML=segments.map(d=>'<path class="seg" d="'+d+'"/>').join('')
@@ -664,7 +707,7 @@ const moving=()=>['UP','DOWN','HOME'].includes(phase)
 const say=(en,cn)=>zh?cn:en
 function put(id,t){if($(id).textContent!==t)$(id).textContent=t}
 function update(){
-let active=moving(),halt=alarm(),dir=Math.sign(target-pos),floor=[1,2,3].find(i=>Math.abs(pos-i)<.026)||0
+let active=moving(),halt=alarm(),dir=Math.sign(target-pos),floor=[1,2,3].find(i=>Math.abs(pos-i)<liftLimits.switchZone)||0
 $('lab').classList.toggle('alarm',halt)
 const ride=$('autoRide')
 ride.disabled=halt||stall||(active&&!demo)
@@ -702,7 +745,7 @@ function warn(){tone(520,.17);tone(520,.17,.23)}
 function syncAudio(){
  let label=audible?say('Mute buzzer','关闭声音'):say('Enable buzzer','开启声音')
  if($('audioBtn').title!==label){$('audioBtn').title=label;$('audioBtn').setAttribute('aria-label',label);$('audioBtn').setAttribute('aria-pressed',audible)}
- if(audible&&ctx&&alarm()&&!document.hidden){if(!alarmLoop){warn();alarmLoop=setInterval(warn,1600)}}
+ if(audible&&ctx&&alarm()&&!document.hidden&&!document.querySelector('#replay[open]')){if(!alarmLoop){warn();alarmLoop=setInterval(warn,1600)}}
  else if(alarmLoop){clearInterval(alarmLoop);alarmLoop=0;volume.gain.setTargetAtTime(0,ctx.currentTime,.005);volume=ctx.createGain();volume.connect(ctx.destination)}
 }
 document.addEventListener('visibilitychange',syncAudio)
@@ -713,7 +756,7 @@ function enableAudio(){
    if(ctx.state==='suspended')ctx.resume().catch(()=>{})
  }catch{audible=false}
 }
-$('lab').addEventListener('click',e=>{if(!e.target.closest('#audioBtn'))enableAudio()},true)
+$('lab').addEventListener('click',e=>{if(!e.target.closest('#audioBtn,.replay-link'))enableAudio()},true)
 $('try').addEventListener('click',enableAudio)
 $('audioBtn').onclick=()=>{
  audible=!audible
@@ -730,9 +773,9 @@ function stopNow(reason){cancelAnimationFrame(raf);clearTimeout(chime);chime=0;p
 function frame(t){
 if(!moving())return
 let dt=Math.max(0,(t-prev)/1000);prev=t;elapsed+=dt
-if(!stall){let before=pos,d=target-pos;pos+=Math.sign(d)*Math.min(Math.abs(d),dt*.43);if(target!==2 && lastFloor!==2 && (Math.abs(pos-2)<.026 || (before-2)*(pos-2)<0)){lastFloor=2;ring(true)}}
+if(!stall){let before=pos,d=target-pos;pos+=Math.sign(d)*Math.min(Math.abs(d),dt*liftLimits.speed);if(target!==2 && lastFloor!==2 && (Math.abs(pos-2)<liftLimits.switchZone || (before-2)*(pos-2)<0)){lastFloor=2;ring(true)}}
 if(Math.abs(pos-target)<.0001){pos=target;phase='IDLE';elapsed=0;ring();scheduleRide()}
-else if(elapsed>=15){elapsed=15;stopNow('TIMEOUT');return}
+else if(elapsed>=liftLimits.timeout){elapsed=liftLimits.timeout;stopNow('TIMEOUT');return}
 else raf=requestAnimationFrame(frame)
 update()
 }
@@ -807,19 +850,8 @@ function hmi(){
  put('signal',raised===1?say('GO','通行'):say('STOP','停止'))
  put('onsite',String(onSite))
  put('parked',String(3-free));put('rate',Math.round((3-free)*100/3)+'%')
- sensors.forEach((x,k)=>{
- let y=k<2?214:53,dist=180
- for(let car of poses)if(car){
- const [cx,cy,r]=car,rad=r*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad)
- let near=0,far=180
- for(let [dx,dy,size] of [[co,si,53],[-si,co,26]]){
- let u=(x-cx)*dx+(y-cy)*dy
- if(Math.abs(dy)<.0001){if(Math.abs(u)>size)far=-1;continue}
- let a=(-size-u)/dy,b=(size-u)/dy
- near=Math.max(near,Math.min(a,b));far=Math.min(far,Math.max(a,b))
- }
- if(near<=far)dist=Math.min(dist,Math.round(near))
- }
+ sensors.forEach((_,k)=>{
+ const dist=bayDistance(poses,k)
  const active=dist<80
  if(k!==1)put('tbD'+(k?k-1:0),dist===180?'≥180 cm':dist+' cm')
  if(!k)lamp('Entry',active)
@@ -831,40 +863,115 @@ function hmi(){
  })
 showReading()
 }
-function place(i,x,y,r){poses[i]=[x,y,r];hmi();let car=$('car'+i);car.setAttribute('visibility','visible');car.setAttribute('transform','translate('+x+' '+y+') rotate('+r+')')}
+function drawCar(el,pose){
+ el.setAttribute('visibility',pose?'visible':'hidden')
+ if(pose)el.setAttribute('transform','translate('+pose[0]+' '+pose[1]+') rotate('+pose[2]+')')
+}
+function drawBoom(boom,red,green,u){
+ boom.setAttribute('transform','rotate('+(-83*u)+') scale(1 '+(1-.67*u)+')')
+ red.setAttribute('fill',u===1?'#642925':'#ff4831')
+ green.setAttribute('fill',u===1?'#aaff41':'#324533')
+}
 function lift(u){
- raised=u;hmi()
- $('boom').setAttribute('transform','rotate('+(-83*u)+') scale(1 '+(1-.67*u)+')')
- $('redlight').setAttribute('fill',u===1?'#642925':'#ff4831')
- $('greenlight').setAttribute('fill',u===1?'#aaff41':'#324533')
+ raised=u;hmi();drawBoom($('boom'),$('redlight'),$('greenlight'),u)
 }
 lift(0)
-function drive(ms,fn){if(motionPref.matches){fn(1);return Promise.resolve()}return new Promise(done=>{let t=performance.now();function step(now){let u=Math.max(0,Math.min(1,(now-t)/ms));fn(u*u*(3-2*u));if(u<1)requestAnimationFrame(step);else done()}requestAnimationFrame(step)})}
+function drive(ms,fn){if(motionPref.matches){fn(1,1);return Promise.resolve()}return new Promise(done=>{let t=performance.now();function step(now){let u=Math.max(0,Math.min(1,(now-t)/ms));fn(u*u*(3-2*u),u);if(u<1)requestAnimationFrame(step);else done()}requestAnimationFrame(step)})}
 function setP(p){phaseP=p;parking()}
+// One movement plan drives both the interactive lot and its read-only replay.
+// All distances use the board's SVG coordinates, not a hardware calibration.
+function bayDistance(allCars,k){
+ const x=sensors[k]
+ let y=k<2?214:53,dist=180
+ for(let car of allCars)if(car){
+ const [cx,cy,r]=car,rad=r*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad)
+ let near=0,far=180
+ for(let [dx,dy,size] of [[co,si,53],[-si,co,26]]){
+ let u=(x-cx)*dx+(y-cy)*dy
+ if(Math.abs(dy)<.0001){if(Math.abs(u)>size)far=-1;continue}
+ let a=(-size-u)/dy,b=(size-u)/dy
+ near=Math.max(near,Math.min(a,b));far=Math.min(far,Math.max(a,b))
+ }
+ if(near<=far)dist=Math.min(dist,Math.round(near))
+ }
+ return dist
+}
+function parkingPlan(bay,enter=true,initial=[false,false,false],manual=false){
+ const x=bays[bay],first=initial.slice()
+ first[bay]=!enter
+ const count=first.filter(Boolean).length
+ const fixed=bays.map((b,i)=>first[i]?[b,123,-90]:null)
+ let duration=0,passed,changed,detected,opened
+ const legs=[]
+ let pose=enter?[-60,283,0]:fixed[bay],gatePos=manual?1:0
+ function add(phase,ms,move,arm){
+  const home=pose,angle=gatePos
+  const leg={phase,start:duration,end:duration+ms,move:move||(()=>home),arm:arm||(()=>angle)}
+  legs.push(leg)
+  duration=leg.end
+  pose=leg.move(1);gatePos=leg.arm(1)
+ }
+ function turn(t){
+  if(t>=.7)return [x,198-75*(t-.7)/.3,-90]
+  const a=t/.7*Math.PI/2
+  return [x-85+85*Math.sin(a),198+85*Math.cos(a),-90*t/.7]
+ }
+ if(enter)add('arrive',1150,t=>[-60+193*t,283,0])
+ else{
+  add('reverse',1120,t=>[x,123+118*t,-90])
+  changed=duration
+  add('reverse',850,t=>[x+42-42*Math.cos(t*Math.PI/2),241+42*Math.sin(t*Math.PI/2),-90-90*t])
+  add('out',780+(x-402)*3,t=>[x+42+(279-x-42)*t,283,-180])
+ }
+ detected=duration
+ add('detect',350)
+ if(!manual)add('open',740,null,t=>t)
+ opened=duration
+ add('cross',1400,t=>[enter?133+146*t:279-146*t,283,enter?0:-180])
+ passed=duration
+ if(!manual)add('close',740,null,t=>1-t)
+ if(enter){
+  add('park',400+(x-410)*3,t=>[279+(x-85-279)*t,283,0])
+  add('park',1550,turn)
+  changed=duration
+ }else add('exit',950,t=>[133-193*t,283,-180])
+ function at(ms){
+  const time=Math.min(duration,Math.max(0,ms))
+  const leg=legs.find(l=>time<l.end)||legs.at(-1)
+  const f=(time-leg.start)/(leg.end-leg.start),u=f*f*(3-2*f)
+  const poses=fixed.slice(), flags=first.slice()
+  poses[bay]=!enter&&time===duration?null:leg.move(u)
+  if(time>=changed)flags[bay]=enter
+  const parked=flags.filter(Boolean).length
+  return {poses,flags,parked,phase:leg.phase,raised:leg.arm(u),onSite:count+(time>=passed?(enter?1:-1):0)}
+ }
+ return {bay,enter,manual,duration,passed,changed,detected,opened,at}
+}
+let lastParkingPlan
 async function trip(enter){
  if(busy||(remote&&!raised)||selected<0||occupied[selected]===enter)return
  busy=true;tripEntering=enter;tripComplete=false;tripBay=selected;tripActive=true
- let i=selected,x=bays[i]
- function bend(t){let a=t*Math.PI/2;place(i,x-85+85*Math.sin(a),198+85*Math.cos(a),-90*t)}
- function turn(t){if(t<.7)bend(t/.7);else place(i,x,198-75*(t-.7)/.3,-90)}
- if(enter){setP('arrive');await drive(1150,t=>place(i,-60+193*t,283,0))}
- else{
- setP('reverse')
- await drive(1120,t=>place(i,x,123+118*t,-90))
- occupied[i]=false;parking()
- await drive(850,t=>{let a=t*Math.PI/2;place(i,x+42-42*Math.cos(a),241+42*Math.sin(a),-90-90*t)})
- phaseP='out';parking()
- await drive(780+(x-402)*3,t=>place(i,x+42+(279-x-42)*t,283,-180))
+ const i=selected,plan=parkingPlan(i,enter,occupied,remote)
+ function draw(ms){
+  const state=plan.at(ms)
+  const refresh=phaseP!==state.phase||occupied[i]!==state.flags[i]||onSite!==state.onSite
+  occupied[i]=state.flags[i];onSite=state.onSite
+  poses[i]=state.poses[i]
+  drawCar($('car'+i),poses[i])
+  raised=state.raised
+  drawBoom($('boom'),$('redlight'),$('greenlight'),raised)
+  phaseP=state.phase
+  if(refresh)parking()
+  else hmi()
  }
- setP('detect');await drive(350,()=>{})
- if(!remote){setP('open');await drive(740,lift)}
- setP('cross');await drive(1400,t=>place(i,enter?133+146*t:279-146*t,283,enter?0:-180))
- onSite+=enter?1:-1
- if(!remote){setP('close');await drive(740,t=>lift(1-t))}
- if(enter){setP('park');await drive(400+(x-410)*3,t=>place(i,279+(x-85-279)*t,283,0));await drive(1550,turn);occupied[i]=true;selected=i}
- else{setP('exit');await drive(950,t=>place(i,133-193*t,283,-180));poses[i]=null;$('car'+i).setAttribute('visibility','hidden')}
+ draw(0)
+ await drive(plan.duration,(_,progress)=>draw(plan.duration*progress))
+ lastParkingPlan=plan
  tripComplete=true;tripActive=false;selected=-1;busy=false;setP(occupied.every(Boolean)?'full':'ready')
+ $('lot').dispatchEvent(new Event('tripcomplete'))
 }
+
+
 Array.from($('tripSteps').querySelectorAll('button')).forEach((b,i)=>b.onclick=()=>{
  inspected=inspected===i?-1:i
  showTrip();showReading()
