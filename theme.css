@@ -1,0 +1,292 @@
+/* Shared controls. Reserve the space before the document becomes interactive. */
+:root[data-theme] {
+  --switch-size:72px;
+  --switch-face:#f5f4ef;
+  --switch-ink:#101010;
+  --switch-selected:#101010;
+  --switch-on:#f5f4ef;
+  --switch-line:#101010;
+  --switch-hover:#193bf1;
+}
+body > header { justify-content:flex-start; gap:12px }
+body > header nav { margin-inline-start:auto }
+body > header:not(:has(#theme-toggle))::after { content:""; flex:0 0 var(--switch-size) }
+#theme-toggle {
+  position:relative;
+  flex:0 0 var(--switch-size);
+  width:var(--switch-size);
+  height:44px;
+  display:grid;
+  align-items:center;
+  color:var(--switch-ink);
+  background:none;
+  padding:0;
+  border:0;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+#theme-toggle span {
+  height:36px;
+  box-sizing:border-box;
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  place-items:center;
+  background:var(--switch-face);
+  border:1.5px solid var(--switch-line);
+}
+#theme-toggle span::before {
+  content:"";
+  position:absolute;
+  inset:0 50% 0 0;
+  background:var(--switch-selected);
+}
+#theme-toggle svg {
+  position:relative;
+  width:19px;
+  height:19px;
+  color:inherit;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+  pointer-events:none;
+}
+#theme-toggle .day circle, #theme-toggle .night path:first-child { fill:currentColor; stroke-width:1.6 }
+#theme-toggle[aria-checked=true] span::before { transform:translateX(100%) }
+#theme-toggle[aria-checked=false] .day, #theme-toggle[aria-checked=true] .night { color:var(--switch-on) }
+#theme-toggle:focus-visible { outline:3px solid var(--switch-hover); outline-offset:2px }
+@media(hover:hover) {
+  #theme-toggle:hover { color:var(--switch-hover) }
+  #theme-toggle:hover span { border-color:var(--switch-hover) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #theme-toggle svg { transition:color .15s ease,rotate .22s ease }
+  #theme-toggle span::before { transition:transform .2s cubic-bezier(.2,.7,.1,1) }
+  #theme-toggle:hover .day { rotate:30deg }
+  #theme-toggle:hover .night { rotate:-12deg }
+}
+@media(max-width:800px) {
+  :root[data-theme] { --switch-size:44px }
+  body > header { gap:0 }
+  body > header nav { margin-inline-end:4px }
+  #theme-toggle span { display:flex; align-items:center; justify-content:center; height:32px; border:0; background:transparent }
+  #theme-toggle span::before, #theme-toggle[aria-checked=true] .night, #theme-toggle[aria-checked=false] .day { display:none }
+  #theme-toggle svg { width:21px; height:21px }
+  #theme-toggle[aria-checked=true] .day { color:var(--acid,#edff38) }
+}
+@media(max-width:420px) {
+  :lang(en) body > header nav a { text-transform:none; letter-spacing:-.015em }
+}
+@media(max-width:359px) {
+  body > header { padding-inline:2%; gap:0 }
+  body > header nav { margin-inline-end:0; font-size:11px }
+  body > header .brand { min-width:36px }
+  body > header .logo { font-size:16px }
+  body > header .logo img { margin-right:4px }
+}
+@media print {
+  #theme-toggle,body > header:not(:has(#theme-toggle))::after { display:none }
+}
+
+/* Match the photo index to the paper site. The full-screen viewer keeps a dark matte. */
+@media screen {
+  [data-theme=light] body:has(#fishStar) { background:#f5f4ef; color:#101010 }
+  [data-theme=light] body:has(#fishStar) :is(.logo .accent,#fishStar,figcaption span:first-child,header a:hover,header button:hover) { color:#193bf1 }
+  [data-theme=light] body:has(#fishStar) :is(.note,figure .exif,.empty) { color:#4c4e56 }
+  [data-theme=light] body:has(#fishStar) header { border-color:#101010 }
+  [data-theme=light] body:has(#fishStar) :is(header,main) :focus-visible { outline-color:#193bf1 }
+  [data-theme=light] .works figure button:not(.failed) { background:#e9e8e2 }
+}
+
+/* Night palette. Separate text blue from solid controls and drafting surfaces. */
+@media screen {
+  :root[data-theme=dark] {
+    color-scheme:dark;
+    --paper:#0b0d11;
+    --ink:#f3f4f2;
+    --quiet:#c7cbd5;
+    --muted:#acb3c1;
+    --field:#171b23;
+    --raised:#202632;
+    --line-night:#404754;
+    --edge:#8993a5;
+    --blue:#91aaff;
+    --cobalt:#3049ea;
+    --acid:#edff38;
+    --carbon:#080a0e;
+    --switch-face:var(--field);
+    --switch-ink:var(--quiet);
+    --switch-selected:var(--acid);
+    --switch-on:var(--carbon);
+    --switch-line:var(--edge);
+    --switch-hover:var(--blue);
+    --board:radial-gradient(ellipse at 52% 43%,#173d9a 0%,#102564 52%,#0a1534 95%);
+    --grid:linear-gradient(#89afff14 1px,transparent 1px) center/44px 44px,
+           linear-gradient(90deg,#89afff14 1px,transparent 1px) center/44px 44px;
+    color:var(--ink);
+    background:var(--paper);
+  }
+  :root[data-case][data-theme=dark] { --rule:2px solid var(--line-night) }
+  [data-theme=dark] body { background:var(--paper); color:var(--ink) }
+  [data-theme=dark] body::after { mix-blend-mode:screen; opacity:.025 }
+  [data-theme=dark] ::selection { color:var(--carbon); background:var(--acid) }
+  [data-theme=dark] body > :is(header,footer),
+  [data-theme=dark] :is(.hero,#about,#bio,#profile,.strip,.info li,.info ul) { border-color:var(--line-night) }
+  [data-theme=dark] body > header nav a::after { background:var(--acid) }
+  [data-theme=dark] body > header nav a:hover,
+  [data-theme=dark] body > footer a:hover { color:var(--acid) }
+  [data-theme=dark] body > header nav #lang { color:var(--ink); border-color:var(--edge) }
+  [data-theme=dark] body > header #lang:hover { color:var(--carbon); background:var(--acid); border-color:var(--acid) }
+  [data-theme=dark] .brand .yu-mark circle { fill:var(--paper) }
+  [data-theme=dark] .brand .yu-mark path:last-child { stroke:var(--paper) }
+  [data-theme=dark] .brand #sun { color:var(--acid) }
+  [data-theme=dark] body :is(a,button,summary,input,select):focus-visible { outline-color:var(--blue) }
+  [data-theme=dark] body :is(#lab,#lot,.art,.rig,#evidence,.fp-sim,.ym-plot,dialog) :focus-visible { outline-color:var(--acid) }
+  [data-theme=dark] :is(.links a,.under,.actions a,button.copy) { border-color:var(--edge) }
+  [data-theme=dark] :is(.links a:first-child,.actions a:first-child,.under) { background:var(--acid); color:var(--carbon); border-color:var(--acid) }
+  [data-theme=dark] :is(.links a:hover,.actions a:hover,.under:hover,button.copy:hover,button.copy.done) {
+    background:var(--ink); border-color:var(--ink); color:var(--carbon); box-shadow:4px 4px var(--cobalt)
+  }
+  [data-theme=dark] #bio:hover { color:var(--carbon) }
+  [data-theme=dark] #bio:hover span:last-child { color:#193bf1 }
+
+  /* Keep the sun's original rays, hit area and spring. Pull to uncover the whole disc. */
+  [data-theme=dark] .eyebrow::before { background:var(--acid) }
+  [data-theme=dark] .name .sun-drag .star { fill:var(--acid) }
+  [data-theme=dark] .name .sun-drag .sun-face {
+    mask-image:radial-gradient(circle at 72% 30%,transparent 41%,black 42%);
+  }
+  [data-theme=dark] .name .sun-home:not(.pulling) .sun-drag::after {
+    width:18%; height:18%; top:13%; left:64%;
+    opacity:1; transform:none; background:var(--acid);
+    clip-path:polygon(0 50%,38% 37%,50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%)
+  }
+  [data-theme=dark] .name .sun-home::before,
+  [data-theme=dark] .name .sun-home::after { background:var(--acid) }
+  [data-theme=dark] .name .pulling .sun-drag .sun-face { mask-image:none }
+  [data-theme=dark] .name .pulling .sun-drag::after { background:var(--carbon) }
+  [data-theme=dark] #lab, [data-theme=dark] #lot,
+  [data-theme=dark] .art { background:var(--grid),var(--board); border-color:#34476e }
+  [data-theme=dark] #lab::before { opacity:.56 }
+  [data-theme=dark] #lab .floor { background:#112967 }
+  [data-theme=dark] #lab .rail button:not(#stop):not([aria-pressed=true]):not(:hover) { border-color:#b1c6ff }
+  [data-theme=dark] #lab :is(figcaption,.panel) { border-color:#7a90c1 }
+  [data-theme=dark] #hmi { box-shadow:4px 4px #060e26; border:1px solid #52668a }
+  [data-theme=dark] #lot .parkbar { border-color:#7a90c1 }
+  [data-theme=dark] #lab .key:hover:not(.on) { background:#e3eaff }
+  [data-theme=dark] .replay-link:is(:hover,:focus-visible) { color:#12249c }
+  [data-theme=dark] #profile + dl { background:var(--field); border-color:var(--line-night) }
+  [data-theme=dark] :is(dl div,details) { border-color:var(--line-night) }
+  [data-theme=dark] details > summary { --cue:var(--blue) }
+  [data-theme=dark] details[open] > summary::after { background:var(--cobalt); border-color:var(--cobalt) }
+  [data-theme=dark] details > summary:hover::after { background:var(--acid); border-color:var(--acid); color:var(--carbon) }
+  [data-theme=dark] .art a:focus-visible { outline-offset:-4px }
+  [data-theme=dark] .works figure button:not(.failed) { background:#12151b }
+  [data-theme=dark] .works :is(.exif,.empty) { color:var(--muted) }
+
+  /* Project index, model controls and the ThingsBoard-style simulation. */
+  [data-theme=dark] #projects > h2 { background:var(--field); color:var(--ink) }
+  [data-theme=dark] #projects.showcase > details { border-color:var(--line-night) }
+  [data-theme=dark] .showcase :is(.work-cover,.work-more,.work-slot) { border-color:var(--edge) }
+  [data-theme=dark] .work-cover .number:not(:only-child) { color:var(--carbon); border-color:var(--carbon) }
+  [data-theme=dark] :is(.showcase .work-launch,.ym-menu > button[aria-pressed=true]) {
+    background:var(--cobalt); border-color:var(--cobalt); color:white
+  }
+  [data-theme=dark] .showcase details[open] .work-more { background:var(--raised); color:var(--ink) }
+  [data-theme=dark] .showcase :is(summary:hover .work-more,.work-launch:hover,.work-close:hover) {
+    background:var(--acid); color:var(--carbon); border-color:var(--acid); box-shadow:3px 3px var(--carbon)
+  }
+  [data-theme=dark] #projects .inset { background:var(--field); color:var(--ink); border-color:var(--line-night); border-left:4px solid var(--acid) }
+  [data-theme=dark] #projects .build-gallery figure > div { background:var(--field) }
+  [data-theme=dark] #projects .slide-select:not(.ym-switch) {
+    --marker:var(--cobalt); --active:white; --fg:var(--ink);
+    background:var(--field); border-color:var(--edge)
+  }
+  [data-theme=dark] .fp-mark { background:var(--field) }
+  [data-theme=dark] #yu-monitor .ym-viewer figure > div { box-shadow:4px 4px var(--carbon) }
+  [data-theme=dark] #yu-monitor .ym-plot { color:var(--ink); background:var(--field) }
+  [data-theme=dark] #yu-monitor .ym-plot p { color:var(--quiet) }
+  [data-theme=dark] .fp-sim { background:var(--field) }
+  [data-theme=dark] #tb { background:#0f141e; color:var(--ink); border-color:var(--line-night) }
+  [data-theme=dark] #tb :is(header,footer,.tbValue,.tbControl) { background:var(--field); color:var(--ink) }
+  [data-theme=dark] #tb :is(.tbGrid,.tbTop) > :not(.tbValue,.tbControl), [data-theme=dark] #tb #tbMode {
+    background:var(--raised); color:var(--quiet)
+  }
+  [data-theme=dark] #tb header span { color:var(--muted) }
+  [data-theme=dark] #tb :is(.tbLamp,#tbMode) i:not(.on) { background:radial-gradient(#555e6e,#363f4e 65%,#222732) }
+
+  /* Journal dates and cards remain easy to scan against the black page. */
+  [data-theme=dark] #journal { --jpaper:var(--paper); --jblue:var(--blue); color:var(--ink) }
+  [data-theme=dark] #journal .j-head,
+  [data-theme=dark] #read { background:var(--grid),linear-gradient(110deg,#101e4a,#142f81); border-color:#34476e }
+  [data-theme=dark] #journal :is(.j-bar,.j-entry,.j-body,.j-entry + .j-entry time),
+  [data-theme=dark] #journal .j-entry + .j-entry .j-body::after { border-color:var(--line-night) }
+  [data-theme=dark] #journal :is(.j-bar button,.j-tools select,.j-tools input,.j-end button,.j-read,.j-retry) {
+    color:var(--ink); background:var(--field); border-color:var(--edge)
+  }
+  [data-theme=dark] #journal .j-tools input::placeholder { color:var(--muted) }
+  [data-theme=dark] #journal .j-bar button[aria-pressed=true],
+  [data-theme=dark] #journal .j-read[aria-expanded=true] { color:var(--carbon); background:var(--acid); border-color:var(--acid) }
+  [data-theme=dark] #journal :is(.j-bar button,.j-end button,.j-read,.j-retry):hover {
+    color:var(--carbon); background:var(--ink); border-color:var(--ink)
+  }
+  [data-theme=dark] #journal :is(time span,.j-meta small,.j-caption) { color:var(--muted) }
+  [data-theme=dark] #journal .j-meta span { color:var(--carbon); border-color:var(--acid) }
+  [data-theme=dark] #journal .j-main { border-color:var(--line-night) }
+  [data-theme=dark] #journal .j-main span { background:var(--carbon) }
+  [data-theme=dark] #journal :is(.j-body,time)::before { border-color:var(--carbon) }
+
+  /* Case studies. Keep the thin dark outlines on pins and labels over real photos. */
+  [data-theme=dark] .case-path { border-color:var(--line-night) }
+  [data-theme=dark] :is(.case-switch a[aria-current] small,.case-actions a:first-child,.photo-placeholder,#progress) {
+    background:var(--cobalt); border-color:var(--cobalt)
+  }
+  [data-theme=dark] :is(.section-nav b,.investigation .scope) { color:var(--muted) }
+  [data-theme=dark] #share-message:not(:empty) { background:var(--raised) }
+  [data-theme=dark] :is(#evidence,.rig) { background:var(--field) }
+  [data-theme=dark] #evidence, [data-theme=dark] .journal-card img { box-shadow:5px 5px var(--carbon) }
+  [data-theme=dark] .plate-back { background:radial-gradient(#ffffff47 .7px,transparent .8px) 0 0 / 9px 9px,#142f81 }
+  [data-theme=dark] .callout svg path:first-child { stroke:var(--carbon) }
+  [data-theme=dark] :is(.callout i,.divider b) { border-color:var(--carbon) }
+  [data-theme=dark] .pin::before { background:var(--carbon) }
+  [data-theme=dark] .pin[aria-pressed=true] { color:var(--carbon) }
+  [data-theme=dark] .pin[aria-pressed=true]::before { background:var(--acid); border-color:var(--carbon) }
+  [data-theme=dark] .pin:not([aria-pressed=true]):hover::before { background:var(--cobalt) }
+  [data-theme=dark] #evidence :focus-visible, [data-theme=dark] .rig button:focus-visible { box-shadow:inset 0 0 0 6px var(--carbon) }
+  [data-theme=dark] :is(.case-actions a,.test-actions button,.case-refs a,.figure-tools button,.case-labels button,.jump a,.pin-toggle):hover,
+  [data-theme=dark] .journal-card:hover .entry-link { background:var(--acid); color:var(--carbon); border-color:var(--acid) }
+
+  /* Replay styles are loaded on demand, after this file. */
+  [data-theme=dark] #replay {
+    --line:2px solid var(--line-night);
+    background:var(--paper); color:var(--ink);
+    border-color:#657187;
+    box-shadow:7px 7px 0 #000a
+  }
+  [data-theme=dark] #replay::backdrop { background:#03050bd9 }
+  [data-theme=dark] #replay :is(.rp-head,.rp-marks) { background:var(--carbon) }
+  [data-theme=dark] #replay .rp-scene { background:var(--grid),var(--board) }
+  [data-theme=dark] #replay :is(.rp-strip,.rp-stats,.rp-story) { background:var(--field) }
+  [data-theme=dark] #replay :is(.rp-variants button[aria-pressed=true],.rp-strip #rp-play,.rp-marks [aria-pressed=true]) { background:var(--cobalt) }
+  [data-theme=dark] #replay .rp-stats > div + div { border-color:var(--line-night) }
+  [data-theme=dark] #replay .rp-stats dt { color:var(--quiet) }
+  [data-theme=dark] #replay .rp-stats > div:nth-child(3),
+  [data-theme=dark] #replay:is([data-case=lift],[data-view=gaps]) .rp-stats > div:nth-child(2) { color:var(--acid); background:#293126 }
+  [data-theme=dark] #replay:is([data-case=lift],[data-view=gaps]) .rp-stats > div:nth-child(3) { color:var(--ink); background:var(--field) }
+  [data-theme=dark] #replay #rp-speed { border-color:var(--edge) }
+  [data-theme=dark] #replay .rp-strip #rp-play:enabled:hover { background:var(--acid); color:var(--carbon) }
+  [data-theme=dark] #replay :is(#rp-detail,.rp-note) { color:var(--quiet) }
+  [data-theme=dark] #rp-range::-webkit-slider-runnable-track { background:linear-gradient(90deg,var(--blue) var(--fill),#474c59 var(--fill)) }
+  [data-theme=dark] #rp-range::-moz-range-track { background:linear-gradient(90deg,var(--blue) var(--fill),#474c59 var(--fill)) }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  [data-theme=dark] .name .sun-home .sun-drag:active .sun-face { mask-image:none }
+  [data-theme=dark] .name .sun-home:not(.pulling) .sun-drag:active::after { opacity:0 }
+}
+@media(forced-colors:active) {
+  #theme-toggle span::before { background:Highlight; forced-color-adjust:none }
+  #theme-toggle[aria-checked=true] .night, #theme-toggle[aria-checked=false] .day { color:HighlightText; forced-color-adjust:none }
+  #theme-toggle:focus-visible { outline-color:Highlight }
+}

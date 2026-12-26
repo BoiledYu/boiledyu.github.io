@@ -5,6 +5,9 @@
   if (!title) return
   const home = title.querySelector('.sun-home')
   const button = home.querySelector('button')
+  button.dataset.enAria ||= button.getAttribute('aria-label')
+  const tip = document.querySelector('.strip .play-hint')
+  if (tip) tip.dataset.en ||= tip.textContent
   const words = [title.firstElementChild, home.previousElementSibling]
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const canvas = document.createElement('canvas')
@@ -213,6 +216,12 @@
 
   // Anchor stays in layout. Capture follows a moving button even outside h1.
   const star=button.querySelector('.star')
+  // The elevator rotates the SVG. Keep the moon's cutout and glint in the same frame.
+  const face=document.createElement('span')
+  face.className='sun-face'
+  face.style.cssText='position:absolute;inset:0;line-height:0;pointer-events:none'
+  star.replaceWith(face)
+  face.append(star)
   const rayAngle=Math.PI/star.children.length
   let drag=null, flight=0, x=0, y=0, lastHit=null
 
@@ -352,8 +361,22 @@
     height=title.offsetHeight
     reset()
   }).observe(title)
-  new MutationObserver(reset).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
-  reduce.addEventListener('change',reset)
+  function updateAppearance() {
+    reset()
+    const dark=document.documentElement.dataset.theme==='dark'
+    const zh=document.documentElement.lang==='zh'
+    const original=zh ? button.dataset.zAria : button.dataset.enAria
+    if (tip) tip.textContent=dark
+      ? (zh ? '拖动月亮，或选择楼层试运行。' : 'Drag the moon or pick a floor to try the elevator.')
+      : (zh ? tip.dataset.z : tip.dataset.en)
+    const label=reduce.matches
+      ? (dark ? ['按住月亮显示太阳','Hold the moon to reveal the sun'] : ['按住太阳切换颜色','Hold the sun to change its colour'])
+      : (dark ? ['拖动月亮露出太阳，松手后回弹','Drag the moon to reveal the sun, then release to bounce'] : null)
+    if (label || original) button.setAttribute('aria-label',label ? label[zh?0:1] : original)
+  }
+  updateAppearance()
+  new MutationObserver(updateAppearance).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']})
+  reduce.addEventListener('change',updateAppearance)
   window.addEventListener('blur',reset)
   window.addEventListener('pagehide',reset)
 })()
