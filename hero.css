@@ -1,0 +1,62 @@
+/* Fade the two masks in lockstep. Inside the isolated heading, plus-lighter
+   keeps overlapping ink dark while the spaces between dots fill in. */
+.name h1 { position:relative; isolation:isolate }
+.name h1.wake-ready { --ink-fade:.30s cubic-bezier(.35,.04,.65,.96) }
+.name h1.dotted { --ink-fade:.30s ease-in-out }
+.name h1 > span, .name h1 em > span:first-child {
+  display:inline-block; white-space:nowrap; transition:opacity var(--ink-fade,0s);
+}
+.name h1 .wake {
+  position:absolute; pointer-events:none; inset:-10px; width:calc(100% + 20px);
+  height:calc(100% + 20px); opacity:0; transition:opacity var(--ink-fade,0s);
+  mix-blend-mode:plus-lighter;
+}
+.name h1.dotted > span, .name h1.dotted em > span:first-child { opacity:0 }
+.name h1.dotted .wake { opacity:1 }
+.name .sun-home {
+  flex:0 0 .65em; position:relative; height:.65em; z-index:1;
+  --pull:0px; --angle:0rad;
+}
+.name .sun-drag {
+  display:grid; place-items:center; position:absolute; inset:0;
+  width:100%; height:100%; border-radius:50%; font:inherit; cursor:grab;
+  touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+}
+.name .sun-drag::before {
+  content:""; position:absolute; width:max(100%,44px); height:max(100%,44px); border-radius:50%;
+}
+.name .sun-drag:focus-visible { outline:2px dashed var(--blue); outline-offset:5px }
+.name .sun-drag .star { width:100%; height:100%; pointer-events:none; transition:scale .22s ease,rotate .3s ease }
+.name .sun-home::before, .name .sun-home::after {
+  content:""; position:absolute; pointer-events:none; opacity:0; border-radius:999px;
+}
+.name .sun-home::before {
+  background:var(--blue); width:calc(var(--pull) + .47em); height:.47em;
+  top:50%; left:50%; transform-origin:.235em center;
+  transform:translate(-.235em,-50%) rotate(var(--angle));
+}
+.name .sun-home::after {
+  width:.064em; height:.064em; background:var(--blue); left:50%; top:50%;
+  transform:translate(-50%,-50%); z-index:-1;
+}
+.name .pulling::before { opacity:.12 }
+.name .pulling::after { opacity:.55 }
+.name .sun-home.moving .sun-drag { overflow:clip }
+.name .pulling .sun-drag { cursor:grabbing }
+.name .sun-drag::after {
+  content:""; position:absolute; width:24%; height:24%; background:white;
+  clip-path:polygon(0 43%,72% 43%,43% 14%,53% 4%,100% 50%,53% 96%,43% 86%,72% 57%,0 57%);
+  transform:rotate(calc(var(--angle) + 180deg)); opacity:0;
+}
+.name .pulling .sun-drag::after { opacity:1 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .name .sun-home:not(.moving) .sun-drag:is(:hover,:focus-visible) .star { scale:1.075; rotate:12deg }
+}
+@media print, (forced-colors:active) {
+  .name h1 .wake { display:none }
+  .name h1 > span, .name h1 em > span:first-child { opacity:1!important; transition:none }
+}
+@media (prefers-reduced-motion:reduce) {
+  .name .sun-drag { cursor:pointer; touch-action:manipulation }
+  .name .sun-drag:active .star { fill:var(--ink) }
+}
