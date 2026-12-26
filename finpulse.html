@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-case="finpulse">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinPulse · Raspberry Pi System Monitor — Felix Sun</title><meta name="description" content="A Raspberry Pi monitor in Python. See how a missing sample changed the chart, then how a separate collector kept logging with the window closed.">
+<link rel="canonical" href="https://boiledyu.github.io/finpulse.html"><link rel="icon" href="favicon-08.png">
+<meta property="og:title" content="FinPulse · Raspberry Pi System Monitor — Felix Sun"><meta property="og:type" content="article">
+<meta property="og:url" content="https://boiledyu.github.io/finpulse.html"><meta property="og:description" content="A Raspberry Pi monitor in Python. See how a missing sample changed the chart, then how a separate collector kept logging with the window closed.">
+<meta property="og:image" content="https://boiledyu.github.io/project-media/978436cf612ef552601c2f92b773c320c701c584.jpg">
+<meta property="og:image:alt" content="Overview · The temperature peaks a few seconds after each burst of CPU activity."><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="case.css">
+<script defer src="thumbs.js"></script><script defer src="viewer.js"></script><script defer src="case.js"></script></head>
+<body><a class="skip-main" href="#overview"><span data-cn="跳到项目">Skip to project</span></a>
+<header><a class="brand" href="index.html" aria-label="Felix Sun"><svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" id="sun"></svg><svg class="yu-mark" aria-hidden="true" viewBox="0 0 56 44" fill="currentColor" stroke="none"><path d="M2 22Q17 0 39 18L53 8V36L39 26Q17 44 2 22Z"/><circle cx="15" cy="20" r="2.8" fill="#f5f4ef"/><path d="M23 13Q31 22 23 31" stroke="#f5f4ef" stroke-width="2" fill="none"/></svg><span data-z="孙泽宇">Felix Sun</span></a><nav><a href="index.html#projects" aria-current="location" data-z="作品">Work</a><a href="index.html#journal" data-z="日记">Journal</a><a href="about.html" data-z="关于">About</a><a href="contact.html" data-z="联系">Contact</a><button id="lang">中文</button></nav></header>
+<main id="overview" tabindex="-1">
+<div class="case-path"><a href="index.html#projects">← <span data-cn="全部项目">All projects</span></a><b class="path-number">03</b><div class="case-switch">
+<a href="elevator.html" data-switch="lift"><small>01</small><span data-cn="电梯">Elevator</span></a>
+<a href="parking.html" data-switch="parking"><small>02</small><span data-cn="停车场">Parking</span></a>
+<a href="finpulse.html" data-switch="finpulse" aria-current="page"><small>03</small><span data-cn="FinPulse">FinPulse</span></a>
+</div><a href="finpulse.html" id="share" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M8 11l-3 3a4 4 0 0 0 5.6 5.6l3-3M16 13l3-3a4 4 0 0 0-5.6-5.6l-3 3"/></svg><span><span data-cn="复制链接">Copy link</span></span></a></div>
+<div id="share-message" role="status"></div>
+<section class="hero-case">
+<div class="intro-case">
+<div class="tech"><i aria-hidden="true"></i><span id="project-tech"><span data-cn="Python / SQLite / systemd · v10.0">Python / SQLite / systemd · v10.0</span></span></div>
+<h1 id="project-name"><span data-cn="FinPulse · 树莓派系统监控">FinPulse · Raspberry Pi System Monitor</span></h1>
+<div class="role"><h2><span data-cn="我的贡献">My contribution</span></h2><p id="project-role"><span data-cn="我开发了这款开源监控工具，关掉仪表盘后，树莓派仍会在后台记录数据。">I built an open-source Pi monitor that keeps logging readings when the dashboard is closed.</span></p></div>
+<div class="case-actions"><a href="index.html#finpulse-demo"><span data-cn="试运行">Run demo</span> <b>↗</b></a><a href="index.html#finpulse-replay"><i class="play-icon" aria-hidden="true"></i><span data-cn="缺测回放">Replay the gap</span></a></div>
+<div class="jump"><a href="#check">↓ <span data-cn="动手核对信号">Check the signals</span></a><a class="jump-note" hidden><span data-cn="阅读工程日记">Read journal</span> ↗</a></div>
+</div>
+<figure id="evidence"><div class="photo-placeholder" role="status"><span data-cn="正在载入项目图片…">Loading project images…</span></div><noscript><a href="index.html#projects">View project images ↗</a></noscript></figure>
+</section>
+<nav class="section-nav" aria-label="Sections" data-label-cn="页内导航"><div>
+<a href="#overview"><b>01</b><span data-cn="概览">Overview</span></a>
+<a href="#check"><b>02</b><span data-cn="动手核对">Signal check</span></a>
+<a href="#build"><b>03</b><span data-cn="设计过程">Design</span></a>
+<a href="#read" class="to-journal" hidden><b>04</b><span data-cn="相关记录">Journal</span></a>
+</div><i id="progress"></i></nav>
+<section class="investigation" id="check">
+<div><div class="case-kicker"><span data-cn="调试笔记">Bench notes</span></div><h2><span data-cn="两次读数之间发生了什么？">What happened between two readings?</span></h2><p><span data-cn="我关掉窗口改代码，回来时却发现，图上有一条斜线跨过了没有采样的那段时间。">I closed the dashboard to edit the code. When I opened it again, a line crossed the time when the app had collected nothing.</span></p><p class="instruction"><span data-cn="拖动分界线扫过阴影区，对照两个版本怎样绘制完全相同的一组采样点。">Slide the divider across the shaded interval to compare both versions using exactly the same sample points.</span></p></div>
+<div class="rig-wrap"><div class="rig"><div class="rig-title"><b><span data-cn="曲线对照">Chart comparison</span></b><span>■ <span data-cn="网页模拟">Simulation</span></span></div><div id="experiment"><a href="index.html#finpulse-replay"><span data-cn="缺测回放">Replay the gap</span> ↗</a></div></div>
+<p class="scope"><span data-cn="曲线使用示意数据。第 50 秒到第 100 秒之间缺测，无法确定第 75 秒的温度。">The chart uses illustrative points. The gap lasts from 50 to 100 seconds, so the temperature at 75 seconds is unknown.</span></p></div></section>
+<section id="build"><div class="case-kicker"><span data-cn="设计过程">Design decisions</span></div><h2><span data-cn="两次改动，解决两个问题">Two different fixes</span></h2><ol>
+<li><b>v8.1</b><h3><span data-cn="采集跟着窗口走">One process</span></h3><p><span data-cn="界面同时负责采集和展示。关闭窗口时，采集也随之停止。SQLite 留下了中断前后两端的记录。">The dashboard collected the data it displayed. Closing the window also stopped the readings. SQLite kept the samples on either side.</span></p></li>
+<li><b>v8.1.1</b><h3><span data-cn="保留缺测区间">Leave the gap</span></h3><p><span data-cn="当两点时间差超过三个采样周期时，我让曲线断开。已有的采样记录保持原样。">I split the line when the interval exceeded three sampling periods. The stored readings stayed the same.</span></p></li>
+<li><b>v10.0</b><h3><span data-cn="独立采集器">Separate collector</span></h3><p><span data-cn="我和 Codex 把采集器拆成独立的 systemd 用户服务。窗口重开时读取 JSON 快照与 SQLite 历史记录。">I worked with Codex to move collection into a systemd user service. The dashboard reads a JSON snapshot and SQLite history when it opens.</span></p></li>
+</ol><div class="case-refs"><a href="https://github.com/BoiledYu/finpulse-monitor" rel="noopener noreferrer" target="_blank"><span data-cn="开源代码">Source code</span> ↗</a><a href="index.html#finpulse-logging"><span data-cn="追踪后台采集">Trace logging</span> ↗</a><a href="https://github.com/BoiledYu/finpulse-monitor/actions/runs/51003714924" rel="noopener noreferrer" target="_blank"><span data-cn="28 项 Linux 检查">28 Linux checks</span> ↗</a></div></section>
+<section id="read" hidden></section>
+<div class="case-end"><a class="next-case" href="elevator.html"><small><span data-cn="下一个项目">Next project</span></small><b><span data-cn="电梯">Elevator</span> ↗</b></a><a href="#overview"><span data-cn="回到顶部">Back to top</span> ↑</a></div>
+</main>
+<style>html[lang=zh] :is(.yu-mark,.fish-key){touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:pointer}html[lang=zh] .holding-fish{background:linear-gradient(currentColor,currentColor) left bottom/100% 3px no-repeat;animation:fishhold .9s linear}@keyframes fishhold{from{background-size:0 3px}}</style><script>(()=>{let timer,key,id,x,y;const target=e=>document.documentElement.lang==='zh'?e.target.closest('.fish-key,.yu-mark'):null;function cancel(){clearTimeout(timer);key?.classList.remove('holding-fish');key=null}document.addEventListener('pointerdown',e=>{cancel();if(!e.isPrimary||e.button!==0||!(key=target(e)))return;id=e.pointerId;x=e.clientX;y=e.clientY;key.classList.add('holding-fish');timer=setTimeout(()=>{if(key?.isConnected&&document.documentElement.lang==='zh')location.assign('/admin/');cancel()},900)});document.addEventListener('pointermove',e=>{if(key&&e.pointerId===id&&Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});for(const event of ['pointerup','pointercancel','pagehide'])window.addEventListener(event,cancel,true);window.addEventListener('blur',cancel);window.addEventListener('scroll',cancel);document.getElementById('lang').addEventListener('click',()=>{cancel();const u=new URL(location.href);u.searchParams.set('lang',document.documentElement.lang);history.replaceState(null,'',u)});for(const event of ['contextmenu','dragstart'])document.addEventListener(event,e=>{if(target(e))e.preventDefault()})})()</script>
+</body></html>

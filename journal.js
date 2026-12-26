@@ -153,9 +153,20 @@ function journalView(root,entries,preview=false){
      sync()
    }
    if(related===row)add(actions,'a','j-project',t('查看 FinPulse ↑','Explore FinPulse ↑')).href='#finpulse'
+   if(!preview&&window.FelixCases){
+     const projectId=related===row?'finpulse':root.dataset.parkingEntry===row.id?'parking':null
+     const page=FelixCases.href(projectId)
+     if(page)add(actions,'a','j-project j-case',t('读项目案例 ↗','Read case study ↗')).href=page
+   }
    if(!row.media.length)return
    const gallery=add(grid,'div','j-gallery')
-   const main=button(gallery,'j-main','',()=>{album=row.media;idx=active;selectZoomed=select;show(0);light.showModal()})
+   const main=button(gallery,'j-main','',()=>{
+     if(window.FelixMedia&&!preview){
+       const items=row.media.map(m=>({src:m.path,caption:pick(m.caption)||row.title[lang]}))
+       return window.FelixMedia.open({items,index:active,trigger:image,label:pick(row.title),onChange:select})
+     }
+     album=row.media;idx=active;selectZoomed=select;show(0);light.showModal()
+   })
    main.setAttribute('aria-label',t('放大照片','Enlarge photo'))
    const image=add(main,'img'),badge=add(main,'span')
    image.loading='lazy'
@@ -163,7 +174,9 @@ function journalView(root,entries,preview=false){
    const strip=add(gallery,'div','j-strip')
    let active=0
    function select(i){
-     active=i;state.selected.set(row.id,i);image.src=row.media[i].path
+     active=i;state.selected.set(row.id,i)
+     if(window.FelixMedia&&!preview)window.FelixMedia.setImage(image,row.media[i].path,'(max-width: 780px) 92vw, 34vw')
+     else image.src=row.media[i].path
      desc.textContent=pick(row.media[i].caption)
      image.alt=desc.textContent||row.title[lang]
      badge.textContent=(row.media.length>1?(i+1)+' / '+row.media.length+'  ':'')+'↗'
@@ -172,7 +185,9 @@ function journalView(root,entries,preview=false){
    if(row.media.length>1)row.media.forEach((m,i)=>{
      const thumb=button(strip,'','',()=>select(i))
      const img=add(thumb,'img');img.alt=pick(m.caption)||t('照片 ','Photo ')+(i+1)
-     img.loading='lazy';img.src=m.path
+     img.loading='lazy'
+     if(window.FelixMedia&&!preview)window.FelixMedia.setImage(img,m.path,'90px')
+     else img.src=m.path
    })
    select(Math.min(state.selected.get(row.id)||0,row.media.length-1))
  }

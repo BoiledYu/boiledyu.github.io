@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-case="parking">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parking gate &amp; occupancy — Felix Sun</title><meta name="description" content="Follow an ultrasonic reading from a model parking space to a LabVIEW decision and a ThingsBoard indicator.">
+<link rel="canonical" href="https://boiledyu.github.io/parking.html"><link rel="icon" href="favicon-08.png">
+<meta property="og:title" content="Parking gate &amp; occupancy — Felix Sun"><meta property="og:type" content="article">
+<meta property="og:url" content="https://boiledyu.github.io/parking.html"><meta property="og:description" content="Follow an ultrasonic reading from a model parking space to a LabVIEW decision and a ThingsBoard indicator.">
+<meta property="og:image" content="https://boiledyu.github.io/project-media/473bf3c372f7be44dee9c05f058e2f6a83560b0e.jpg">
+<meta property="og:image:alt" content="Parking prototype · I mounted the ultrasonic sensors on a cardboard enclosure and wired the sensors and indicator LEDs into the circuit."><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="case.css">
+<script defer src="thumbs.js"></script><script defer src="viewer.js"></script><script defer src="case.js"></script></head>
+<body><a class="skip-main" href="#overview"><span data-cn="跳到项目">Skip to project</span></a>
+<header><a class="brand" href="index.html" aria-label="Felix Sun"><svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" id="sun"></svg><svg class="yu-mark" aria-hidden="true" viewBox="0 0 56 44" fill="currentColor" stroke="none"><path d="M2 22Q17 0 39 18L53 8V36L39 26Q17 44 2 22Z"/><circle cx="15" cy="20" r="2.8" fill="#f5f4ef"/><path d="M23 13Q31 22 23 31" stroke="#f5f4ef" stroke-width="2" fill="none"/></svg><span data-z="孙泽宇">Felix Sun</span></a><nav><a href="index.html#projects" aria-current="location" data-z="作品">Work</a><a href="index.html#journal" data-z="日记">Journal</a><a href="about.html" data-z="关于">About</a><a href="contact.html" data-z="联系">Contact</a><button id="lang">中文</button></nav></header>
+<main id="overview" tabindex="-1">
+<div class="case-path"><a href="index.html#projects">← <span data-cn="全部项目">All projects</span></a><b class="path-number">02</b><div class="case-switch">
+<a href="elevator.html" data-switch="lift"><small>01</small><span data-cn="电梯">Elevator</span></a>
+<a href="parking.html" data-switch="parking" aria-current="page"><small>02</small><span data-cn="停车场">Parking</span></a>
+<a href="finpulse.html" data-switch="finpulse"><small>03</small><span data-cn="FinPulse">FinPulse</span></a>
+</div><a href="parking.html" id="share" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M8 11l-3 3a4 4 0 0 0 5.6 5.6l3-3M16 13l3-3a4 4 0 0 0-5.6-5.6l-3 3"/></svg><span><span data-cn="复制链接">Copy link</span></span></a></div>
+<div id="share-message" role="status"></div>
+<section class="hero-case">
+<div class="intro-case">
+<div class="tech"><i aria-hidden="true"></i><span id="project-tech"><span data-cn="Arduino / LabVIEW / MQTT / ThingsBoard">Arduino / LabVIEW / MQTT / ThingsBoard</span></span></div>
+<h1 id="project-name"><span data-cn="停车场闸门与车位监控">Parking gate &amp; occupancy</span></h1>
+<div class="role"><h2><span data-cn="我的贡献">My contribution</span></h2><p id="project-role"><span data-cn="我负责传感器接线，用 LabVIEW 判断车位占用，并设计了 ThingsBoard 仪表盘。">I wired the sensors, wrote the LabVIEW occupancy logic and designed the ThingsBoard dashboard.</span></p></div>
+<div class="case-actions"><a href="index.html#parking"><span data-cn="模拟停车">Try parking</span> <b>↗</b></a><a href="index.html#parking-replay"><i class="play-icon" aria-hidden="true"></i><span data-cn="回放行程">Replay a trip</span></a></div>
+<div class="jump"><a href="#check">↓ <span data-cn="动手核对信号">Check the signals</span></a><a class="jump-note" hidden><span data-cn="阅读工程日记">Read journal</span> ↗</a></div>
+</div>
+<figure id="evidence"><div class="photo-placeholder" role="status"><span data-cn="正在载入项目图片…">Loading project images…</span></div><noscript><a href="index.html#projects">View project images ↗</a></noscript></figure>
+</section>
+<nav class="section-nav" aria-label="Sections" data-label-cn="页内导航"><div>
+<a href="#overview"><b>01</b><span data-cn="概览">Overview</span></a>
+<a href="#check"><b>02</b><span data-cn="动手核对">Signal check</span></a>
+<a href="#build"><b>03</b><span data-cn="设计过程">Design</span></a>
+<a href="#read" class="to-journal" hidden><b>04</b><span data-cn="相关记录">Journal</span></a>
+</div><i id="progress"></i></nav>
+<section class="investigation" id="check">
+<div><div class="case-kicker"><span data-cn="调试笔记">Bench notes</span></div><h2><span data-cn="闸门灯一直亮，先看哪里？">What if the gate light stays on?</span></h2><p><span data-cn="调试时，ThingsBoard 上的闸门指示灯一直亮着。我打开 LabVIEW，对照实时的闸门信号。">During testing, the gate light in ThingsBoard stayed on. I checked it against the live gate signal in LabVIEW.</span></p><p class="instruction"><span data-cn="远程画面开始时已冻结。先点「恢复更新」，再切换闸门，对照两边的时间。">The remote display starts frozen. Resume updates, then toggle the gate and compare the two timestamps.</span></p></div>
+<div class="rig-wrap"><div class="rig"><div class="rig-title"><b><span data-cn="闸门信号">Gate signal</span></b><span>■ <span data-cn="网页模拟">Simulation</span></span></div><div id="experiment"><a href="index.html#parking-replay"><span data-cn="回放行程">Replay a trip</span> ↗</a></div></div>
+<p class="scope"><span data-cn="画面没有更新只是一种可能。现有项目记录不足以确定当时的故障原因。">A stale display is one possible explanation. The project records do not establish why the light stayed on.</span></p></div></section>
+<section id="build"><div class="case-kicker"><span data-cn="设计过程">Design decisions</span></div><h2><span data-cn="从距离到车位状态">From distance to occupancy</span></h2><ol>
+<li><b>01</b><h3><span data-cn="超声波测距">Ultrasonic sensing</span></h3><p><span data-cn="我把传感器固定在外壳上，接入原型电路。每个车位都有对应的测距值。">I mounted the sensors on the enclosure and wired them into the prototype. Each bay had its own range reading.</span></p></li>
+<li><b>02</b><h3><span data-cn="LabVIEW">LabVIEW</span></h3><p><span data-cn="我编写了根据距离判断车位占用的逻辑。车辆经过入口时，可能还在车道里。">I wrote the logic that interprets the readings as occupied or free. A car passing the entrance can still be in the aisle.</span></p></li>
+<li><b>03</b><h3><span data-cn="ThingsBoard">ThingsBoard</span></h3><p><span data-cn="我把 P1、P2 的读数和对应指示灯放在一起，方便交叉核对。网页模型另加了 P3，可以模拟满位。">I placed the P1 and P2 readings beside their status lights. The web model adds P3 so visitors can try a full lot.</span></p></li>
+</ol><div class="case-refs"><a href="index.html#parking-exit"><span data-cn="看车辆离场">Watch a departure</span> ↗</a><a href="index.html#dashboard"><span data-cn="打开模拟仪表盘">Open dashboard</span> ↗</a></div></section>
+<section id="read" hidden></section>
+<div class="case-end"><a class="next-case" href="finpulse.html"><small><span data-cn="下一个项目">Next project</span></small><b><span data-cn="FinPulse">FinPulse</span> ↗</b></a><a href="#overview"><span data-cn="回到顶部">Back to top</span> ↑</a></div>
+</main>
+<style>html[lang=zh] :is(.yu-mark,.fish-key){touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:pointer}html[lang=zh] .holding-fish{background:linear-gradient(currentColor,currentColor) left bottom/100% 3px no-repeat;animation:fishhold .9s linear}@keyframes fishhold{from{background-size:0 3px}}</style><script>(()=>{let timer,key,id,x,y;const target=e=>document.documentElement.lang==='zh'?e.target.closest('.fish-key,.yu-mark'):null;function cancel(){clearTimeout(timer);key?.classList.remove('holding-fish');key=null}document.addEventListener('pointerdown',e=>{cancel();if(!e.isPrimary||e.button!==0||!(key=target(e)))return;id=e.pointerId;x=e.clientX;y=e.clientY;key.classList.add('holding-fish');timer=setTimeout(()=>{if(key?.isConnected&&document.documentElement.lang==='zh')location.assign('/admin/');cancel()},900)});document.addEventListener('pointermove',e=>{if(key&&e.pointerId===id&&Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});for(const event of ['pointerup','pointercancel','pagehide'])window.addEventListener(event,cancel,true);window.addEventListener('blur',cancel);window.addEventListener('scroll',cancel);document.getElementById('lang').addEventListener('click',()=>{cancel();const u=new URL(location.href);u.searchParams.set('lang',document.documentElement.lang);history.replaceState(null,'',u)});for(const event of ['contextmenu','dragstart'])document.addEventListener(event,e=>{if(target(e))e.preventDefault()})})()</script>
+</body></html>

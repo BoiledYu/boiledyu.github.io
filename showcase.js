@@ -40,7 +40,8 @@
     img.alt = ''
     img.decoding = 'async'
     img.onload = () => cover.prepend(img)
-    img.src = src
+    if(window.FelixMedia)FelixMedia.setImage(img,src,'(max-width: 510px) 25vw, (max-width: 890px) 26vw, min(20vw, 350px)')
+    else img.src = src
   }
   function warmCovers() {
     for (const cover of covers.keys()) loadCover(cover)
@@ -211,6 +212,20 @@
     const pictures = figures.filter(f=>f.querySelector('a img'))
     let index = pictures.indexOf(clicked)
     if (index<0) return
+    if(window.FelixMedia){
+      const items=pictures.map(f=>{
+        const img=f.querySelector('img')
+        return {src:img.src,caption:f.querySelector('.media-caption')?.textContent||img.alt,tag:f.querySelector('.fp-mark')?.textContent}
+      })
+      FelixMedia.open({items,index,label:row.querySelector('h3').textContent,trigger:clicked.querySelector('img'),onClose:i=>{
+        const f=pictures[i]
+        selectMedia.get(row)?.(figures.indexOf(f))
+        f.querySelector('a').focus({preventScroll:true})
+        f.scrollIntoView({behavior:'instant',block:'nearest'})
+      }})
+      return
+    }
+    // Studio has a sandboxed, script-free copy of the media links.
     const light = document.createElement('dialog')
     light.className = 'work-zoom'
     light.setAttribute('aria-label',str('Project photos','项目图片'))

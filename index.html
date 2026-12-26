@@ -234,6 +234,17 @@ html[lang=zh] h1 .sun-home{margin-left:-.28em}
 @media(max-width:740px){html[lang=zh] h1{font-size:14.9vw}}
 </style>
 <link rel="stylesheet" href="hero.css"><script defer src="hero.js"></script>
+<script defer src="thumbs.js"></script>
+<script defer src="viewer.js"></script>
+<script defer src="case-links.js"></script>
+<style>
+#projects .case-cover{grid-column:1;justify-self:start;align-self:start;position:relative;z-index:2;display:flex;justify-content:flex-end;align-items:flex-end;color:#111;line-height:1;text-decoration:none}
+#projects .case-cover span{padding:8px 11px;font:700 14px/1.15 Arial,"Microsoft YaHei",sans-serif;background:#edff38;border:2px solid #101010;white-space:nowrap}
+#projects .case-cover:is(:hover,:focus-visible){box-shadow:inset 0 0 0 4px #193bf1}
+#projects .case-cover:is(:hover,:focus-visible) span{background:#193bf1;color:white}
+#projects .case-detail {display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:700 16px/1.2 Arial,"Microsoft YaHei",sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){#projects .case-cover span{font-size:12px;padding:6px 7px}}
+</style>
 <link rel="stylesheet" href="journal.css"><script defer src="journal.js"></script>
 <style id="drawer-hints">
 details>summary{--action:"Expand  ↓";--cue:#193bf1}
@@ -607,7 +618,7 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
 
 
 </script>
-<section id="journal" aria-label="Engineering Journal" data-z-aria="工程日记"><h2 data-z="工程日记">Engineering Journal</h2></section>
+<section id="journal" data-parking-entry="87a50600daf3430fa76e6dee0f46b3b4" aria-label="Engineering Journal" data-z-aria="工程日记"><h2 data-z="工程日记">Engineering Journal</h2></section>
 <a id="bio" href="about.html"><span data-z="认识一下<i class=fish-key style=font-style:normal>鱼</i>">More about Felix</span><span>↗</span></a>
 <footer><a href="contact.html" data-z="联系方式 →">Contact →</a><a href="#" data-z="返回顶部 ↑">Back to top ↑</a></footer></main>
 <script>

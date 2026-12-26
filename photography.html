@@ -46,6 +46,8 @@ dialog .cap-wrap { overflow:auto; max-height:26dvh; overflow-wrap:anywhere }
 <main><div class="row intro"><h1 data-z="光影集">Photography</h1><span data-z="YU" id="fishStar">✳</span></div>
 <p class="note" id="note"></p><div class="works"></div></main>
 <dialog aria-labelledby="albumName"><div class="row"><small class="accent" id="albumName" data-z="摄影作品">Photography</small><small id="counter"></small><button id="close" aria-label="Close">×</button></div><div id="large"></div><div class="row"><button id="prev" aria-label="Previous">←</button><div class="cap-wrap" aria-live="polite"><small id="caption"></small><div class="exif" id="exifLine"></div></div><button id="next" aria-label="Next">→</button></div></dialog>
+<script src="thumbs.js"></script>
+<script src="viewer.js"></script>
 <script>
 const $=id=>document.getElementById(id),modal=document.querySelector('dialog'),works=document.querySelector('.works')
 let zh=new URLSearchParams(location.search).get('lang')==='zh',index=0,frames=[],failed=false
@@ -84,20 +86,33 @@ function draw(){
   const frame=sized?' class="framed" style="aspect-ratio:'+p.width+'/'+p.height+'"':''
   const dims=sized?' width="'+p.width+'" height="'+p.height+'"':''
   const priority=i===0?' fetchpriority="high"':i>2?' loading="lazy"':''
-  return '<figure'+(p.wide?' class="wide"':'')+'><button type="button"'+frame+' aria-label="'+esc(label)+'"><img src="'+esc(p.src)+'" alt="'+esc(label)+'"'+dims+priority+' decoding="async"></button><figcaption><span>'+num+'</span><span class="meta-right">'+right+'</span></figcaption>'+(exif?'<div class="exif">'+esc(exif)+'</div>':'')+'</figure>'
+  const src=window.FelixMedia?'':' src="'+esc(p.src)+'"'
+  return '<figure'+(p.wide?' class="wide"':'')+'><button type="button"'+frame+' aria-label="'+esc(label)+'"><img'+src+' alt="'+esc(label)+'"'+dims+priority+' decoding="async"></button><figcaption><span>'+num+'</span><span class="meta-right">'+right+'</span></figcaption>'+(exif?'<div class="exif">'+esc(exif)+'</div>':'')+'</figure>'
  }).join('')
  works.querySelectorAll('figure button').forEach((b,i)=>{
   const img=b.firstElementChild,alt=b.getAttribute('aria-label')
-  const open=()=>{show(i);modal.showModal()}
+  const open=()=>{
+   if(!window.FelixMedia){show(i);modal.showModal();return}
+   const items=frames.map(p=>({src:p.src,caption:pickTitle(p),exif:p.exif}))
+   FelixMedia.open({items,index:i,trigger:img,label:$('albumName').textContent,onClose:current=>{
+    const target=works.querySelectorAll('figure button')[current]
+    target?.focus({preventScroll:true})
+    target?.scrollIntoView({block:'nearest',behavior:'instant'})
+   }})
+  }
   b.onclick=open
-  img.onerror=()=>{
+  const failedPhoto=()=>{
    b.classList.add('failed');b.textContent=zh?'重新加载 ↻':'Retry photo ↻'
    b.setAttribute('aria-label',b.textContent+' · '+alt)
    b.onclick=()=>{
     b.classList.remove('failed');b.setAttribute('aria-label',alt);b.onclick=open
-    b.replaceChildren(img);img.src=frames[i].src
+    b.replaceChildren(img);img.onerror=failedPhoto;img.src=frames[i].src
    }
   }
+  if(window.FelixMedia){
+   const sizes=frames[i].wide?'min(92vw, 1320px)':'(max-width:680px) 92vw, min(45vw, 790px)'
+   FelixMedia.setImage(img,frames[i].src,sizes,failedPhoto)
+  }else img.onerror=failedPhoto
  })
  if(modal.open)show(index)
 }

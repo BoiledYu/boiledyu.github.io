@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-case="lift">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three-floor elevator — Felix Sun</title><meta name="description" content="A three-floor FPGA elevator with reed switches, emergency controls and a bilingual simulation of a stalled trip.">
+<link rel="canonical" href="https://boiledyu.github.io/elevator.html"><link rel="icon" href="favicon-08.png">
+<meta property="og:title" content="Three-floor elevator — Felix Sun"><meta property="og:type" content="article">
+<meta property="og:url" content="https://boiledyu.github.io/elevator.html"><meta property="og:description" content="A three-floor FPGA elevator with reed switches, emergency controls and a bilingual simulation of a stalled trip.">
+<meta property="og:image" content="https://boiledyu.github.io/project-media/9a7b066a7e9542a35b13cfcbda4037706ad90a9a.jpg">
+<meta property="og:image:alt" content="Elevator prototype · The car and floor switches are on the left. The breadboard on the right carries the floor buttons, LEDs and seven-segment display."><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="case.css">
+<script defer src="thumbs.js"></script><script defer src="viewer.js"></script><script defer src="case.js"></script></head>
+<body><a class="skip-main" href="#overview"><span data-cn="跳到项目">Skip to project</span></a>
+<header><a class="brand" href="index.html" aria-label="Felix Sun"><svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" id="sun"></svg><svg class="yu-mark" aria-hidden="true" viewBox="0 0 56 44" fill="currentColor" stroke="none"><path d="M2 22Q17 0 39 18L53 8V36L39 26Q17 44 2 22Z"/><circle cx="15" cy="20" r="2.8" fill="#f5f4ef"/><path d="M23 13Q31 22 23 31" stroke="#f5f4ef" stroke-width="2" fill="none"/></svg><span data-z="孙泽宇">Felix Sun</span></a><nav><a href="index.html#projects" aria-current="location" data-z="作品">Work</a><a href="index.html#journal" data-z="日记">Journal</a><a href="about.html" data-z="关于">About</a><a href="contact.html" data-z="联系">Contact</a><button id="lang">中文</button></nav></header>
+<main id="overview" tabindex="-1">
+<div class="case-path"><a href="index.html#projects">← <span data-cn="全部项目">All projects</span></a><b class="path-number">01</b><div class="case-switch">
+<a href="elevator.html" data-switch="lift" aria-current="page"><small>01</small><span data-cn="电梯">Elevator</span></a>
+<a href="parking.html" data-switch="parking"><small>02</small><span data-cn="停车场">Parking</span></a>
+<a href="finpulse.html" data-switch="finpulse"><small>03</small><span data-cn="FinPulse">FinPulse</span></a>
+</div><a href="elevator.html" id="share" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M8 11l-3 3a4 4 0 0 0 5.6 5.6l3-3M16 13l3-3a4 4 0 0 0-5.6-5.6l-3 3"/></svg><span><span data-cn="复制链接">Copy link</span></span></a></div>
+<div id="share-message" role="status"></div>
+<section class="hero-case">
+<div class="intro-case">
+<div class="tech"><i aria-hidden="true"></i><span id="project-tech"><span data-cn="FPGA / Verilog">FPGA / Verilog</span></span></div>
+<h1 id="project-name"><span data-cn="三层电梯控制器">Three-floor elevator</span></h1>
+<div class="role"><h2><span data-cn="我的贡献">My contribution</span></h2><p id="project-role"><span data-cn="我和队友一起写了 Verilog，并提出急停和楼层声光提示方案。">I co-wrote the Verilog with my team and proposed the emergency stop and floor alerts.</span></p></div>
+<div class="case-actions"><a href="index.html#lab"><span data-cn="操作电梯">Run the lift</span> <b>↗</b></a><a href="index.html#lift-replay"><i class="play-icon" aria-hidden="true"></i><span data-cn="卡滞回放">Replay a stall</span></a></div>
+<div class="jump"><a href="#check">↓ <span data-cn="动手核对信号">Check the signals</span></a><a class="jump-note" hidden><span data-cn="阅读工程日记">Read journal</span> ↗</a></div>
+</div>
+<figure id="evidence"><div class="photo-placeholder" role="status"><span data-cn="正在载入项目图片…">Loading project images…</span></div><noscript><a href="index.html#projects">View project images ↗</a></noscript></figure>
+</section>
+<nav class="section-nav" aria-label="Sections" data-label-cn="页内导航"><div>
+<a href="#overview"><b>01</b><span data-cn="概览">Overview</span></a>
+<a href="#check"><b>02</b><span data-cn="动手核对">Signal check</span></a>
+<a href="#build"><b>03</b><span data-cn="设计过程">Design</span></a>
+<a href="#read" class="to-journal" hidden><b>04</b><span data-cn="相关记录">Journal</span></a>
+</div><i id="progress"></i></nav>
+<section class="investigation" id="check">
+<div><div class="case-kicker"><span data-cn="调试笔记">Bench notes</span></div><h2><span data-cn="三个开关都是零，电梯卡住了吗？">All three switches read zero. Is the car stuck?</span></h2><p><span data-cn="轿厢在两层之间时，可能不触发任何磁簧开关。正常运行和中途卡滞，都可能读到 000。">Between floors, none of the reed switches needs to be active. A moving car and a stalled car can give the same three bits.</span></p><p class="instruction"><span data-cn="对照两次行程的同一时刻。先看位置有没有继续变化，再看超时后的电机指令。">Compare the same instant in two trips. Follow the car position over time, then see what the controller commands at the timeout.</span></p></div>
+<div class="rig-wrap"><div class="rig"><div class="rig-title"><b><span data-cn="楼层开关">Floor switches</span></b><span>■ <span data-cn="网页模拟">Simulation</span></span></div><div id="experiment"><a href="index.html#lift-replay"><span data-cn="卡滞回放">Replay a stall</span> ↗</a></div></div>
+<p class="scope"><span data-cn="位置曲线、运行速度与 15 秒限时用于网页模拟。实物模型用离散的楼层开关检测位置。">The position trace, speed and 15 s limit belong to the browser simulation. The three switches are discrete signals on the model.</span></p></div></section>
+<section id="build"><div class="case-kicker"><span data-cn="设计过程">Design decisions</span></div><h2><span data-cn="我的设计与分工">What I contributed</span></h2><ol>
+<li><b>01</b><h3><span data-cn="控制逻辑">Control logic</span></h3><p><span data-cn="我和队友共同设计控制逻辑、编写 Verilog。磁簧开关用于检测轿厢到达楼层。">My teammates and I designed the logic and wrote the Verilog together. Reed switches identify when the car reaches each floor.</span></p></li>
+<li><b>02</b><h3><span data-cn="楼层提示">Floor feedback</span></h3><p><span data-cn="我提出经过每层时响一声蜂鸣器，并用独立的 LED 表示楼层。即使没有盯着轿厢，也能跟踪行程。">I proposed a short chirp at each passing floor and a separate LED for each level. You can follow the trip without watching the car.</span></p></li>
+<li><b>03</b><h3><span data-cn="异常提示">Emergency controls</span></h3><p><span data-cn="我提出了急停功能，以及异常时红灯闪烁、蜂鸣器间歇鸣响的提示方案。网页可以试按急停和复位。">I proposed the emergency stop, a flashing red LED and an intermittent buzzer for a fault. The web demo lets you try a stop and a reset.</span></p></li>
+</ol><div class="case-refs"><a href="index.html#lift-normal"><span data-cn="正常行程">Normal trip</span> ↗</a><a href="index.html#lift-reset"><span data-cn="复位过程">Trace a reset</span> ↗</a></div></section>
+<section id="read" hidden></section>
+<div class="case-end"><a class="next-case" href="parking.html"><small><span data-cn="下一个项目">Next project</span></small><b><span data-cn="停车场">Parking</span> ↗</b></a><a href="#overview"><span data-cn="回到顶部">Back to top</span> ↑</a></div>
+</main>
+<style>html[lang=zh] :is(.yu-mark,.fish-key){touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:pointer}html[lang=zh] .holding-fish{background:linear-gradient(currentColor,currentColor) left bottom/100% 3px no-repeat;animation:fishhold .9s linear}@keyframes fishhold{from{background-size:0 3px}}</style><script>(()=>{let timer,key,id,x,y;const target=e=>document.documentElement.lang==='zh'?e.target.closest('.fish-key,.yu-mark'):null;function cancel(){clearTimeout(timer);key?.classList.remove('holding-fish');key=null}document.addEventListener('pointerdown',e=>{cancel();if(!e.isPrimary||e.button!==0||!(key=target(e)))return;id=e.pointerId;x=e.clientX;y=e.clientY;key.classList.add('holding-fish');timer=setTimeout(()=>{if(key?.isConnected&&document.documentElement.lang==='zh')location.assign('/admin/');cancel()},900)});document.addEventListener('pointermove',e=>{if(key&&e.pointerId===id&&Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});for(const event of ['pointerup','pointercancel','pagehide'])window.addEventListener(event,cancel,true);window.addEventListener('blur',cancel);window.addEventListener('scroll',cancel);document.getElementById('lang').addEventListener('click',()=>{cancel();const u=new URL(location.href);u.searchParams.set('lang',document.documentElement.lang);history.replaceState(null,'',u)});for(const event of ['contextmenu','dragstart'])document.addEventListener(event,e=>{if(target(e))e.preventDefault()})})()</script>
+</body></html>
