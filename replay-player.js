@@ -5,8 +5,13 @@ const modal=make('dialog')
 modal.id='replay'
 modal.setAttribute('aria-labelledby','rp-title')
 modal.innerHTML=[
-  '<div class="rp-head"><div class="rp-projects"></div><div class="rp-tools"><button id="rp-lang"></button>',
+  '<div class="rp-head">',
+  '<div class="rp-menu-title"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 1v22l16-11zM18 1v22l16-11z"/></svg>',
+  '<h2 id="rp-picker-title" tabindex="-1"></h2><span id="rp-total"></span></div>',
+  '<button type="button" id="rp-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span></span></button>',
+  '<div class="rp-projects"></div><div class="rp-tools"><button id="rp-lang"></button>',
   '<button id="rp-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div>',
+  '<div id="rp-picker"></div>',
   '<div class="rp-main"><div class="rp-heading"><h2 id="rp-title" tabindex="-1"></h2><div class="rp-variants"></div></div>',
   '<div class="rp-layout">',
   '<div class="rp-scene"><div class="rp-scene-bar"><span id="rp-meta"></span><span id="rp-sim"></span></div><div id="rp-board"></div></div>',
@@ -194,7 +199,121 @@ function traceButton(track,k,samples){
   el.setAttribute('aria-controls','rp-guide')
   return {el,value,bar,trace,point,format,get,y}
 }
+const picker=q('#rp-picker')
+function commonLabels(){
+  text(q('#rp-lang'),t('中文','EN'))
+  setLabel(q('#rp-lang'),t('Switch to Chinese','切换到英文'))
+  setLabel(q('#rp-close'),t('Close replay','关闭回放'))
+  const label=t('All replays','全部案例')
+  text(q('#rp-all span'),label)
+  setLabel(q('#rp-all'),label)
+}
+
+// Each thumbnail renders its own copy of the existing simulation. Never drive the live models.
+const previews=new Set()
+function clearPicker(){
+  previews.forEach(preview=>preview.stop())
+  previews.clear()
+  picker.replaceChildren()
+}
+function thumbnail(root,id){
+  let request=0,mode,scene,paint
+  function stop(){cancelAnimationFrame(request);request=0}
+  function cue(next){
+    if(request&&mode===next)return
+    stop()
+    if(next!==mode){
+      mode=next
+      root.replaceChildren()
+      scene=cases[id].view(mode)
+      paint=scene.mount(root,{})
+    }
+    // A single short pass settles on the key frame. No looping or background playback.
+    const end=id==='lift'?scene.duration:scene.stages[scene.start][0]
+    const start=performance.now()
+    function draw(now){
+      const part=reduce.matches||document.hidden?1:clip((now-start)/2800,0,1)
+      const ms=Math.floor(part*end)
+      const focus=scene.stages.findLast(([at])=>at<=ms)?.[2]??0
+      paint(scene.read(ms),focus,ms,part<1)
+      request=part<1?requestAnimationFrame(draw):0
+    }
+    draw(start)
+  }
+  const preview={cue,stop}
+  previews.add(preview)
+  return preview
+}
+function menuItems(){
+  return [
+    ['lift',t('Three-floor elevator','三层电梯'),'FPGA / Verilog',[
+      ['normal',t('Normal trip','正常运行'),t('Floor 2 → 3','二楼 → 三楼')],
+      ['stall',t('Stall timeout','卡滞超时'),liftLimits.timeout+' s'],
+      ['home',t('Manual reset','手动复位'),t('To floor 1','返回一楼')]
+    ]],
+    ['parking',t('Parking gate','智能停车场'),'Arduino / LabVIEW',[
+      ['in',t('Arrival','车辆入场'),t('Gate → bay','过闸 → 停稳')],
+      ['out',t('Departure','车辆离场'),t('Bay → exit','倒车 → 出场')]
+    ]],
+    ['finpulse','FinPulse','Raspberry Pi / Python',[
+      ['gaps',t('Missing sample','曲线缺测'),t('At 75 s','第 75 秒')],
+      ['collect',t('Data logging','后台采集'),t('Window closed','关闭窗口后')]
+    ]]
+  ].filter(([id])=>cases[id])
+}
+function choose(translate=false){
+  const previous=project
+  if(previous&&previous!=='menu')stop()
+  project='menu'
+  modal.dataset.case='menu'
+  delete modal.dataset.view
+  modal.setAttribute('aria-labelledby','rp-picker-title')
+  q('#rp-board').replaceChildren()
+  clearPicker()
+  commonLabels()
+  const groups=menuItems(),count=groups.reduce((n,g)=>n+g[3].length,0)
+  text(q('#rp-picker-title'),t('Replays','案例回放'))
+  text(q('#rp-total'),t(groups.length+' projects / '+count+' scenarios',groups.length+' 个项目 / '+count+' 个案例'))
+  let target
+  groups.forEach(([id,name,tech,options],index)=>{
+    const group=make('div','rp-group')
+    group.setAttribute('role','group')
+    group.dataset.project=id
+    const board=make('div','rp-mini'),heading=make('div','rp-caption')
+    board.setAttribute('aria-hidden','true')
+    board.inert=true
+    const num=make('span','rp-number',two(index+1))
+    num.setAttribute('aria-hidden','true')
+    const title=make('h3','',name)
+    title.id='rp-name-'+id
+    group.setAttribute('aria-labelledby',title.id)
+    heading.append(num,title,make('small','',tech))
+    const list=make('div','rp-options')
+    group.append(board,heading,list)
+    picker.append(group)
+    const preview=thumbnail(board,id)
+    preview.cue(options[0][0])
+    for(const [key,label,hint] of options){
+      const item=btn('',()=>navigate(id,key,true))
+      item.dataset.mode=key
+      item.append(make('span','',label),make('small','',hint))
+      item.onpointerenter=e=>{if(e.pointerType==='mouse')preview.cue(key)}
+      item.onfocus=()=>{if(item.matches(':focus-visible'))preview.cue(key)}
+      list.append(item)
+      if(id===previous&&(type===key||type==='last'&&key==='in'))target=item
+    }
+  })
+  if(!translate){
+    modal.scrollTop=0
+    if(target){
+      target.focus({preventScroll:true})
+      target.scrollIntoView({block:'nearest',behavior:'instant'})
+    }else q('#rp-picker-title').focus({preventScroll:true})
+  }
+}
 function build(active,mode,preserve=false){
+  if(project==='menu')clearPicker()
+  modal.setAttribute('aria-labelledby','rp-title')
   cancelAnimationFrame(run);run=0
   project=active;type=mode
   const adapter=cases[project]
@@ -210,9 +329,7 @@ function build(active,mode,preserve=false){
   text(q('.rp-trace-bar span'),t('Signal trace','信号追踪'))
   text(q('.rp-trace-bar small'),t('Select or drag a trace','点选看说明 · 横拖定位'))
   text(q('#rp-back'),t('Try the model','自己试试')+' ↗')
-  text(q('#rp-lang'),t('中文','EN'))
-  setLabel(q('#rp-lang'),t('Switch to Chinese','切换到英文'))
-  setLabel(q('#rp-close'),t('Close replay','关闭回放'))
+  commonLabels()
   setLabel(prev,t('Previous step','上一步'));setLabel(next,t('Next step','下一步'))
   setLabel(range,t('Replay time','回放时间'))
   range.max=view.duration
@@ -263,7 +380,9 @@ function build(active,mode,preserve=false){
 let navigate,exit
 export function hide(){
  if(!modal.open)return
- stop()
+ if(project==='menu')clearPicker()
+ else stop()
+ project=null
  modal.close()
  document.documentElement.classList.remove('reading-replay')
  q('#rp-board').replaceChildren()
@@ -271,19 +390,26 @@ export function hide(){
 }
 export function show(id,mode,setURL,done){
  navigate=setURL;exit=done
- if(!cases[id])throw Error('Project not available')
- build(id,mode)
+ if(id==='menu')choose()
+ else {
+   if(!cases[id])throw Error('Project not available')
+   build(id,mode)
+ }
  if(!modal.open){
    modal.showModal()
    document.documentElement.classList.add('reading-replay')
    syncDemo();syncAudio()
-   q('#rp-title').focus({preventScroll:true})
+   if(id==='menu')q('#rp-picker-title').focus({preventScroll:true})
  }
+ if(id!=='menu')q('#rp-title').focus({preventScroll:true})
 }
-function close(move=false){exit(cases[project].model,type,move)}
+function close(move=false){exit(project==='menu'?'#projects':cases[project].model,type,move)}
 byId('lang').addEventListener('click',()=>{
- if(modal.open){build(project,type,true);navigate(project,type)}
+ if(!modal.open)return
+ if(project==='menu'){choose(true);navigate('menu')}
+ else {build(project,type,true);navigate(project,type)}
 })
+q('#rp-all').onclick=()=>navigate('menu',undefined,true)
 q('#rp-lang').onclick=()=>byId('lang').click()
 q('#rp-close').onclick=()=>close()
 q('#rp-back').onclick=()=>close(true)
@@ -294,7 +420,7 @@ modal.addEventListener('click',e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()
 })
 modal.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey)return
+  if(project==='menu'||e.altKey||e.ctrlKey||e.metaKey)return
   if(['ArrowLeft','ArrowRight'].includes(e.key)){
     e.preventDefault();step(e.key==='ArrowLeft'?-1:1)
   }else if(e.key===' '&&!e.target.closest('button')){

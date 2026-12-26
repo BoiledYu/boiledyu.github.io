@@ -5,11 +5,12 @@
   const t = (en,zh) => document.documentElement.lang === 'zh' ? zh : en
   const pulse = id('finpulse-demo')
   const variants = {
+    '#replays':['menu'],
     '#parking-replay':['parking','in'], '#parking-exit':['parking','out'],
     '#lift-replay':['lift','stall'], '#lift-normal':['lift','normal'], '#lift-reset':['lift','home'],
     '#finpulse-replay':['finpulse','gaps'], '#finpulse-logging':['finpulse','collect']
   }
-  let sheet,code,player,request=0,from,retries=0,returnFocus
+  let sheet,code,player,request=0,from,retries=0,returnFocus,replayState
   function load(){
     // Retry only the failed resource so a CSS retry never attaches a second player.
     sheet??=new Promise((resolve,reject)=>{
@@ -26,13 +27,22 @@
     })
     return Promise.all([sheet,code]).then(([,api])=>api)
   }
-  function updateFragment(key,mode){
+  function updateFragment(key,mode,open=false){
+    if(open&&key==='menu'&&history.state?.viaMenu){
+      history.back()
+      return
+    }
     const pair=Object.entries(variants).find(([,v])=>v[0]===key&&v[1]===mode)
     const url=new URL(location.href)
-    url.hash=pair?.[0]||'#parking-replay'
+    // A private trip has no shareable data. Its public link opens the sample arrival.
+    url.hash=pair?.[0]||(key==='parking'&&mode==='last'?'#parking-replay':'#replays')
     if(document.documentElement.lang==='zh')url.searchParams.set('lang','zh')
     else url.searchParams.delete('lang')
-    history.replaceState(from?{replay:true}:history.state,'',url)
+    // One level for the chooser. Changing tabs inside a replay stays on the same level.
+    if(open&&location.hash==='#replays'&&key!=='menu'){
+      history.pushState({replay:true,viaMenu:true},'',url)
+    }else history.replaceState(replayState,'',url)
+    if(open)route()
   }
   function restore(){
     if(!from)return
@@ -53,12 +63,17 @@
   function close(dest,mode,goToModel){
     if(from&&!goToModel&&history.state?.replay){
       // Return through the real history entry, without stacking duplicate anchors.
-      history.back()
+      history.go(history.state.viaMenu?-2:-1)
       return
     }
     player.hide()
     from=null
+    if(!goToModel&&history.state?.viaMenu)dest='#projects'
     history.replaceState(null,'',dest)
+    if(dest==='#projects'){
+      id('projects').scrollIntoView({behavior:'instant'})
+      all.focus({preventScroll:true})
+    }
     if(dest==='#finpulse-demo'){
       const panel=mode==='collect'?'fp-flow':'fp-gaps'
       pulse?.querySelector('button[aria-controls="'+panel+'"]')?.click()
@@ -82,6 +97,8 @@
   }
   async function route(){
     const token=++request
+    // The page language switch rewrites the query with a null state before the player updates.
+    replayState=history.state
     returnFocus=null
     id('replay-error')?.remove()
     const entry=variants[location.hash]
@@ -101,7 +118,8 @@
       const mod=await load()
       if(token!==request)return
       player=mod
-      const last=key==='parking'&&mode==='in'&&from?.anchor===lot&&lastParkingPlan
+      const last=key==='parking'&&mode==='in'&&from?.anchor===lot&&!history.state?.viaMenu&&lastParkingPlan
+      updateFragment(key,mode)
       player.show(key,last?'last':mode,updateFragment,close)
     }catch(error){
       if(token!==request)return
@@ -124,7 +142,7 @@
     where(a)
     return a
   }
-  const all=link('#parking-replay',a=>id('projects').querySelector('h2').after(a))
+  const all=link('#replays',a=>id('projects').querySelector('h2').after(a))
   all.classList.add('rp-all')
   const lot=link('#parking-replay',a=>id('spaces').before(a))
   const lift=link('#lift-replay',a=>id('mode').before(a))
@@ -133,7 +151,7 @@
     link('#finpulse-replay',a=>tabs.after(a)):null
   function labels(){
     all.textContent=t('Replays','案例回放')
-    all.setAttribute('aria-label',t('Replays of engineering projects, starting with parking','案例回放，从停车场开始'))
+    all.setAttribute('aria-label',t('Replays, choose a scenario','案例回放，选择场景'))
     lift.textContent=t('Stall replay','卡滞回放')
     lot.textContent=lastParkingPlan?t('Replay trip','回看行程'):t('Step replay','分步回放')
     if(fp){
