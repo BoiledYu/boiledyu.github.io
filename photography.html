@@ -14,14 +14,41 @@
 
 <style>
 *{box-sizing:border-box}body{margin:0;background:#121212;color:#f4f2ea;font:15px Arial,"Microsoft YaHei",sans-serif}main,header{width:92%;max-width:1620px;margin:auto}header,.row,nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px}header{height:72px;border-bottom:1px solid #666}a,button{color:inherit;background:none;text-decoration:none;border:none;font:inherit;cursor:pointer;padding:0}a:hover,button:hover,.accent{color:#edff38}:focus-visible{outline:2px solid #edff38;outline-offset:3px}.logo{font:24px Impact,sans-serif;display:flex;align-items:center}.logo img{margin-right:9px}@media(max-width:410px){.logo{font-size:18px}.logo img{width:29px;height:29px;margin-right:6px}header{gap:6px}}nav{gap:24px}small,figcaption,.note,.exif{font:13px Consolas,monospace;letter-spacing:.06em}small,figcaption,.note{text-transform:uppercase}.exif{text-transform:none;color:#9c9a92;margin-top:4px;font-size:12px}h1{font:normal clamp(46px,11.7vw,207px)/1 Impact,'Arial Black',sans-serif;letter-spacing:-.025em;text-transform:uppercase;margin:0}.intro{padding:3vw 0 2vw;align-items:end}.intro span{color:#edff38;font-size:clamp(36px,8vw,160px)}.note{margin:0 0 26px;line-height:1.55;color:#ccc}.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:3.2vw 2vw;padding-bottom:72px}figure{margin:0;min-width:0}figure.wide{grid-column:1/-1}figure button{display:flex;align-items:center;justify-content:center;width:100%;overflow:hidden;cursor:zoom-in;background:#0c0c0c}figure img{width:auto;height:auto;max-width:100%;max-height:min(76dvh,720px);object-fit:contain;display:block;transition:transform .55s ease}figure.wide img{max-height:min(78dvh,760px)}figure button:hover img{transform:scale(1.025)}figcaption{margin:12px 0 0;align-items:baseline}figcaption span:first-child{color:#edff38;flex:none}.meta-right{text-align:right;min-width:0;overflow-wrap:anywhere}.empty{color:#aaa;padding:36px 0;font:14px Consolas,monospace}.empty button{border:1px solid #888;padding:8px 14px;margin-top:12px}dialog{padding:0;border:0;background:#0a0a0a;color:white;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden}dialog[open]{display:flex;flex-direction:column;padding:16px 4vw;gap:12px}#large{flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}#large img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}.cap-wrap{text-align:center;min-width:0}.cap-wrap .exif{margin-top:3px}dialog button{font-size:26px;padding:5px 14px}body:has(dialog[open]){overflow:hidden}html[lang=zh] h1{font-weight:1000;letter-spacing:-.06em}@media(max-width:680px){.works{display:block}figure{margin-bottom:30px}figure img,figure.wide img{max-height:76dvh}.intro{padding:32px 0 16px}.intro span{font-size:26px}h1{font-size:12vw}.note,small,figcaption,.exif{font-size:11px}nav{gap:14px}header{font-size:13px}}
-html[lang=zh] #fishStar{font:clamp(32px,7vw,96px) Impact,sans-serif}</style>
+html[lang=zh] #fishStar{font:clamp(32px,7vw,96px) Impact,sans-serif}
+nav a,nav button,dialog button,.logo { min-height:44px; min-width:44px; display:inline-flex; align-items:center; justify-content:center }
+nav #lang { border:1px solid #8e8e8a; font-weight:bold }
+figure button { max-height:min(76dvh,720px); background:#171717 }
+figure.wide button { max-height:min(78dvh,760px) }
+figure button.framed img { height:100%; width:100%; object-fit:contain }
+figure button.failed, .image-retry { color:#edff38; font:15px/1.4 Consolas,monospace; min-height:90px; background:#222 }
+figure button.failed { cursor:pointer }
+.image-retry { padding:12px 20px; border:1px solid }
+figcaption { line-height:1.4 }
+dialog .row small { line-height:1.45 }
+dialog .row { flex-shrink:0 }
+dialog #close { border:1px solid #666 }
+#large { touch-action:pan-y pinch-zoom }
+dialog .cap-wrap { overflow:auto; max-height:26dvh; overflow-wrap:anywhere }
+#counter { color:white }
+@media(max-width:680px) {
+ figure button,figure.wide button { max-height:76dvh }
+ .note,small,figcaption,.exif { font-size:12px; letter-spacing:.02em }
+ dialog .row { gap:8px }
+ dialog button { padding-inline:10px }
+ nav { gap:10px }
+}
+@media(prefers-reduced-motion:reduce), (hover:none) {
+ figure button:hover img { transform:none }
+ figure img { transition:none }
+}
+</style>
 <header><a class="logo" href="index.html"><img src="felix-f-08.svg" alt="" width="37" height="37" draggable="false">FELIX SUN<span class="accent">.</span></a><nav><a href="about.html" data-z="← 关于我">← About</a><button id="lang">中文</button></nav></header>
 <main><div class="row intro"><h1 data-z="光影集">Photography</h1><span data-z="YU" id="fishStar">✳</span></div>
 <p class="note" id="note"></p><div class="works"></div></main>
-<dialog><div class="row"><small class="accent" data-z="摄影作品">Photography</small><button id="close" aria-label="Close">×</button></div><div id="large"></div><div class="row"><button id="prev" aria-label="Previous">←</button><div class="cap-wrap"><small id="caption"></small><div class="exif" id="exifLine"></div></div><button id="next" aria-label="Next">→</button></div></dialog>
+<dialog aria-labelledby="albumName"><div class="row"><small class="accent" id="albumName" data-z="摄影作品">Photography</small><small id="counter"></small><button id="close" aria-label="Close">×</button></div><div id="large"></div><div class="row"><button id="prev" aria-label="Previous">←</button><div class="cap-wrap" aria-live="polite"><small id="caption"></small><div class="exif" id="exifLine"></div></div><button id="next" aria-label="Next">→</button></div></dialog>
 <script>
 const $=id=>document.getElementById(id),modal=document.querySelector('dialog'),works=document.querySelector('.works')
-let zh=new URLSearchParams(location.search).get('lang')==='zh',index=0,frames=[]
+let zh=new URLSearchParams(location.search).get('lang')==='zh',index=0,frames=[],failed=false
 const pad=n=>String(n).padStart(2,'0')
 const pickTitle=p=>{const en=(p.en||'').trim(),cn=(p.zh||'').trim();return zh?(cn||en):(en||cn)}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -34,6 +61,13 @@ function draw(){
  document.querySelectorAll('[data-z]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=zh?e.dataset.z:e.dataset.en})
  $('lang').textContent=zh?'EN':'中文'
  document.querySelectorAll('a').forEach(a=>a.search=zh?'?lang=zh':'')
+ if(failed){
+  $('note').textContent=zh?'照片列表加载失败。':'Unable to load gallery.'
+  const retry=document.createElement('button')
+  retry.className='image-retry';retry.textContent=zh?'重试 ↻':'Retry ↻';retry.onclick=load
+  works.replaceChildren(retry)
+  return
+ }
  const count=frames.length,total=pad(count)
  $('note').textContent=count
   ?(zh?'摄影作品选　/　共 '+count+' 张 · 点击画面放大查看':'Selected photographs / '+count+' frames · Click any frame to enlarge')
@@ -46,9 +80,25 @@ function draw(){
   const num=pad(i+1)+' / '+total,title=pickTitle(p),exif=(p.exif||'').trim()
   const label=title||num
   const right=title?esc(title)+' ↗':'↗'
-  return '<figure'+(p.wide?' class="wide"':'')+'><button type="button" aria-label="'+esc(label)+'"><img src="'+esc(p.src)+'" alt="'+esc(label)+'"'+(i>2?' loading="lazy"':'')+' decoding="async"></button><figcaption><span>'+num+'</span><span class="meta-right">'+right+'</span></figcaption>'+(exif?'<div class="exif">'+esc(exif)+'</div>':'')+'</figure>'
+  const sized=[p.width,p.height].every(n=>Number.isSafeInteger(n)&&n>0&&n<=65535)
+  const frame=sized?' class="framed" style="aspect-ratio:'+p.width+'/'+p.height+'"':''
+  const dims=sized?' width="'+p.width+'" height="'+p.height+'"':''
+  const priority=i===0?' fetchpriority="high"':i>2?' loading="lazy"':''
+  return '<figure'+(p.wide?' class="wide"':'')+'><button type="button"'+frame+' aria-label="'+esc(label)+'"><img src="'+esc(p.src)+'" alt="'+esc(label)+'"'+dims+priority+' decoding="async"></button><figcaption><span>'+num+'</span><span class="meta-right">'+right+'</span></figcaption>'+(exif?'<div class="exif">'+esc(exif)+'</div>':'')+'</figure>'
  }).join('')
- works.querySelectorAll('figure button').forEach((b,i)=>b.onclick=()=>{show(i);modal.showModal()})
+ works.querySelectorAll('figure button').forEach((b,i)=>{
+  const img=b.firstElementChild,alt=b.getAttribute('aria-label')
+  const open=()=>{show(i);modal.showModal()}
+  b.onclick=open
+  img.onerror=()=>{
+   b.classList.add('failed');b.textContent=zh?'重新加载 ↻':'Retry photo ↻'
+   b.setAttribute('aria-label',b.textContent+' · '+alt)
+   b.onclick=()=>{
+    b.classList.remove('failed');b.setAttribute('aria-label',alt);b.onclick=open
+    b.replaceChildren(img);img.src=frames[i].src
+   }
+  }
+ })
  if(modal.open)show(index)
 }
 function show(i){
@@ -56,9 +106,18 @@ function show(i){
  index=(i+frames.length)%frames.length
  const p=frames[index],num=pad(index+1)+' / '+pad(frames.length),title=pickTitle(p),exif=(p.exif||'').trim()
  const img=document.createElement('img')
- img.src=p.src;img.alt=title||num;img.decoding='async'
+ img.alt=title||num;img.decoding='async'
+ img.onerror=()=>{
+  if(img.parentNode!==$('large'))return
+  const retry=document.createElement('button')
+  retry.className='image-retry';retry.textContent=zh?'重新加载 ↻':'Retry photo ↻'
+  retry.onclick=()=>show(index)
+  $('large').replaceChildren(retry)
+ }
+ img.src=p.src
  $('large').replaceChildren(img)
- $('caption').textContent=title?num+' · '+title:num
+ $('counter').textContent=num
+ $('caption').textContent=title||num
  $('exifLine').textContent=exif
  $('exifLine').hidden=!exif
  $('prev').disabled=$('next').disabled=frames.length<2
@@ -68,6 +127,20 @@ $('prev').onclick=()=>show(index-1)
 $('next').onclick=()=>show(index+1)
 modal.onclick=e=>{if(e.target===modal||e.target===$('large'))modal.close()}
 modal.onkeydown=e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)}
+let gesture
+$('large').ontouchstart=e=>{gesture=e.touches.length===1?e.touches[0]:null}
+$('large').ontouchcancel=()=>{gesture=null}
+$('large').ontouchend=e=>{
+ if(!gesture||e.touches.length)return
+ const dx=e.changedTouches[0].clientX-gesture.clientX,dy=e.changedTouches[0].clientY-gesture.clientY
+ gesture=null
+ if(Math.abs(dx)>45&&Math.abs(dx)>1.6*Math.abs(dy))show(index+(dx>0?-1:1))
+}
+modal.onclose=()=>{
+ const b=works.querySelectorAll('figure button')[index]
+ b?.focus({preventScroll:true})
+ b?.scrollIntoView({block:'nearest',behavior:'instant'})
+}
 $('lang').onclick=()=>{zh=!zh;draw()}
 async function load(){
  if(Array.isArray(window.__PHOTO_DATA__)){frames=window.__PHOTO_DATA__;draw();return}
@@ -75,15 +148,20 @@ async function load(){
   const r=await fetch('photos.json',{cache:'no-cache'})
   if(!r.ok)throw Error()
   const data=await r.json()
-  frames=Array.isArray(data)?data:[]
+  if(!Array.isArray(data))throw Error()
+  frames=data;failed=false
   draw()
  }catch{
-  draw()
-  const box=document.createElement('div');box.className='empty'
-  const msg=document.createElement('div');msg.textContent=zh?'照片列表加载失败。':'Unable to load gallery.'
-  const retry=document.createElement('button');retry.type='button';retry.textContent=zh?'重试 ↻':'Retry ↻';retry.onclick=load
-  box.append(msg,retry);works.replaceChildren(box)
+  failed=true;draw()
  }
 }
 load()
+</script>
+<script>
+// This navigation-only hook is omitted in the Studio preview.
+document.getElementById('lang').addEventListener('click',()=>{
+ const url=new URL(location.href)
+ url.searchParams.set('lang',document.documentElement.lang)
+ history.replaceState(null,'',url)
+})
 </script><script defer crossorigin="anonymous" referrerpolicy="no-referrer" src="https://boiledyu-studio.boiledyu.workers.dev/visit.js?v=08"></script></html>

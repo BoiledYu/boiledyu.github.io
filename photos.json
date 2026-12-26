@@ -4,125 +4,161 @@
     "en": "Wine Shop",
     "zh": "酒肆",
     "exif": "",
-    "wide": true
+    "wide": true,
+    "width": 2000,
+    "height": 1333
   },
   {
     "src": "photos/eclipse-2.jpg",
     "en": "Eclipse II",
     "zh": "日全食 II",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 1363
   },
   {
     "src": "photos/ferry.jpg",
     "en": "Ferry",
     "zh": "游船",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 1333
   },
   {
     "src": "photos/niagara.jpg",
     "en": "Niagara",
     "zh": "尼亚加拉",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 1324
   },
   {
     "src": "photos/eclipse-1.jpg",
     "en": "Eclipse I",
     "zh": "日全食 I",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 1080,
+    "height": 1080
   },
   {
     "src": "photos/blood-moon.jpg",
     "en": "Blood Moon",
     "zh": "血月",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 2000
   },
   {
     "src": "photos/moon.jpg",
     "en": "Moon",
     "zh": "满月",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 1503,
+    "height": 1504
   },
   {
     "src": "photos/aurora.jpg",
     "en": "Aurora",
     "zh": "极光",
     "exif": "",
-    "wide": true
+    "wide": true,
+    "width": 2000,
+    "height": 1333
   },
   {
     "src": "photos/meteor.jpg",
     "en": "Meteor",
     "zh": "流星",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 2000
   },
   {
     "src": "photos/day-moon.jpg",
     "en": "Day Moon",
     "zh": "昼月",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 1298
   },
   {
     "src": "photos/peaks.jpg",
     "en": "Peaks",
     "zh": "雪山",
     "exif": "",
-    "wide": true
+    "wide": true,
+    "width": 2000,
+    "height": 1333
   },
   {
     "src": "photos/highway.jpg",
     "en": "Highway",
     "zh": "公路",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 1340
   },
   {
     "src": "photos/geese.jpg",
     "en": "Geese",
     "zh": "大雁",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 1080,
+    "height": 716
   },
   {
     "src": "photos/dog.jpg",
     "en": "Dog",
     "zh": "小狗",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 1333
   },
   {
     "src": "photos/leaves.jpg",
     "en": "Leaves",
     "zh": "落叶",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 1324
   },
   {
     "src": "photos/stream.jpg",
     "en": "Stream",
     "zh": "山溪",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 1333,
+    "height": 2000
   },
   {
     "src": "photos/treeline.jpg",
     "en": "Treeline",
     "zh": "林际",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 2000
   },
   {
     "src": "photos/fireworks.jpg",
     "en": "Fireworks",
     "zh": "烟花",
     "exif": "",
-    "wide": false
+    "wide": false,
+    "width": 2000,
+    "height": 1382
   }
 ]

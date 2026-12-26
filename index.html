@@ -103,6 +103,8 @@ details{border-top:2px solid}details:first-of-type{border:0}summary:hover{color:
 #yu-monitor .ym-viewer figure{background:none;color:var(--ink);border:0;padding:0;box-shadow:none;overflow:visible}
 .ym-viewer figcaption b.small{display:none}
 .ym-viewer figure a{background:#10151e}
+/* Reserve the v10 screen until its natural ratio is available. */
+#yu-monitor .ym-viewer .project-media img{aspect-ratio:auto 1320/784}
 #yu-monitor .ym-viewer figure>div{box-shadow:5px 5px var(--ink)}
 #yu-monitor .ym-viewer figcaption{font:15px/1.48 var(--serif);letter-spacing:0;justify-content:start;color:var(--ink);border:0;padding:17px 0 0!important}
 .fp-mark{flex:none;background:var(--ink);color:white;padding:3px 8px}
@@ -245,19 +247,26 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
 @media(min-width:651px) and (max-width:1050px){details[data-project]>summary{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px}details[data-project]>summary .small{display:block;grid-column:2}details[data-project]>summary::after{grid-column:3;grid-row:1/3}}
 @media(max-width:650px){details>summary{gap:9px}details>summary::after,details[open]>summary::after{font-size:12px;padding:7px 6px}details>summary h2,details>summary h3{min-width:0;overflow-wrap:anywhere}}
 </style>
+<link rel="stylesheet" href="showcase.css">
+<script defer src="showcase.js"></script>
+<a class="skip-main" href="#main" data-z="跳至主要内容">Skip to content</a>
 <header><a class="brand" href="#" aria-label="Felix Sun"><svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" id="sun"></svg><svg class="yu-mark" aria-hidden="true" viewBox="0 0 56 44" fill="currentColor" stroke="none"><path d="M2 22Q17 0 39 18L53 8V36L39 26Q17 44 2 22Z"/><circle cx="15" cy="20" r="2.8" fill="#f5f4ef"/><path d="M23 13Q31 22 23 31" stroke="#f5f4ef" stroke-width="2" fill="none"/></svg><span data-z="孙泽宇">Felix Sun</span></a><nav><a href="#projects" data-z="作品">Work</a><a href="#journal" data-z="日记">Journal</a><a href="about.html" data-z="关于">About</a><a href="contact.html" data-z="联系">Contact</a><button id="lang">中文</button></nav></header>
-<main><section class="hero"><div class="copy"><div class="small eyebrow" data-z="加拿大 · 汉密尔顿">Hamilton, Ontario</div>
-<div class="name"><h1><span data-z="我是孙泽宇。">Felix</span> <em><span data-z="叫我<i class=fish-key style=font-style:normal>鱼</i>。">Sun</span><span class="sun-home"><button class="sun-drag" type="button" aria-label="Drag and release the sun, or press to bounce" data-z-aria="拖动太阳后松手，或点按让它弹跳"><svg class="star" aria-hidden="true" viewBox="-50 -50 100 100"><rect x="-7" y="-49" width="14" height="98" transform="rotate(0)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(30)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(60)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(90)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(120)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(150)"/></svg></button></span></em></h1><p id="intro" data-z="我在麦克马斯特大学学习自动化。我用 FPGA 控制模型电梯，也为树莓派开发了开源监控工具 FinPulse。">I study automation at McMaster University. I worked on an FPGA elevator controller with my team and built FinPulse, an open-source monitor for my Raspberry Pi.</p><div class="links"><a href="#projects" data-z="看看作品 ↓">Selected work <b>↓</b></a><a target="_blank" href="Felix-Sun.pdf" data-z="英文简历 ↗">Résumé <b>↗</b></a></div></div>
-<div class="strip small"><span data-z="自动化与控制">Automation & Controls</span><span id="time"></span></div></div>
-<figure id="lab"><div class="row small"><span data-z="图 01 · 交互模型">Fig. 01 / Interactive model</span><span id="status" aria-live="polite"></span></div><div id="machine"><svg viewBox="0 0 560 536" aria-label="Elevator simulation" data-z-aria="电梯运行模拟" id="art"></svg>
+<main id="main" tabindex="-1"><section class="hero"><div class="copy"><div class="small eyebrow"><span data-z="加拿大 · 汉密尔顿">Hamilton, Ontario</span><span class="discipline" data-z="自动化与控制">Automation &amp; Controls</span></div>
+<div class="name"><h1><span data-z="我是孙泽宇。">Felix</span> <em><span data-z="叫我<i class=fish-key style=font-style:normal>鱼</i>。">Sun</span><span class="sun-home"><button class="sun-drag" type="button" aria-label="Drag and release the sun, or press to bounce" data-z-aria="拖动太阳后松手，或点按让它弹跳"><svg class="star" aria-hidden="true" viewBox="-50 -50 100 100"><rect x="-7" y="-49" width="14" height="98" transform="rotate(0)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(30)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(60)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(90)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(120)"/><rect x="-7" y="-49" width="14" height="98" transform="rotate(150)"/></svg></button></span></em></h1><p id="intro" data-z="我在麦克马斯特大学学习自动化。我和队友用 FPGA 控制模型电梯，也为自己的树莓派写了开源监控工具 FinPulse。">I study automation at McMaster University. I co-wrote the Verilog for a model elevator and built FinPulse, an open-source monitor for my Raspberry Pi.</p><div class="links"><a href="#projects"><span data-z="看看作品">Explore projects</span><b aria-hidden="true">↓</b></a><a target="_blank" rel="noopener" href="Felix-Sun.pdf"><span data-z="英文简历">Résumé</span><b aria-hidden="true">↗</b></a></div></div>
+<div class="strip small"><span class="play-hint" data-z="拖动太阳，或在右侧选择楼层试运行。">Drag the sun or pick a floor to try the elevator.</span><span class="still-hint" data-z="选择右侧楼层试运行。">Pick a floor to try the elevator.</span><span id="time"></span></div></div>
+<figure id="lab" tabindex="-1"><div class="row small"><span data-z="图 01 / 电梯模拟">Fig. 01 / Elevator sim</span><button id="autoRide" type="button"></button><span id="status" aria-live="polite"></span></div><div id="machine"><svg viewBox="0 0 560 536" aria-label="Elevator simulation" data-z-aria="电梯运行模拟" id="art"></svg>
 <div class="floor"><span class="small" data-z="选层">Floor</span><button class="key" data-n="3">3</button><button class="key on" data-n="2">2</button><button class="key" data-n="1">1</button></div>
-<div class="rack"><span data-z="楼层">LEVEL</span><svg class="digit" viewBox="0 0 40 70" aria-label="Seven segment display"></svg><button type="button" id="audioBtn" aria-pressed="true"><span data-z="蜂鸣器">BUZZER</span><svg class="waves" viewBox="0 0 70 46"><polygon points="7,18 14,18 24,10 24,36 14,28 7,28" fill="white"/><path d="M31 16 Q38 23 31 30"/><path d="M38 10 Q51 23 38 36"/><path d="M46 4 Q65 23 46 42"/><line x1="12" y1="4" x2="52" y2="42" stroke="#193bf1" stroke-width="9"/><line x1="12" y1="4" x2="52" y2="42" stroke="white" stroke-width="4"/></svg></button></div></div>
+<div class="rack"><span data-z="楼层">LEVEL</span><svg class="digit" viewBox="0 0 40 70" aria-label="Seven segment display"></svg><button type="button" id="audioBtn" aria-pressed="false"><span data-z="蜂鸣器">BUZZER</span><svg class="waves" viewBox="0 0 70 46"><polygon points="7,18 14,18 24,10 24,36 14,28 7,28" fill="white"/><path d="M31 16 Q38 23 31 30"/><path d="M38 10 Q51 23 38 36"/><path d="M46 4 Q65 23 46 42"/><line x1="12" y1="4" x2="52" y2="42" stroke="#193bf1" stroke-width="9"/><line x1="12" y1="4" x2="52" y2="42" stroke="white" stroke-width="4"/></svg></button></div></div>
 <div class="rail"><button id="stop" data-z="紧急停止">Emergency stop</button><button id="reset" data-z="↺ 复位至一楼">↺ Reset to 1</button></div>
 <figcaption><span data-z="三层电梯">Three-floor elevator</span><button id="mode" aria-pressed="false" data-z="工程视图">Engineering view</button></figcaption><div class="panel diag"><div class="signals"><span id="state"></span><span id="motor"></span><span id="bits"></span><span id="timer"></span></div><p id="hint"></p><button id="fault" aria-pressed="false"></button></div></figure></section>
 <section id="projects"><h2 data-z="作品选">Selected work</h2>
-<details data-project="lift" style="overflow-wrap:anywhere"><summary><span class="number">01</span><h3 style="min-width:0" data-z="三层电梯控制器">Three-floor elevator</h3><span class="small" style="min-width:0" data-z="FPGA / Verilog">FPGA / Verilog</span></summary><div class="detail"><div><p style="white-space:pre-line" data-z="我们的三层模型电梯用磁簧开关检测轿厢位置。设计初期，我提出了急停功能和一套声光提示方案：每经过一层，蜂鸣器响一声，对应楼层的 LED 亮起；发生异常时，红色 LED 闪烁，蜂鸣器会间隔鸣响。我和组员一起设计控制逻辑并编写了 Verilog 代码。">Our three-floor model elevator uses reed switches to detect the car’s position. I proposed an emergency stop and a way to follow the car by sound and light. A buzzer chirps at each floor, even when the car passes through. Each floor has its own LED, and a flashing red LED, on and off buzzer signals an abnormal condition. My teammates and I designed the control logic and wrote the Verilog code together.</p><a id="try" href="#lab" class="under" data-z="试运行 ↑">Run the model ↑</a></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="为什么按一次急停，电梯却回到一楼？机械触点在按下瞬间反复接通，控制器读到了好几次指令。">Why did the elevator return to the first floor after one emergency stop? The switch contacts bounced, so the controller read a single press as several commands.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/9a7b066a7e9542a35b13cfcbda4037706ad90a9a.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/9a7b066a7e9542a35b13cfcbda4037706ad90a9a.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Elevator prototype · The car and floor switches are on the left. The breadboard on the right carries the floor buttons, LEDs and seven-segment display." src="project-media/9a7b066a7e9542a35b13cfcbda4037706ad90a9a.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="三层电梯实物 · 左侧是轿厢与楼层开关，右侧面包板上有选层按钮、指示灯和七段数码管。">Elevator prototype · The car and floor switches are on the left. The breadboard on the right carries the floor buttons, LEDs and seven-segment display.</span></figcaption></figure></div></details>
-<details id="parking" data-project="parking" style="overflow-wrap:anywhere"><summary><span class="number">02</span><h3 style="min-width:0" data-z="停车场闸门与车位监控">Parking gate &amp; occupancy</h3><span class="small" style="min-width:0" data-z="Arduino / LabVIEW / MQTT / ThingsBoard">Arduino / LabVIEW / MQTT / ThingsBoard</span></summary><div class="detail"><div><p style="white-space:pre-line" data-z="我们的停车场模型能检测车位占用，并在本地和远程显示车位与闸门状态。我设计了线路，连接各个设备，搭建了外壳，并在 LabVIEW 中编写了根据超声波测距判断车位是否有车的逻辑。我还设计并调试了通过 MQTT 接收数据的 ThingsBoard 仪表盘。">Our prototype tracks parking spaces and gate position locally and online. I designed the wiring, connected the hardware and built the enclosure. In LabVIEW, I used ultrasonic distance readings to determine which spaces were occupied. I also designed and debugged the ThingsBoard dashboard that displays the data sent over MQTT.</p></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="我把 P1、P2 的测距值和对应的红绿灯并排放在 ThingsBoard 仪表盘上，方便核对车位状态。调试时，闸门指示灯一直亮着，我就对照 LabVIEW 的实时信号排查差异。">I placed each bay’s distance reading beside its red and green indicators so I could check occupancy at a glance. When the gate indicator stayed on in ThingsBoard, I compared it with the live gate signal in LabVIEW.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/473bf3c372f7be44dee9c05f058e2f6a83560b0e.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/473bf3c372f7be44dee9c05f058e2f6a83560b0e.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Parking prototype · I mounted the ultrasonic sensors on a cardboard enclosure and wired the sensors and indicator LEDs into the circuit." src="project-media/473bf3c372f7be44dee9c05f058e2f6a83560b0e.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="停车场实物 · 我用纸盒固定超声波传感器，并将传感器和指示灯接入原型电路。">Parking prototype · I mounted the ultrasonic sensors on a cardboard enclosure and wired the sensors and indicator LEDs into the circuit.</span></figcaption></figure><figure data-media="project-media/9d3bf3f4f74fa70660dbd50cf3c8d2acf821f6b3.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/9d3bf3f4f74fa70660dbd50cf3c8d2acf821f6b3.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="My original ThingsBoard dashboard · P1 and P2, entrance detection and remote gate control. Static screenshot." src="project-media/9d3bf3f4f74fa70660dbd50cf3c8d2acf821f6b3.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">02</b><span class="media-caption" data-z="我设计的 ThingsBoard 仪表盘原图 · P1、P2 车位、入口检测与远程闸门控制。静态截图。">My original ThingsBoard dashboard · P1 and P2, entrance detection and remote gate control. Static screenshot.</span></figcaption></figure></div><div id="lot">
-<div class="row small"><span data-z="图 02 / 自动停车场">Fig. 02 / Automatic parking</span><span id="spaces" aria-live="polite"></span></div>
+<details data-project="lift" data-project-id="lift" style="overflow-wrap:anywhere"><summary><span class="number">01</span><h3 style="min-width:0" data-z="三层电梯控制器">Three-floor elevator</h3><span class="small" style="min-width:0" data-z="FPGA / Verilog">FPGA / Verilog</span></summary>
+<span class="contribution" data-z="我和队友一起写了 Verilog，并提出急停和楼层声光提示方案。">I co-wrote the Verilog with my team and proposed the emergency stop and floor alerts.</span>
+<div class="detail"><div><p style="white-space:pre-line" data-z="我们的三层模型电梯用磁簧开关检测轿厢位置。设计初期，我提出了急停功能和一套声光提示方案：每经过一层，蜂鸣器响一声，对应楼层的 LED 亮起；发生异常时，红色 LED 闪烁，蜂鸣器会间隔鸣响。我和组员一起设计控制逻辑并编写了 Verilog 代码。">Our three-floor model elevator uses reed switches to detect the car’s position. I proposed an emergency stop and a way to follow the car by sound and light. A buzzer chirps at each floor, even when the car passes through. Each floor has its own LED, and a flashing red LED, on and off buzzer signals an abnormal condition. My teammates and I designed the control logic and wrote the Verilog code together.</p><a id="try" href="#lab" class="under" data-z="试运行 ↑">Run the model ↑</a></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="为什么按一次急停，电梯却回到一楼？机械触点在按下瞬间反复接通，控制器读到了好几次指令。">Why did the elevator return to the first floor after one emergency stop? The switch contacts bounced, so the controller read a single press as several commands.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/9a7b066a7e9542a35b13cfcbda4037706ad90a9a.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/9a7b066a7e9542a35b13cfcbda4037706ad90a9a.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Elevator prototype · The car and floor switches are on the left. The breadboard on the right carries the floor buttons, LEDs and seven-segment display." src="project-media/9a7b066a7e9542a35b13cfcbda4037706ad90a9a.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="三层电梯实物 · 左侧是轿厢与楼层开关，右侧面包板上有选层按钮、指示灯和七段数码管。">Elevator prototype · The car and floor switches are on the left. The breadboard on the right carries the floor buttons, LEDs and seven-segment display.</span></figcaption></figure></div></details>
+<details id="parking" data-project="parking" data-project-id="parking" style="overflow-wrap:anywhere"><summary><span class="number">02</span><h3 style="min-width:0" data-z="停车场闸门与车位监控">Parking gate &amp; occupancy</h3><span class="small" style="min-width:0" data-z="Arduino / LabVIEW / MQTT / ThingsBoard">Arduino / LabVIEW / MQTT / ThingsBoard</span></summary>
+<span class="contribution" data-z="我负责传感器接线，用 LabVIEW 判断车位占用，并设计了 ThingsBoard 仪表盘。">I wired the sensors, wrote the LabVIEW occupancy logic and designed the ThingsBoard dashboard.</span>
+<div class="detail"><div><p style="white-space:pre-line" data-z="我们的停车场模型能检测车位占用，并在本地和远程显示车位与闸门状态。我设计了线路，连接各个设备，搭建了外壳，并在 LabVIEW 中编写了根据超声波测距判断车位是否有车的逻辑。我还设计并调试了通过 MQTT 接收数据的 ThingsBoard 仪表盘。">Our prototype tracks parking spaces and gate position locally and online. I designed the wiring, connected the hardware and built the enclosure. In LabVIEW, I used ultrasonic distance readings to determine which spaces were occupied. I also designed and debugged the ThingsBoard dashboard that displays the data sent over MQTT.</p></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="我把 P1、P2 的测距值和对应的红绿灯并排放在 ThingsBoard 仪表盘上，方便核对车位状态。调试时，闸门指示灯一直亮着，我就对照 LabVIEW 的实时信号排查差异。">I placed each bay’s distance reading beside its red and green indicators so I could check occupancy at a glance. When the gate indicator stayed on in ThingsBoard, I compared it with the live gate signal in LabVIEW.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/473bf3c372f7be44dee9c05f058e2f6a83560b0e.jpg" data-short-en="Prototype" data-short-zh="停车场实物" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/473bf3c372f7be44dee9c05f058e2f6a83560b0e.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Parking prototype · I mounted the ultrasonic sensors on a cardboard enclosure and wired the sensors and indicator LEDs into the circuit." src="project-media/473bf3c372f7be44dee9c05f058e2f6a83560b0e.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="停车场实物 · 我用纸盒固定超声波传感器，并将传感器和指示灯接入原型电路。">Parking prototype · I mounted the ultrasonic sensors on a cardboard enclosure and wired the sensors and indicator LEDs into the circuit.</span></figcaption></figure><figure data-media="project-media/9d3bf3f4f74fa70660dbd50cf3c8d2acf821f6b3.jpg" data-short-en="Dashboard" data-short-zh="仪表盘原图" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/9d3bf3f4f74fa70660dbd50cf3c8d2acf821f6b3.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="My original ThingsBoard dashboard · P1 and P2, entrance detection and remote gate control. Static screenshot." src="project-media/9d3bf3f4f74fa70660dbd50cf3c8d2acf821f6b3.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">02</b><span class="media-caption" data-z="我设计的 ThingsBoard 仪表盘原图 · P1、P2 车位、入口检测与远程闸门控制。静态截图。">My original ThingsBoard dashboard · P1 and P2, entrance detection and remote gate control. Static screenshot.</span></figcaption></figure></div><div id="lot">
+<div class="row small"><span data-z="图 02 / 停车场模拟">Fig. 02 / Parking simulation</span><span id="spaces" aria-live="polite"></span></div>
 <div class="console"><svg viewBox="0 0 800 410" id="yard" role="group" aria-label="Parking gate simulation" data-z-aria="自动停车场模拟">
 <defs>
 <pattern id="stripe" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="18" fill="#101010"/></pattern>
@@ -295,7 +304,9 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
 
 <div class="row"><span data-z="占用率">Occupancy</span><strong id="rate"></strong></div></div>
 <div><small data-z="超声波测距 · 模拟值">ULTRASONIC / SIM.</small><div id="ranges"></div></div></div></div>
-<p class="hint" data-z="点击车位或下方编号。选绿灯空位让车驶入，选红灯车位让车驶出。">Select a bay on the map or by number. Choose a green bay to park or a red bay to drive out.</p>
+<ol id="tripSteps" aria-label="Vehicle movement" data-z-aria="车辆行程"><li><button type="button" aria-controls="tripDetail" aria-expanded="false"></button></li><li><button type="button" aria-controls="tripDetail" aria-expanded="false"></button></li><li><button type="button" aria-controls="tripDetail" aria-expanded="false"></button></li><li><button type="button" aria-controls="tripDetail" aria-expanded="false"></button></li></ol>
+<div id="tripDetail" hidden><span id="tripNote"></span><b id="tripReading"></b></div>
+<p class="hint" data-z="选一个绿灯车位，再点「车辆进入」。想开走时，选红灯车位，点「车辆离开」。">Select a green bay, then Vehicle in. To leave, select a red bay, then Vehicle out.</p>
 <div class="parkbar"><button class="pick" id="pick0">01</button><button class="pick" id="pick1">02</button><button class="pick" id="pick2">03</button><button id="gate" data-z="车辆进入 →">Vehicle in →</button><button id="leave" data-z="← 车辆离开">← Vehicle out</button><span class="small" id="parkstate" role="status"></span></div><div id="tb">
 <header><b>Smart_Parking_IoT</b><span data-z="三车位模拟">3-BAY SIMULATION</span></header>
 <div class="tbGrid">
@@ -306,10 +317,12 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
 <div class="tbValue"><span data-z="P1 距离">P1 Distance</span><b id="tbD1"></b></div><div class="tbLamp"><span data-z="P1 红灯">P1 Red</span><i id="tbR1" class="red" role="img"></i></div><div class="tbLamp"><span data-z="P1 绿灯">P1 Green</span><i id="tbG1" class="green" role="img"></i></div><div class="tbValue"><span data-z="P2 距离">P2 Distance</span><b id="tbD2"></b></div><div class="tbLamp"><span data-z="P2 红灯">P2 Red</span><i id="tbR2" class="red" role="img"></i></div><div class="tbLamp"><span data-z="P2 绿灯">P2 Green</span><i id="tbG2" class="green" role="img"></i></div><div class="tbValue"><span data-z="P3 距离">P3 Distance</span><b id="tbD3"></b></div><div class="tbLamp"><span data-z="P3 红灯">P3 Red</span><i id="tbR3" class="red" role="img"></i></div><div class="tbLamp"><span data-z="P3 绿灯">P3 Green</span><i id="tbG3" class="green" role="img"></i></div>
 <div class="tbValue"><span data-z="入口距离">Entrance Distance</span><b id="tbD0"></b></div><div class="tbLamp"><span data-z="入口检测">Entrance Detected</span><i id="tbEntry" class="green" role="img"></i></div>
 </div><footer id="tbHint"></footer></div></div></details>
-<details data-project="project" style="overflow-wrap:anywhere"><summary><span class="number">03</span><h3 style="min-width:0" data-z="FinPulse · 树莓派系统监控">FinPulse · Raspberry Pi System Monitor</h3><span class="small" style="min-width:0" data-z="Python / SQLite / systemd · v10.0">Python / SQLite / systemd · v10.0</span></summary><div class="detail"><div><p style="white-space:pre-line" data-z="我最初只想看树莓派 5 的 CPU 温度。现在，哪怕关掉窗口，我也能在回来后查到负载何时升高、报警持续了多久。">I started with a CPU temperature readout for my Raspberry Pi 5. Now I can close the window and come back to see when the load spiked and how long an alarm lasted.</p><a class="under project-link" style="display:block;width:fit-content;margin-top:16px" href="https://github.com/BoiledYu/finpulse-monitor" rel="noopener noreferrer" target="_blank" data-z="查看项目 ↗">View project ↗</a></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="早期版本把采集写在界面里。我关掉窗口改代码，重新打开时，图上多了一条横跨空白时段的斜线。">In the original app, the dashboard also collected the readings. I closed it to edit the code and came back to a line drawn across a period with no samples.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/978436cf612ef552601c2f92b773c320c701c584.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/978436cf612ef552601c2f92b773c320c701c584.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Overview · The temperature peaks a few seconds after each burst of CPU activity." src="project-media/978436cf612ef552601c2f92b773c320c701c584.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="概览 · 对照四核负载、内存和温度，观察 CPU 峰值过后温度的变化。">Overview · The temperature peaks a few seconds after each burst of CPU activity.</span></figcaption></figure><figure data-media="project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Analytics · Two gaps in an hour of samples. The shaded bands preserve the time each gap lasted." src="project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">02</b><span class="media-caption" data-z="历史分析 · 一小时内有两段缺测。灰色区域保留了中断的时间跨度。">Analytics · Two gaps in an hour of samples. The shaded bands preserve the time each gap lasted.</span></figcaption></figure><figure data-media="project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Smart Alarm · The alarm trips at 75 °C and clears at 70 °C. The event log keeps each transition." src="project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">03</b><span class="media-caption" data-z="智能报警 · 温度达到 75 °C 触发报警，降至 70 °C 才恢复。下方保留每次状态变化。">Smart Alarm · The alarm trips at 75 °C and clears at 70 °C. The event log keeps each transition.</span></figcaption></figure><figure data-media="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Dashboard · Four cores, temperature and aggregate network rates. The window title reads v8.1." src="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">04</b><span class="media-caption" data-z="仪表盘 · 四核负载、温度和整机网络速率。原窗口标题为 v8.1。">Dashboard · Four cores, temperature and aggregate network rates. The window title reads v8.1.</span></figcaption></figure><figure data-media="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Analytics · This view plots 3,419 readings as 585 points. Grey bands mark gaps in sampling." src="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">05</b><span class="media-caption" data-z="历史分析 · 这次查询有 3,419 条记录，绘成 585 个点。灰色区标出采样中断。">Analytics · This view plots 3,419 readings as 585 points. Grey bands mark gaps in sampling.</span></figcaption></figure><figure data-media="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Processes · Sorting by CPU usage shows which processes are using the processor." src="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">06</b><span class="media-caption" data-z="进程管理 · 这次共列出 220 个进程，labwc 的 CPU 占用最高，为 20%。">Processes · Sorting by CPU usage shows which processes are using the processor.</span></figcaption></figure><figure data-media="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Data Center · SQLite readings at a glance. Readings and alarm events export to separate CSV files." src="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">07</b><span class="media-caption" data-z="数据中心 · 这里显示的是 SQLite 记录的摘要，读数和告警可以分别导出 CSV。">Data Center · SQLite readings at a glance. Readings and alarm events export to separate CSV files.</span></figcaption></figure><figure data-media="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Settings · In this configuration the display refreshes every 500 ms, but the database gets a reading every 10 seconds." src="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">08</b><span class="media-caption" data-z="设置 · 这里设为每 500 毫秒刷新画面，每 10 秒保存一次读数。">Settings · In this configuration the display refreshes every 500 ms, but the database gets a reading every 10 seconds.</span></figcaption></figure></div></details></section>
+<details data-project="project" data-project-id="finpulse" style="overflow-wrap:anywhere"><summary><span class="number">03</span><h3 style="min-width:0" data-z="FinPulse · 树莓派系统监控">FinPulse · Raspberry Pi System Monitor</h3><span class="small" style="min-width:0" data-z="Python / SQLite / systemd · v10.0">Python / SQLite / systemd · v10.0</span></summary>
+<span class="contribution" data-z="我开发了这款开源监控工具，关掉仪表盘后，树莓派仍会在后台记录数据。">I built an open-source Pi monitor that keeps logging readings when the dashboard is closed.</span>
+<div class="detail"><div><p style="white-space:pre-line" data-z="我最初只想看树莓派 5 的 CPU 温度。现在，哪怕关掉窗口，我也能在回来后查到负载何时升高、报警持续了多久。">I started with a CPU temperature readout for my Raspberry Pi 5. Now I can close the window and come back to see when the load spiked and how long an alarm lasted.</p><a class="under project-link" style="display:block;width:fit-content;margin-top:16px" href="https://github.com/BoiledYu/finpulse-monitor" rel="noopener noreferrer" target="_blank" data-z="查看项目 ↗">View project ↗</a></div><div class="inset"><em data-z="调试笔记">Bench notes</em><p style="white-space:pre-line" data-z="早期版本把采集写在界面里。我关掉窗口改代码，重新打开时，图上多了一条横跨空白时段的斜线。">In the original app, the dashboard also collected the readings. I closed it to edit the code and came back to a line drawn across a period with no samples.</p></div></div><div class="project-media" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding:0 0 26px"><figure data-media="project-media/978436cf612ef552601c2f92b773c320c701c584.jpg" data-short-zh="概览" data-short-en="Overview" data-source-type="demo" data-version="v10.0" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/978436cf612ef552601c2f92b773c320c701c584.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Overview · The temperature peaks a few seconds after each burst of CPU activity." src="project-media/978436cf612ef552601c2f92b773c320c701c584.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">01</b><span class="media-caption" data-z="概览 · 对照四核负载、内存和温度，观察 CPU 峰值过后温度的变化。">Overview · The temperature peaks a few seconds after each burst of CPU activity.</span></figcaption></figure><figure data-media="project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg" data-short-zh="历史分析" data-short-en="Analytics" data-source-type="demo" data-version="v10.0" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Analytics · Two gaps in an hour of samples. The shaded bands preserve the time each gap lasted." src="project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">02</b><span class="media-caption" data-z="历史分析 · 一小时内有两段缺测。灰色区域保留了中断的时间跨度。">Analytics · Two gaps in an hour of samples. The shaded bands preserve the time each gap lasted.</span></figcaption></figure><figure data-media="project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg" data-short-zh="智能报警" data-short-en="Smart Alarm" data-source-type="demo" data-version="v10.0" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Smart Alarm · The alarm trips at 75 °C and clears at 70 °C. The event log keeps each transition." src="project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">03</b><span class="media-caption" data-z="智能报警 · 温度达到 75 °C 触发报警，降至 70 °C 才恢复。下方保留每次状态变化。">Smart Alarm · The alarm trips at 75 °C and clears at 70 °C. The event log keeps each transition.</span></figcaption></figure><figure data-media="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg" data-short-zh="仪表盘" data-short-en="Dashboard" data-source-type="device" data-version="v8.1" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Dashboard · Four cores, temperature and aggregate network rates. The window title reads v8.1." src="project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">04</b><span class="media-caption" data-z="仪表盘 · 四核负载、温度和整机网络速率。原窗口标题为 v8.1。">Dashboard · Four cores, temperature and aggregate network rates. The window title reads v8.1.</span></figcaption></figure><figure data-media="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg" data-short-zh="历史分析" data-short-en="Analytics" data-source-type="device" data-version="v8.1" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Analytics · This view plots 3,419 readings as 585 points. Grey bands mark gaps in sampling." src="project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">05</b><span class="media-caption" data-z="历史分析 · 这次查询有 3,419 条记录，绘成 585 个点。灰色区标出采样中断。">Analytics · This view plots 3,419 readings as 585 points. Grey bands mark gaps in sampling.</span></figcaption></figure><figure data-media="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg" data-short-zh="进程管理" data-short-en="Processes" data-source-type="device" data-version="v8.1" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Processes · Sorting by CPU usage shows which processes are using the processor." src="project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">06</b><span class="media-caption" data-z="进程管理 · 这次共列出 220 个进程，labwc 的 CPU 占用最高，为 20%。">Processes · Sorting by CPU usage shows which processes are using the processor.</span></figcaption></figure><figure data-media="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg" data-short-zh="数据中心" data-short-en="Data Center" data-source-type="device" data-version="v8.1" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Data Center · SQLite readings at a glance. Readings and alarm events export to separate CSV files." src="project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">07</b><span class="media-caption" data-z="数据中心 · 这里显示的是 SQLite 记录的摘要，读数和告警可以分别导出 CSV。">Data Center · SQLite readings at a glance. Readings and alarm events export to separate CSV files.</span></figcaption></figure><figure data-media="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg" data-short-zh="设置" data-short-en="Settings" data-source-type="device" data-version="v8.1" style="min-width:0;margin:0"><div style="background:#141414;border:2px solid #141414"><a target="_blank" rel="noopener" href="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg" style="display:block;cursor:zoom-in"><img loading="lazy" decoding="async" style="display:block;width:100%;max-height:72vh;object-fit:contain" alt="Settings · In this configuration the display refreshes every 500 ms, but the database gets a reading every 10 seconds." src="project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg"></a></div><figcaption style="display:flex;gap:12px;align-items:baseline;padding:10px 0"><b class="small">08</b><span class="media-caption" data-z="设置 · 这里设为每 500 毫秒刷新画面，每 10 秒保存一次读数。">Settings · In this configuration the display refreshes every 500 ms, but the database gets a reading every 10 seconds.</span></figcaption></figure></div></details></section>
 <!-- Outside the Studio-generated rows so editing project content keeps the illustration. -->
 <template id="ym-study">
-<div class="ym-case">
+<div id="finpulse-demo" class="ym-case" data-journal-entry="9af86a248d9045c3bc78b9c2380dd25d">
   <div class="fp-tabs" role="group" aria-label="Engineering examples" data-z-aria="工程案例">
     <button type="button" aria-pressed="true" aria-controls="fp-flow"><b>01</b><span data-z="后台采集">Background collection</span></button>
     <button type="button" aria-pressed="false" aria-controls="fp-gaps"><b>02</b><span data-z="缺测与曲线">Gaps in the chart</span></button>
@@ -357,12 +370,14 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
 <defs><pattern id="ym-grid" width="40" height="40" x="10" y="6" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#575757" stroke-width="1.5"/></pattern></defs>
 <rect width="620" height="212" fill="url(#ym-grid)"/>
 <g class="ym-new"><rect x="210" width="200" height="212" fill="#424242"/><path d="M210 0V212M410 0V212" stroke="#aaa" stroke-dasharray="5 6"/>
-<text x="310" y="104" text-anchor="middle" style="font:bold 27px monospace;fill:white">NO DATA</text><text x="310" y="138" text-anchor="middle" style="font:22px monospace;fill:white">50 s</text></g>
+<text x="310" y="104" text-anchor="middle" style="font:bold 27px monospace;fill:white" data-z="没有读数">NO DATA</text><text x="310" y="138" text-anchor="middle" style="font:22px monospace;fill:white">50 s</text></g>
 <path class="ym-old" d="M210 42L410 166" stroke="#ff9362" stroke-width="5"/>
 <path d="M10 138L50 119L90 135L130 87L170 102L210 42M410 166L450 149L490 179L530 120L570 132L610 93" fill="none" stroke="#42e6ac" stroke-width="5" stroke-linejoin="round"/>
 <g fill="#101010" stroke="#42e6ac" stroke-width="4"><circle cx="10" cy="138" r="6"/><circle cx="50" cy="119" r="6"/><circle cx="90" cy="135" r="6"/><circle cx="130" cy="87" r="6"/><circle cx="170" cy="102" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="410" cy="166" r="6"/><circle cx="450" cy="149" r="6"/><circle cx="490" cy="179" r="6"/><circle cx="530" cy="120" r="6"/><circle cx="570" cy="132" r="6"/><circle cx="610" cy="93" r="6"/></g>
+<g id="probeMark" aria-hidden="true"><path d="M0 0V212" stroke="#edff38" stroke-width="2" stroke-dasharray="6 6"/><circle r="8" fill="#edff38" stroke="#101010" stroke-width="3"/></g>
 </svg>
 <div class="ym-axis" aria-hidden="true"><span>0 s</span><span>50 s</span><span>100 s</span><span>150 s</span></div>
+<div class="gap-probe"><label for="probeTime" data-z="拖动查看采样">Inspect samples</label><input id="probeTime" type="range" min="0" max="150" step="5" value="75"><output for="probeTime" id="probeReading"></output></div>
 <div aria-live="polite"><p class="ym-new" data-z="50 秒到 100 秒之间没有读数。灰色代表缺测，不能据此判断设备故障或温度为零。">No readings between 50 and 100 seconds. The grey band marks a gap in sampling. It tells us nothing about the temperature in between.</p>
 <p class="ym-old" data-z="橙色斜线连起了两次读数，看似持续降温，但中间没有一个采样点。">The orange line suggests steady cooling, even though there isn’t a single reading along it.</p></div>
 </div>
@@ -388,9 +403,10 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
 
 <script>
 (()=>{
-  const row = [...document.querySelectorAll('#projects > details[data-project="project"]')]
-    .find(item => item.querySelector('.project-link')?.href === 'https://github.com/BoiledYu/finpulse-monitor' ||
-      /FinPulse|Raspberry Pi System Monitor|树莓派系统监控/i.test(item.querySelector('h3')?.textContent + ' ' + item.querySelector('h3')?.dataset.z))
+  const rows = [...document.querySelectorAll('#projects > details[data-project="project"]')]
+  const row = rows.find(item => item.dataset.projectId === 'finpulse') || rows.find(item => !item.dataset.projectId &&
+    (item.querySelector('.project-link')?.href === 'https://github.com/BoiledYu/finpulse-monitor' ||
+     /FinPulse|Raspberry Pi System Monitor|树莓派系统监控/i.test(item.querySelector('h3')?.textContent + ' ' + item.querySelector('h3')?.dataset.z)))
   if (!row) return
   row.id = 'yu-monitor'
   const find = selector => row.querySelector(selector)
@@ -431,12 +447,22 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
     menu.setAttribute('aria-label','Screenshots')
     menu.dataset.zAria='界面截图'
     lead.append(menu)
-    // Classify by immutable media names to keep the labels accurate after Studio reorders.
+    // Use explicit metadata first. The old file names remain a fallback for legacy rows.
     const demo = new Set(["project-media/978436cf612ef552601c2f92b773c320c701c584.jpg","project-media/db658629a07666e885dfe8d1f3ab37da3238dd66.jpg","project-media/65ad3cddf5ca12d43f2a1168985f271e69997aa6.jpg"])
     const archive = new Set(["project-media/b1abfca1ec5a6cb0b4b314e30c4d96bad32bc06b.jpg","project-media/d827244df4ea06c774ac5eff0a0fc79d433e72b2.jpg","project-media/551610d505df37723d745aeff012e4e38f131a2c.jpg","project-media/d90081a135cc80c9464c1b7e762ff6306e82a110.jpg","project-media/77c9b9eeca7d430f2030ae093d9c76c0f53d512f.jpg"])
-    const group = figure => demo.has(figure.dataset.media)?'demo':archive.has(figure.dataset.media)?'archive':'other'
-    const types = [...new Set(figures.map(group))]
-    const labels = {demo:['v10.0','v10.0'],archive:['v8.1 · On device','v8.1 · 实机'],other:['More','其他']}
+    const classify = figure => {
+      const {sourceType,version,media}=figure.dataset
+      const type=sourceType||(demo.has(media)?'demo':archive.has(media)?'device':'other')
+      const v=version||(!sourceType&&demo.has(media)?'v10.0':!sourceType&&archive.has(media)?'v8.1':'')
+      const prefix=v?v+' · ':''
+      if(type==='demo')return {key:'demo/'+v,tab:[prefix+'Simulation',prefix+'模拟'],mark:[prefix+'Simulated data',prefix+'模拟数据']}
+      if(type==='device')return {key:'device/'+v,tab:[prefix+'On device',prefix+'实机'],mark:[prefix+(v==='v8.1'?'Raspberry Pi 5':'On device'),prefix+(v==='v8.1'?'树莓派 5 实机':'实机')]}
+      return {key:'other/'+v,tab:[v||'More',v||'其他']}
+    }
+    const metadata=new Map(figures.map(figure=>[figure,classify(figure)]))
+    const group=figure=>metadata.get(figure).key
+    const types=[...new Set(figures.map(group))]
+    const labels=Object.fromEntries([...metadata.values()].map(entry=>[entry.key,entry.tab]))
     const tabs = document.createElement('div')
     tabs.className='fp-versions'
     menu.append(tabs)
@@ -455,18 +481,20 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
       const caption=figure.querySelector('.media-caption')
       const number=String(figures.slice(0,i+1).filter(f=>group(f)===group(figure)).length).padStart(2,'0')
       const name=document.createElement('span'),index=document.createElement('b')
-      name.textContent=caption.textContent.split(' · ')[0]||'Image '+number
-      name.dataset.z=caption.dataset.z.split(' · ')[0]||'图 '+number
+      const short=document.createElement('span')
+      short.textContent=figure.dataset.shortZh||''
+      name.textContent=figure.dataset.shortEn||caption.textContent.split(' · ')[0]||'Image '+number
+      name.dataset.z=short.innerHTML||caption.dataset.z.split(' · ')[0]||'图 '+number
       index.textContent=number
       button.append(index,name)
       button.onclick=()=>select(i)
       menu.append(button)
-      if(group(figure)!=='other'){
+      const tag=metadata.get(figure).mark
+      if(tag){
         const mark=document.createElement('span')
         mark.className='fp-mark'
-        const mock=group(figure)==='demo'
-        mark.textContent=mock?'v10.0 · Simulated data':'v8.1 · Raspberry Pi 5'
-        mark.dataset.z=mock?'v10.0 · 模拟数据':'v8.1 · 树莓派 5 实机'
+        mark.textContent=tag[0]
+        mark.dataset.z=tag[1]
         caption.before(mark)
       }
       return button
@@ -500,7 +528,19 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
   function show(selector,index){
     sim.querySelectorAll(selector).forEach((el,i)=>el.hidden=i!==index)
   }
+  function pulse(out){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    const fork=find(out?'.fp-out':'.fp-fork')
+    const beam=document.createElementNS('http://www.w3.org/2000/svg','path')
+    beam.setAttribute('d',out?'M0 40H36V80H76M0 120H36V80H76':'M0 80H36V40H76M0 80H36V120H76')
+    beam.setAttribute('pathLength','100')
+    beam.setAttribute('class','sample-pulse')
+    fork.querySelector('.sample-pulse')?.remove()
+    fork.append(beam)
+    setTimeout(()=>beam.remove(),720)
+  }
   function advance(n){
+    if(n)pulse(false)
     step=n
     find('.fp-temp').textContent=['52.0','53.4','55.1','54.6'][n]+' °C'
     find('.fp-count').textContent=base+n
@@ -517,7 +557,7 @@ details>summary:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
     if(closed) advance(matchMedia('(prefers-reduced-motion: reduce)').matches?3:0)
     else {
       if(step<3)advance(3)
-      base+=3
+      base+=3; pulse(true)
       show('[role=status] span',3)
     }
   }
@@ -580,14 +620,13 @@ for(let i=0;i<3;i++){let y=pt(-82,68,32+115*i)[1];html+='<polygon class="pointer
 html+='<circle id="beacon" cx="344" cy="84" r="7"/>'
 $('art').innerHTML=html
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
-let demo=!motionPref.matches,demoTimer=0
+let demo=!motionPref.matches,demoTimer=0,inView=true
 function scheduleRide(delay=1450){
  clearTimeout(demoTimer)
- if(demo&&!document.hidden&&phase==='IDLE')
-   demoTimer=setTimeout(()=>go(pos===3?1:3),delay)
+ if(demo&&inView&&!document.hidden&&phase==='IDLE')demoTimer=setTimeout(()=>go(pos===3?1:3),delay)
 }
 function takeControl(event){
- if(!demo)return
+ if(!demo||event.target?.closest?.('#autoRide,#audioBtn'))return
  demo=false
  clearTimeout(demoTimer)
  if(moving()){
@@ -599,13 +638,24 @@ function takeControl(event){
 }
 $('lab').addEventListener('click',takeControl,true)
 $('try').addEventListener('click',takeControl,true)
+$('autoRide').onclick=()=>{
+ if(demo){takeControl({});return}
+ if(moving()||alarm()||stall)return
+ demo=true;update();scheduleRide(50)
+}
 motionPref.addEventListener('change',e=>{if(e.matches)takeControl(e)})
-document.addEventListener('visibilitychange',()=>{
+function syncDemo(){
  if(!demo)return
- if(document.hidden){clearTimeout(demoTimer);cancelAnimationFrame(raf)}
- else if(moving()){prev=performance.now();raf=requestAnimationFrame(frame)}
+ clearTimeout(demoTimer);cancelAnimationFrame(raf)
+ if(document.hidden||!inView)return
+ if(moving()){prev=performance.now();raf=requestAnimationFrame(frame)}
  else scheduleRide()
-})
+}
+document.addEventListener('visibilitychange',syncDemo)
+if('IntersectionObserver' in window){
+ const visibility=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncDemo()})
+ visibility.observe($('lab'))
+}
 let lastFloor=2,pos=2,target=2,zh=false,from=2,phase='IDLE',elapsed=0,prev=0,stall=false,chime=0,raf=0
 const segments=['M10 5H30','M35 12V28','M35 42V58','M10 65H30','M5 42V58','M5 12V28','M10 35H30']
 document.querySelector('.digit').innerHTML=segments.map(d=>'<path class="seg" d="'+d+'"/>').join('')
@@ -616,6 +666,10 @@ function put(id,t){if($(id).textContent!==t)$(id).textContent=t}
 function update(){
 let active=moving(),halt=alarm(),dir=Math.sign(target-pos),floor=[1,2,3].find(i=>Math.abs(pos-i)<.026)||0
 $('lab').classList.toggle('alarm',halt)
+const ride=$('autoRide')
+ride.disabled=halt||stall||(active&&!demo)
+ride.dataset.running=String(demo)
+put('autoRide',demo?say('Pause demo','暂停演示'):say('Play demo','自动演示'))
 $('lab').classList.toggle('ring',halt||!!chime)
 document.querySelector('.star').style.transform='rotate('+((pos-2)*105)+'deg)'
 Array.from($('ropes').children).forEach((e,i)=>{let x=-13+7*i;e.setAttribute('d','M'+pt(x,0,398)+' L'+pt(x,0,135+(pos-1)*115))})
@@ -623,7 +677,7 @@ $('car').setAttribute('transform','translate(0 '+(-32-(pos-1)*115)+')')
 if(floor)lastFloor=floor
 document.querySelectorAll('.pointer').forEach((l,i)=>{l.classList.toggle('active',i+1===lastFloor);document.querySelectorAll('.floorlabel')[i]?.classList.toggle('active',i+1===lastFloor);$('sw'+i).classList.toggle('lit',i+1===floor)})
 let glyph=halt?'03456':['6','12','01346','01236'][lastFloor]
-document.querySelector('.digit').setAttribute('aria-label',halt?'E':'Level '+lastFloor)
+document.querySelector('.digit').setAttribute('aria-label',halt?say('Error','故障'):say('Level ','楼层 ')+lastFloor)
 syncAudio()
 document.querySelectorAll('.seg').forEach((e,i)=>e.classList.toggle('active',glyph.includes(i)))
 put('state','FSM / '+phase)
@@ -636,7 +690,7 @@ put('fault',stall?say('Release stall','解除卡滞'):say('Simulate stall','模�
 $('fault').setAttribute('aria-pressed',stall);$('fault').disabled=halt||phase==='HOME'
 document.querySelectorAll('.key').forEach(b=>{let on=!halt&&+b.dataset.n===target;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.disabled=halt||(active&&!demo)})
 }
-let ctx,volume,audible=true,alarmLoop=0
+let ctx,volume,audible=false,alarmLoop=0
 function tone(hz,duration,delay=0){
  if(!audible||!ctx||ctx.state!=="running"||document.hidden)return
  const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain()
@@ -695,21 +749,23 @@ document.querySelectorAll('.key').forEach(b=>b.onclick=()=>go(+b.dataset.n))
 $('mode').onclick=()=>$('mode').setAttribute('aria-pressed',$('lab').classList.toggle('eng'))
 $('try').onclick=()=>go(pos===3?1:3)
 const bays=[402,530,658], occupied=[false,false,false]
+let tripEntering=true,tripComplete=false,tripActive=false,tripBay=-1,inspected=-1
 let selected=-1,onSite=0,poses=[null,null,null],free=3,busy=false,phaseP='ready',raised=0
 const labels={out:['Approaching exit','驶向出口'],ready:['Ready','等待车辆'],arrive:['Approaching','车辆接近'],detect:['Vehicle detected','检测到车辆'],open:['Opening gate','抬杆中'],cross:['Gate open','车辆通过'],close:['Closing gate','落杆中'],park:['Parking','驶入车位'],reverse:['Reversing','倒车出库'],full:['Lot full','车位已满'],exit:['Departing','车辆离开']}
 bays.forEach((x,i)=>{
  $('bays').insertAdjacentHTML('beforeend','<path d="M'+(x-58)+' 200V55h116v145" fill="none" stroke="white" stroke-width="3"/><text x="'+x+'" y="135" text-anchor="middle">0'+(i+1)+'</text><rect id="bay'+i+'" x="'+(x-21)+'" y="180" width="42" height="7" fill="#39ed80"/>')
  $('cars').insertAdjacentHTML('beforeend','<use id="car'+i+'" href="#auto" visibility="hidden" color="'+['#edff38','#fff','#ff8768'][i]+'"/>')
 })
-function selectBay(i){if(!busy){selected=i;parking()}}
+function selectBay(i){if(!busy){tripComplete=false;tripEntering=!occupied[i];selected=i;parking()}}
 const sensors=[133,279,...bays]
 sensors.forEach((x,k)=>{
  const id=['A','B','01','02','03'][k],y=k<2?214:53
  $('probes').insertAdjacentHTML('beforeend','<g id="probe'+k+'" transform="translate('+x+' '+y+')"><path class="echo" d="M-8 14 Q0 20 8 14 M-15 21 Q0 32 15 21 M-22 29 Q0 46 22 29" fill="none" stroke="#a9dfff" stroke-width="3"/><rect x="-19" y="-10" width="38" height="20" stroke="black" stroke-width="2" fill="#5ababa"/><circle cx="-9" r="7" fill="#191c2c" stroke="white" stroke-width="2"/><circle cx="9" r="7" fill="#191c2c" stroke="white" stroke-width="2"/><text class="sid" y="-18" text-anchor="middle">'+id+'</text></g>')
  $('ranges').insertAdjacentHTML('beforeend','<div class="row"><span id="labS'+k+'"></span><b id="cm'+k+'"></b></div><div class="read" id="meter'+k+'"><i></i></div>')
  if(k>=2){let i=k-2
- $('hits').insertAdjacentHTML('beforeend','<rect id="hit'+i+'" class="hit" x="'+(x-49)+'" y="63" width="98" height="132"/>')
+ $('hits').insertAdjacentHTML('beforeend','<rect id="hit'+i+'" class="hit" role="button" tabindex="0" x="'+(x-49)+'" y="63" width="98" height="132"/>')
  $('hit'+i).onclick=$('pick'+i).onclick=()=>selectBay(i)
+ $('hit'+i).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectBay(i)}}
  }
 })
 let remote=false
@@ -773,6 +829,7 @@ function hmi(){
  $('meter'+k).classList.toggle('detected',active)
  $('meter'+k).firstChild.style.width=(180-dist)/1.8+'%'
  })
+showReading()
 }
 function place(i,x,y,r){poses[i]=[x,y,r];hmi();let car=$('car'+i);car.setAttribute('visibility','visible');car.setAttribute('transform','translate('+x+' '+y+') rotate('+r+')')}
 function lift(u){
@@ -782,11 +839,11 @@ function lift(u){
  $('greenlight').setAttribute('fill',u===1?'#aaff41':'#324533')
 }
 lift(0)
-function drive(ms,fn){return new Promise(done=>{let t=performance.now();function step(now){let u=Math.max(0,Math.min(1,(now-t)/ms));fn(u*u*(3-2*u));if(u<1)requestAnimationFrame(step);else done()}requestAnimationFrame(step)})}
+function drive(ms,fn){if(motionPref.matches){fn(1);return Promise.resolve()}return new Promise(done=>{let t=performance.now();function step(now){let u=Math.max(0,Math.min(1,(now-t)/ms));fn(u*u*(3-2*u));if(u<1)requestAnimationFrame(step);else done()}requestAnimationFrame(step)})}
 function setP(p){phaseP=p;parking()}
 async function trip(enter){
  if(busy||(remote&&!raised)||selected<0||occupied[selected]===enter)return
- busy=true
+ busy=true;tripEntering=enter;tripComplete=false;tripBay=selected;tripActive=true
  let i=selected,x=bays[i]
  function bend(t){let a=t*Math.PI/2;place(i,x-85+85*Math.sin(a),198+85*Math.cos(a),-90*t)}
  function turn(t){if(t<.7)bend(t/.7);else place(i,x,198-75*(t-.7)/.3,-90)}
@@ -806,11 +863,42 @@ async function trip(enter){
  if(!remote){setP('close');await drive(740,t=>lift(1-t))}
  if(enter){setP('park');await drive(400+(x-410)*3,t=>place(i,279+(x-85-279)*t,283,0));await drive(1550,turn);occupied[i]=true;selected=i}
  else{setP('exit');await drive(950,t=>place(i,133-193*t,283,-180));poses[i]=null;$('car'+i).setAttribute('visibility','hidden')}
- selected=-1;busy=false;setP(occupied.every(Boolean)?'full':'ready')
+ tripComplete=true;tripActive=false;selected=-1;busy=false;setP(occupied.every(Boolean)?'full':'ready')
 }
-
-
+Array.from($('tripSteps').querySelectorAll('button')).forEach((b,i)=>b.onclick=()=>{
+ inspected=inspected===i?-1:i
+ showTrip();showReading()
+})
+function showReading(){
+ if(inspected<0)return
+ const sensor=tripEntering?0:1
+ const values=['spaces','cm'+sensor,'angle','parked']
+ const read=$(values[inspected]).textContent
+ put('tripReading',[read,(sensor?'B · ':'A · ')+read,read,read+' / 3'][inspected])
+}
+function showTrip(){
+ const stages=tripEntering?
+   [['Arrive','驶近'],['Detect','检测'],['Gate','过闸'],['Park','入位']]:
+   [['Back out','倒车'],['Detect','检测'],['Gate','过闸'],['Exit','离场']]
+ const stage=tripActive?({arrive:0,reverse:0,out:0,detect:1,open:1,cross:2,close:2,park:3,exit:3}[phaseP]??-1):tripComplete?4:-1
+ Array.from($('tripSteps').children).forEach((el,i)=>{
+   const button=el.firstElementChild
+   button.textContent=say(...stages[i]);button.setAttribute('aria-expanded',String(i===inspected))
+   el.classList.toggle('complete',i<stage)
+   if(i===stage)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')
+ })
+ $('tripDetail').hidden=inspected<0
+ if(inspected<0)return
+ const notes=[
+  tripEntering?say('Pick a free bay. The count changes only once the car is parked.','先选空位。车辆停稳后，空位数才会减少。'):say('As the car backs out, the bay becomes free before the car leaves the site.','车倒出后，车位先变为空闲。此时车还在场内。'),
+  tripEntering?say('Sensor A measures the distance to the arriving car. The reading is simulated.','入口传感器 A 显示模拟测距。车辆靠近时，读数变小。'):say('Sensor B measures the distance to a car approaching the exit.','出口传感器 B 显示车辆驶向闸门时的模拟测距。'),
+  say('The light turns green at 90°. The on-site count changes when the car passes the gate.','闸杆抬到 90° 时亮绿灯。车通过闸门后，场内车辆数才会变化。'),
+  say('Parked cars occupy bays. The original dashboard tracked P1 and P2. P3 is part of this simulation.','停稳的车辆计入车位占用。原仪表盘有 P1、P2，网页模拟增加了 P3。')
+ ]
+ put('tripNote',notes[inspected])
+}
 function parking(){
+ showTrip()
  free=occupied.filter(x=>!x).length
  hmi()
  occupied.forEach((v,i)=>{
@@ -818,12 +906,15 @@ function parking(){
  $('pick'+i).style.setProperty('--light',v?'#ff3838':'#39ed80')
  $('pick'+i).disabled=busy
  $('pick'+i).setAttribute('aria-pressed',chosen)
+ $('hit'+i).setAttribute('aria-pressed',chosen)
  $('pick'+i).setAttribute('aria-label',say('Select bay ','选择车位 ')+(i+1)+(v?say(' occupied',' 已占用'):say(' free',' 空位')))
  $('hit'+i).setAttribute('aria-disabled',busy)
+ $('hit'+i).setAttribute('aria-label',$('pick'+i).getAttribute('aria-label'))
  $('hit'+i).classList.toggle('sel',chosen)
  })
  put('spaces',free+(zh?' / 3 空位':' / 3 FREE'))
- put('parkstate',busy?labels[phaseP][zh?1:0]:selected<0?(free?say('Select a bay','请选择车位'):say('Full · Select a car','满位 · 请选择车辆')):'0'+(selected+1)+(occupied[selected]?say(' / Occupied',' · 已占用'):say(' / Free',' · 空位')))
+ showReading()
+ put('parkstate',busy?labels[phaseP][zh?1:0]:tripComplete?'0'+(tripBay+1)+(tripEntering?say(' / Parked',' · 已停稳'):say(' / Departed',' · 已离场')):selected<0?(free?say('Select a bay','请选择车位'):say('Full · Select a car','满位 · 请选择车辆')):'0'+(selected+1)+(occupied[selected]?say(' / Occupied',' · 已占用'):say(' / Free',' · 空位')))
  $('gate').disabled=busy||selected<0||occupied[selected];$('leave').disabled=busy||selected<0||!occupied[selected]
  put('tbHint',remote?say('Remote mode · Use the lock to open or close the gate. Switch off Remote Mode to return to automatic control.','远程模式 · 点击锁形按钮开关闸门。关闭远程模式可恢复自动控制。'):say('Automatic mode · Select a bay above to move a car. Click Remote Mode for manual gate control. Simulated readings only.','自动模式 · 在上方选车位让车辆进出。点击「远程模式」可手动控制闸门。读数均为模拟值。'))
  if(remote&&!raised&&!busy){
@@ -840,16 +931,11 @@ const bayNote=document.createElement('p')
 bayNote.dataset.z='ThingsBoard 备份中有两个车位（P1、P2）。下方网页演示扩展到三个车位，独立运行。'
 bayNote.textContent='The ThingsBoard backup covers two bays (P1 and P2). This standalone web simulation adds a third bay.'
 bayNote.style.cssText='border-top:1px solid;padding-top:14px;font-size:16px;line-height:1.5'
-$('lot').before(bayNote)
-function locateProject(){
- const id=location.hash==='#dashboard'?'parking':location.hash==='#finpulse'?'yu-monitor':location.hash.slice(1)
- if(['parking','lift','yu-monitor'].includes(id))document.getElementById(id)?.scrollIntoView({behavior:'instant'})
-}
-locateProject()
-addEventListener('hashchange',locateProject)
+bayNote.className='bay-note';$('lot').before(bayNote)
+
 $('lang').onclick=()=>{zh=!zh;document.documentElement.lang=zh?'zh':'en';document.querySelector('.brand').setAttribute('aria-label',zh?'孙泽宇':'Felix Sun');document.title=zh?'孙泽宇 — 自动化与控制':'Felix Sun — Automation & Controls';document.querySelectorAll('[data-z]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=zh?e.dataset.z:e.dataset.en});document.querySelectorAll('[data-z-aria]').forEach(e=>{if(!e.dataset.enAria)e.dataset.enAria=e.getAttribute('aria-label')||'';e.setAttribute('aria-label',zh?e.dataset.zAria:e.dataset.enAria)});document.querySelectorAll('.project-media figure').forEach(f=>{const img=f.querySelector('img'),label=f.querySelector('.media-caption');if(img&&label?.textContent)img.alt=label.textContent});$('lang').textContent=zh?'EN':'中文';update();parking()}
 function clock(){$('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit'})+' ET'}
-enableAudio();scheduleRide(850);parking();update();clock();setInterval(clock,10000)
+scheduleRide(850);parking();update();clock();setInterval(clock,10000)
 function profileLinks(){document.querySelectorAll('a[href^="contact.html"]').forEach(a=>a.href=zh?'contact.html?lang=zh':'contact.html');document.querySelectorAll('a[href^="about.html"]').forEach(a=>a.href=zh?'about.html?lang=zh':'about.html')}
 $('lang').addEventListener('click',profileLinks)
 if(new URLSearchParams(location.search).get('lang')==='zh')$('lang').click()

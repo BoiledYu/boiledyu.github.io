@@ -19,17 +19,28 @@ function journalView(root,entries,preview=false){
  const formatter=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
  const rows=entries.map(entry=>({...entry,stamp:formatter.format(new Date(entry.publishedAt))}))
  const state=root.filters??={topic:'',month:'',q:'',limit:3}
+ state.expanded??=new Set()
+ state.selected??=new Map()
+ const project=!preview&&document.querySelector('#yu-monitor [data-journal-entry]')
+ const related=project&&rows.find(r=>r.id===project.dataset.journalEntry)
+ if(project){
+   const links=project.closest('details').querySelector('.fp-links')
+   links.querySelector('.j-related')?.remove()
+   if(related)add(links,'a','j-related',t('读开发日记 ↓','Read the journal ↓')).href='#entry-'+related.id
+ }
  root.replaceChildren()
  const head=add(root,'div','j-head')
  add(head,'h2','',t('工程日记','Engineering Journal'))
  const counter=add(head,'div','j-counter')
- add(counter,'span','',t('记录','ENTRIES'))
+ add(counter,'span','',t('记录',rows.length===1?'ENTRY':'ENTRIES'))
  add(counter,'b','',String(rows.length).padStart(2,'0'))
  if(!rows.length){
    add(root,'p','j-blank',t('还没有公开的记录。','No entries published yet.'))
    return
  }
  const bar=add(root,'div','j-bar'),tabs=add(bar,'div','j-tabs')
+ bar.hidden=rows.length<2
+ if(bar.hidden)state.topic=state.q=state.month=''
  const topics=['',...new Set(rows.map(r=>r.category))]
  for(const k of topics){
    const btn=button(tabs,'',k?category(k):t('全部','All'),()=>{state.topic=k;filter()})
@@ -54,18 +65,31 @@ function journalView(root,entries,preview=false){
  const zoomBar=add(light,'div','j-zoom-bar')
  const prev=button(zoomBar,'','←',()=>show(-1)),number=add(zoomBar,'span')
  const next=button(zoomBar,'','→',()=>show(1))
+ prev.setAttribute('aria-label',t('上一张','Previous photo'))
+ next.setAttribute('aria-label',t('下一张','Next photo'))
+ number.setAttribute('aria-live','polite')
  button(zoomBar,'',t('关闭 ×','Close ×'),()=>light.close())
  const photo=add(light,'img'),caption=add(light,'p')
- let album=[],idx=0
+ let album=[],idx=0,selectZoomed
  function show(step){
    idx=(idx+step+album.length)%album.length
    photo.src=album[idx].path
    caption.textContent=photo.alt=pick(album[idx].caption)
    number.textContent=(idx+1)+' / '+album.length
    prev.disabled=next.disabled=album.length===1
+   selectZoomed?.(idx)
  }
  light.onkeydown=e=>{if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)}
  light.onclick=e=>{if(e.target===light)light.close()}
+ let touch
+ photo.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null}
+ photo.ontouchcancel=()=>{touch=null}
+ photo.ontouchend=e=>{
+   if(!touch||e.touches.length)return
+   const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY
+   touch=null
+   if(Math.abs(dx)>45&&Math.abs(dx)>1.6*Math.abs(dy))show(dx>0?-1:1)
+ }
  function draw(row){
    const article=add(list,'article','j-entry')
    article.id='entry-'+row.id
@@ -99,25 +123,39 @@ function journalView(root,entries,preview=false){
    content.lang=lang?'en':'zh'
    add(content,'h3','',row.title[lang])
    const p=add(content,'p','',row.body[lang])
-   if(!preview&&p.textContent.length>520){
-     p.textContent=row.body[lang].slice(0,500)+'…'
-     const expand=button(content,'j-read',t('展开全文 ↓','Read more ↓'),()=>{
-       const open=expand.getAttribute('aria-expanded')!=='true'
-       expand.setAttribute('aria-expanded',String(open))
-       p.textContent=open?row.body[lang]:row.body[lang].slice(0,500)+'…'
-       expand.textContent=open?t('收起 ↑','Show less ↑'):t('展开全文 ↓','Read more ↓')
-       if(!open)article.scrollIntoView()
-     })
-     expand.setAttribute('aria-expanded','false')
-   }
+   const full=row.body[lang],cut=lang?300:135
+   const roll=!preview&&full.length>cut+30
+   const actions=add(content,'div','j-actions')
+   let note
    if(row.lesson[lang]){
-     const note=add(content,'div','j-note')
+     note=add(content,'div','j-note')
      add(note,'strong','',t('收获','Takeaway'))
      add(note,'p','',row.lesson[lang])
    }
+   if(roll){
+     const paragraph=full.lastIndexOf('\n',cut)
+     const compact=paragraph>cut*.42?full.slice(0,paragraph).trim():
+       Array.from(full).slice(0,cut).join('').replace(lang?/\s+\S*$/:/\s+$/,'')+'…'
+     const expand=button(actions,'j-read','',()=>{
+       const open=!state.expanded.has(row.id)
+       if(open)state.expanded.add(row.id)
+       else state.expanded.delete(row.id)
+       sync()
+       if(!open)article.scrollIntoView()
+     })
+     function sync(){
+       const open=state.expanded.has(row.id)
+       expand.setAttribute('aria-expanded',String(open))
+       expand.textContent=open?t('收起全文 ↑','Show less ↑'):t('阅读全文 ↓','Read full entry ↓')
+       p.textContent=open?full:compact
+       if(note)note.hidden=!open
+     }
+     sync()
+   }
+   if(related===row)add(actions,'a','j-project',t('查看 FinPulse ↑','Explore FinPulse ↑')).href='#finpulse'
    if(!row.media.length)return
    const gallery=add(grid,'div','j-gallery')
-   const main=button(gallery,'j-main','',()=>{album=row.media;idx=active;show(0);light.showModal()})
+   const main=button(gallery,'j-main','',()=>{album=row.media;idx=active;selectZoomed=select;show(0);light.showModal()})
    main.setAttribute('aria-label',t('放大照片','Enlarge photo'))
    const image=add(main,'img'),badge=add(main,'span')
    image.loading='lazy'
@@ -125,7 +163,7 @@ function journalView(root,entries,preview=false){
    const strip=add(gallery,'div','j-strip')
    let active=0
    function select(i){
-     active=i;image.src=row.media[i].path
+     active=i;state.selected.set(row.id,i);image.src=row.media[i].path
      desc.textContent=pick(row.media[i].caption)
      image.alt=desc.textContent||row.title[lang]
      badge.textContent=(row.media.length>1?(i+1)+' / '+row.media.length+'  ':'')+'↗'
@@ -136,7 +174,7 @@ function journalView(root,entries,preview=false){
      const img=add(thumb,'img');img.alt=pick(m.caption)||t('照片 ','Photo ')+(i+1)
      img.loading='lazy';img.src=m.path
    })
-   select(0)
+   select(Math.min(state.selected.get(row.id)||0,row.media.length-1))
  }
  function render(){
    const query=state.q.trim().toLowerCase()
@@ -166,7 +204,9 @@ function journalView(root,entries,preview=false){
      state.topic=state.q=state.month=input.value=month.value=''
      state.limit=target+1;render()
    }
-   document.getElementById('entry-'+rows[target].id)?.scrollIntoView({behavior:'instant'})
+   const entry=document.getElementById('entry-'+rows[target].id)
+   entry?.querySelector('.j-read[aria-expanded="false"]')?.click()
+   entry?.scrollIntoView({behavior:'instant'})
  }
  render()
 }
@@ -188,8 +228,12 @@ function journalView(root,entries,preview=false){
    }catch{
      entries=null
      const retry=document.createElement('button')
-     retry.textContent='重新加载日记 / Retry journal ↻'
-     retry.onclick=load;root.replaceChildren(retry)
+     const label=()=>{retry.textContent=document.documentElement.lang==='zh'?'重新加载日记 ↻':'Retry journal ↻'}
+     label()
+     retry.className='j-retry'
+     document.getElementById('lang').addEventListener('click',label)
+     retry.onclick=()=>{document.getElementById('lang').removeEventListener('click',label);load()}
+     root.replaceChildren(retry)
    }
  }
  load()
