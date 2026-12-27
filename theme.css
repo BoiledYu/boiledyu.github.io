@@ -90,14 +90,352 @@ body > header:not(:has(#theme-toggle))::after { content:""; flex:0 0 var(--switc
   #theme-toggle,body > header:not(:has(#theme-toggle))::after { display:none }
 }
 
-/* Match the photo index to the paper site. The full-screen viewer keeps a dark matte. */
+/* Daylight. Keep the paper, ink, signal colours and technical drawings independent. */
 @media screen {
-  [data-theme=light] body:has(#fishStar) { background:#f5f4ef; color:#101010 }
-  [data-theme=light] body:has(#fishStar) :is(.logo .accent,#fishStar,figcaption span:first-child,header a:hover,header button:hover) { color:#193bf1 }
-  [data-theme=light] body:has(#fishStar) :is(.note,figure .exif,.empty) { color:#4c4e56 }
-  [data-theme=light] body:has(#fishStar) header { border-color:#101010 }
-  [data-theme=light] body:has(#fishStar) :is(header,main) :focus-visible { outline-color:#193bf1 }
-  [data-theme=light] .works figure button:not(.failed) { background:#e9e8e2 }
+  :root[data-theme=light] {
+    color-scheme:light;
+    --paper:#f9f8f2;
+    --ink:#14223b;
+    --body-ink:#33445d;
+    --quiet:#50637b;
+    --rule:#b6c3d1;
+    --edge-day:#72859d;
+    --field:#e9eff7;
+    --card-day:#fffefa;
+    --blue:#164cc4;
+    --acid:#e0f868;
+    --sun:#e06e09;
+    --sun-core:#ffcf50;
+    --navy:#10264a;
+    --blue-wash:#e2edff;
+    --panel-day:#0c2040;
+    --panel-edge:#415a7e;
+    --panel-text:#c4d7ef;
+    --panel-raised:#1c3559;
+    --shade-day:#0a1d3abf;
+    --switch-face:var(--card-day);
+    --switch-ink:var(--navy);
+    --switch-selected:var(--blue);
+    --switch-on:#ffe074;
+    --switch-line:var(--navy);
+    --switch-hover:var(--blue);
+    --mesh:#afd5ff10;
+    --board:radial-gradient(ellipse at 50% 43%,#2057c6 0%,#1d50bf 49%,#123e9d 100%);
+    --stripe:repeating-linear-gradient(-55deg,currentColor 0 2px,transparent 2px 7px);
+    accent-color:var(--blue);
+    background:var(--paper);
+    color:var(--ink)
+  }
+  [data-theme=light] :is(#lab,#lot,.art,#projects > h2,#journal .j-head,#replay) {
+    --grid:linear-gradient(var(--mesh) 1px,transparent 1px) center/48px 48px,
+           linear-gradient(90deg,var(--mesh) 1px,transparent 1px) center/48px 48px;
+  }
+  [data-theme=light] body { color:var(--ink); background:var(--paper) }
+  [data-theme=light] body::after { opacity:.042 }
+  [data-theme=light] ::selection { background:var(--acid); color:var(--ink) }
+  [data-theme=light] body > header {
+    color:var(--ink); background:var(--paper); border-color:var(--navy);
+    box-shadow:inset 0 -1px #ffffffa6
+  }
+  [data-theme=light] body > header nav a { color:var(--body-ink) }
+  [data-theme=light] body > header nav a:is([aria-current],:hover,:focus-visible),
+  [data-theme=light] :is(body,#main) > footer a:hover { color:var(--blue) }
+  [data-theme=light] body > header nav a::after { background:var(--blue) }
+  [data-theme=light] body > header #lang { color:var(--navy); border-color:var(--edge-day) }
+  [data-theme=light] body > header #lang:hover { background:var(--blue-wash); color:var(--blue); border-color:var(--blue) }
+  [data-theme=light] .brand :is(#sun,.yu-mark) { color:var(--blue) }
+  [data-theme=light] .brand .yu-mark circle { fill:var(--paper) }
+  [data-theme=light] .brand .yu-mark path:last-child { stroke:var(--paper) }
+  [data-theme=light] :is(.hero,#profile,#about,#bio,body > footer,#main > footer) { border-color:var(--navy) }
+  [data-theme=light] body :is(a,button,input,summary,select) { -webkit-tap-highlight-color:#1c58cd26 }
+  [data-theme=light] body :is(a,button,summary,input,select):focus-visible { outline-color:var(--blue) }
+  [data-theme=light] body :is(#lab,#lot,.art,.rig,.fp-sim,.ym-plot) :focus-visible { outline-color:var(--acid) }
+
+  /* The sun and the moon share the original draggable target, spring and rays. */
+  [data-theme=light] .hero .eyebrow { color:var(--quiet) }
+  [data-theme=light] .eyebrow::before { background:var(--blue) }
+  [data-theme=light] .eyebrow .discipline { order:2; color:var(--blue) }
+  [data-theme=light] .eyebrow::after {
+    content:""; flex:1; height:7px; margin-inline:5px; color:#99abc0;
+    background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6px) right/37px 100% no-repeat,
+               linear-gradient(var(--rule),var(--rule)) left center/calc(100% - 45px) 1px no-repeat
+  }
+  @media (max-width:359px) {
+    [data-theme=light] .eyebrow::after { display:none }
+  }
+  [data-theme=light] .name .sun-drag .star { fill:var(--sun) }
+  [data-theme=light] .name .sun-face::after {
+    content:""; position:absolute; inset:28%; border-radius:50%; background:var(--sun-core);
+    box-shadow:0 0 0 .018em var(--sun)
+  }
+  [data-theme=light] .name .sun-home::before,
+  [data-theme=light] .name .sun-home::after { background:var(--sun) }
+  [data-theme=light] .name .pulling .sun-drag::after { background:var(--navy) }
+  @media (prefers-reduced-motion:reduce) {
+    [data-theme=light] .name .sun-drag:active .star { fill:var(--ink) }
+    [data-theme=light] .name .sun-drag:active .sun-face::after { background:var(--acid); box-shadow:none }
+  }
+  [data-theme=light] #intro { color:var(--body-ink) }
+  [data-theme=light] .strip { color:var(--quiet); border-color:var(--rule) }
+  [data-theme=light] #time { color:var(--blue) }
+  [data-theme=light] .strip #time:not(:empty)::before {
+    content:""; display:inline-block; width:6px; height:6px; margin:0 8px 2px 0;
+    border-radius:50%; background:#107963; box-shadow:0 0 0 3px #c8e8dd
+  }
+  [data-theme=light] :is(.links a,.actions a,button.copy) { border-color:var(--edge-day); background:var(--card-day) }
+  [data-theme=light] :is(.links a:first-child,.actions a:first-child) { background:var(--navy); color:white; border-color:var(--navy) }
+  [data-theme=light] .links b { color:var(--blue) }
+  [data-theme=light] .links a:first-child b { color:var(--acid) }
+  [data-theme=light] :is(.links a:hover,.actions a:hover,button.copy:hover,button.copy.done) {
+    background:var(--acid); border-color:var(--ink); color:var(--ink); box-shadow:3px 3px var(--navy)
+  }
+  [data-theme=light] .links a:hover b { color:inherit }
+
+  /* Project index. The diagonal ticks mark the entry to the replay picker. */
+  [data-theme=light] #projects.showcase > h2 {
+    --mesh:#b0d7ff0e;
+    background:var(--grid),linear-gradient(115deg,#0d203e,#153564);
+    color:white
+  }
+  [data-theme=light] .replay-link { color:var(--navy) }
+  [data-theme=light] #projects > .rp-all { position:relative }
+  @media (min-width:850px) {
+    [data-theme=light] #projects > .rp-all::after {
+      content:""; position:absolute; right:calc(100% + 20px); width:55px; height:16px;
+      background:var(--stripe); color:#91acd1; pointer-events:none
+    }
+  }
+  [data-theme=light] .replay-link:is(:hover,:focus-visible) { color:var(--blue); background:white }
+  [data-theme=light] #projects.showcase > details { border-color:var(--rule) }
+  [data-theme=light] .showcase .contribution { color:var(--body-ink) }
+  [data-theme=light] .showcase :is(.work-more,.work-slot) { border-color:var(--edge-day); background:var(--card-day) }
+  [data-theme=light] .work-cover { background:repeating-linear-gradient(135deg,#174dc0 0 12px,#285ac8 12px 24px) }
+  [data-theme=light] .work-cover .number:only-child { background:var(--blue) }
+  [data-theme=light] .showcase summary:is(:hover,:focus-visible) .work-cover { border-color:var(--blue) }
+  [data-theme=light] .showcase :is(summary:hover .work-more,.work-launch:hover,.work-close:hover) {
+    background:var(--acid); color:var(--ink); border-color:var(--navy); box-shadow:3px 3px var(--navy)
+  }
+  [data-theme=light] #projects .inset { color:var(--body-ink); background:var(--field); border-color:var(--rule); border-left-color:var(--blue) }
+  [data-theme=light] #projects .build-gallery figure > div { background:var(--field) }
+
+  /* Project sheet and its Studio preview share the work-view palette. */
+  [data-theme=light] #projects.work-index {
+    --pv-rule:var(--rule); --pv-rail:var(--edge-day); --pv-head:#e6edf7
+  }
+  [data-theme=light] #projects .work-sheet { background:var(--card-day) }
+  [data-theme=light] .work-sheet::backdrop { background:var(--shade-day) }
+  @media (min-width:901px) {
+    [data-theme=light] #projects .work-sheet { box-shadow:7px 7px 0 #071a3c99 }
+    [data-theme=light] #projects .work-sheet[aria-modal=true] { box-shadow:7px 7px 0 #071a3c99,0 0 0 100vmax var(--shade-day) }
+  }
+  [data-theme=light] .work-sheet .pv-number { color:var(--ink); border-color:var(--navy) }
+  [data-theme=light] #projects .pv-line { background:var(--card-day) }
+  [data-theme=light] #projects .pv-tab[aria-selected=true] { --tab-face:var(--blue-wash); color:var(--blue); background:var(--tab-face) }
+  [data-theme=light] #projects .pv-tab[aria-selected=false]:hover { --tab-face:var(--field); background:var(--tab-face) }
+  /* Use the existing gap as a click target without changing the measured tab widths. */
+  [data-theme=light] #projects .pv-tabs[data-grid=""] .pv-tab {
+    --overhang:clamp(-14px,-1vw,-6px); isolation:isolate
+  }
+  [data-theme=light] #projects .pv-tabs[data-grid=""] .pv-tab::before {
+    content:""; position:absolute; inset:0 var(--overhang); z-index:-1; background:var(--tab-face,transparent)
+  }
+  [data-theme=light] #projects .pv-tabs[data-grid=""] .pv-tab[aria-selected=true]::after { inset-inline:var(--overhang) }
+  [data-theme=light] #projects .pv-tabs[data-grid=""] .pv-tab:focus-visible { outline-color:transparent }
+  [data-theme=light] #projects .pv-tabs[data-grid=""] .pv-tab:focus-visible::before { outline:2px solid var(--blue); outline-offset:-2px }
+  [data-theme=light] #projects :is(.pv-share,.pv-close,.pv-lang):hover { background:#f8fbff; color:var(--blue) }
+  [data-theme=light] #projects :is(.pv-copy p:not(.bay-note),.pv-narrative p) { color:var(--body-ink) }
+  [data-theme=light] #projects .pv-actions .replay-link:not(:hover) { background:#edf4ff }
+  [data-theme=light] #projects .pv-film button { border-color:var(--edge-day) }
+  [data-theme=light] #projects .pv-film .pv-thumb[aria-pressed=true] { background:var(--blue-wash) }
+  [data-theme=light] #projects .pv-pin:not([aria-pressed=true])::before { background:var(--navy) }
+  [data-theme=light] #projects .pv-pins-toggle { border-color:var(--edge-day) }
+  [data-theme=light] #projects .pv-pins-toggle:is(:hover,[aria-pressed=true]) { color:var(--ink); border-color:var(--ink) }
+
+  /* Blue drafting grid. The linework is a background, not a layer over the model. */
+  [data-theme=light] :is(#lab,#lot,.art) {
+    color:white; border-color:var(--navy); background:var(--grid),var(--board)
+  }
+  [data-theme=light] #lab::before { opacity:.55 }
+  [data-theme=light] :is(#lab,#lot) > .row > span:first-child { color:#e0eeff }
+  [data-theme=light] :is(#lab,#lot,#replay,#yu-monitor,.art,.rig) [fill="#edff38"] { fill:var(--acid) }
+  [data-theme=light] :is(#lab,#lot,#replay,.art,.rig) [stroke="#edff38"] { stroke:var(--acid) }
+  [data-theme=light] :is(#art,#re-art) :is([fill="#faf8ec"],[fill="#eeeeec"]) { fill:#f9fbff }
+  [data-theme=light] :is(#art,#re-art) :is([fill="#252942"],[fill="#20253b"]) { fill:#243a60 }
+  [data-theme=light] :is(#art,#re-art) :is([fill="#111120"],[fill="#192b38"],[fill="#233950"]) { fill:#0c1c37 }
+  [data-theme=light] :is(#art,#re-art) [fill="#cbd73a"] { fill:#a6c449 }
+  [data-theme=light] :is(#art,#re-art) [fill="#faffae"] { fill:#f1ffc7 }
+  [data-theme=light] #lab.eng .lit polygon { fill:var(--sun-core) }
+  [data-theme=light] #lab .floor { background:transparent }
+  [data-theme=light] #lab .key {
+    color:white; background:#113a99; border-color:#b2d6ff; box-shadow:3px 3px #09296899
+  }
+  [data-theme=light] #lab .key.on,
+  [data-theme=light] #lab #fault[aria-pressed=true], [data-theme=light] #lab.alarm #reset {
+    background:var(--acid); color:var(--navy); border-color:var(--acid)
+  }
+  [data-theme=light] #lab .digit {
+    background:#0b1d40; border-color:#b2d6ff; box-shadow:inset 0 0 0 3px #162e59,3px 3px #09296888
+  }
+  [data-theme=light] #lab .seg:not(.active) { stroke:#243b5e }
+  [data-theme=light] #lab .seg.active { filter:drop-shadow(0 0 3px #def9657a) }
+  [data-theme=light] #lab.alarm .seg.active { stroke:#ff7968; filter:drop-shadow(0 0 3px #ff706c80) }
+  [data-theme=light] #lab :is(figcaption,.panel),[data-theme=light] #lot .parkbar { border-color:#a1ccff94 }
+  [data-theme=light] #lab :is(#reset,#fault) { color:white; background:#10388691; border-color:#b2d6ff }
+  [data-theme=light] #lab :is(.key,#reset,#fault):enabled:not(.on,[aria-pressed=true]):hover { color:var(--navy); background:white }
+  [data-theme=light] #lab #stop {
+    background:#fff1e8; color:#a12619; border-color:#fff1e8; box-shadow:2px 2px #0a286d
+  }
+  [data-theme=light] #lab #stop::before { background:#dd3524 }
+  [data-theme=light] #lab #stop:hover, [data-theme=light] #lab.alarm :is(#stop,#status),
+  [data-theme=light] #replay .rp-alarm[data-alert=true] {
+    background:#b6241a; border-color:#ffbbb0; color:white
+  }
+  [data-theme=light] #lab #stop:active { box-shadow:none }
+  [data-theme=light] #lab #stop:hover::before, [data-theme=light] #lab.alarm #stop::before { background:currentColor }
+  [data-theme=light] #lab #audioBtn line[stroke-width="9"] { stroke:#1547ab }
+  [data-theme=light] #lab #autoRide { text-decoration-color:#c1d8ff }
+  [data-theme=light] #lab .build-link:hover { color:var(--acid) }
+
+  /* Keep sensor states, occupancy and fault colours independent of the trim. */
+  [data-theme=light] :is(#yard,#re-yard) [color="#edff38"] { color:var(--acid) }
+  [data-theme=light] :is(#yard,#re-yard) [fill="#252738"] { fill:#213451 }
+  [data-theme=light] :is(#yard,#re-yard) :is([fill="#080d28"],[fill="#111b31"],[fill="#191c2c"]) { fill:#0b1d39 }
+  [data-theme=light] #yard .near .echo { stroke:var(--acid) }
+  [data-theme=light] #lot .parkbar button { color:var(--ink); border-color:var(--navy) }
+  [data-theme=light] #lot .parkbar .pick { background:var(--panel-day); color:white; border-color:#c4ddff }
+  [data-theme=light] #lot .parkbar .pick[aria-pressed=true] { background:var(--acid); color:var(--navy); border-color:var(--acid) }
+  [data-theme=light] #lot .hit.sel:not([aria-disabled=true],:focus-visible) { stroke:var(--acid) }
+  [data-theme=light] #lot .parkbar button:enabled:hover { outline:2px solid white; outline-offset:2px }
+  [data-theme=light] #hmi, [data-theme=light] #tripDetail:not([hidden]) { background:var(--panel-day); color:white }
+  [data-theme=light] #hmi { box-shadow:inset 0 0 0 1px #6c9fe9,4px 4px #0a2a6e99 }
+  [data-theme=light] #hmi .row { border-color:var(--panel-edge) }
+  [data-theme=light] #hmi small { color:var(--panel-text) }
+  [data-theme=light] #hmi .read { background:var(--panel-raised) }
+  [data-theme=light] #hmi .read i { background:#83b6ff }
+  [data-theme=light] #hmi strong { color:var(--acid) }
+  [data-theme=light] #hmi .detected i { background:var(--acid) }
+  [data-theme=light] #tb { background:#e1e9f3; color:var(--ink); border-color:var(--rule) }
+  [data-theme=light] #tb :is(header,footer,.tbValue,.tbControl) { background:#fbfdff }
+  [data-theme=light] #tb :is(.tbGrid,.tbTop) > :not(.tbTop) { box-shadow:0 2px 4px #233f6533 }
+  [data-theme=light] #tb :is(.tbGrid,.tbTop) > :not(.tbValue,.tbControl,.tbTop), [data-theme=light] #tb #tbMode {
+    background:#f1f6fc; color:var(--body-ink)
+  }
+  [data-theme=light] #tb header span { color:var(--quiet) }
+  [data-theme=light] #tb :is(.tbLamp,#tbMode) i:not(.on) { background:radial-gradient(#627589,#354660 68%,#0d2136) }
+  [data-theme=light] #tb .tbValue b { color:var(--blue) }
+
+  /* Signal checks and FinPulse plots use a darker instrument surface. */
+  [data-theme=light] #projects .slide-select:not(.ym-switch) {
+    --marker:var(--blue); --fg:var(--ink);
+    background:var(--field); border-color:var(--edge-day)
+  }
+  [data-theme=light] #projects .ym-switch {
+    --marker:var(--acid); --active:var(--navy);
+    background:var(--panel-raised); border-color:var(--panel-edge)
+  }
+  [data-theme=light] #projects .ym-case > .replay-link:not(:hover) { color:var(--ink); border-color:var(--navy) }
+  [data-theme=light] :is(.fp-sim,#yu-monitor .ym-plot,.rig) { background:var(--panel-day); color:white; border-color:var(--navy) }
+  [data-theme=light] :is(.fp-heading,.fp-data,.ym-axis,.instrument small,.sample-time,.chart-times) { color:var(--panel-text) }
+  [data-theme=light] :is(.fp-data div,.instrument,.bits div) { background:var(--panel-raised); border-color:var(--panel-edge) }
+  [data-theme=light] :is(.fp-controls,.gap-probe,.rig-title) { border-color:var(--panel-edge) }
+  [data-theme=light] :is(.test-result,.clock,.connection span,.bits span,#yu-monitor .ym-plot p) { color:#e6eeff }
+  [data-theme=light] .fp-map .fp-fork .sample-pulse { stroke:var(--acid) }
+  [data-theme=light] .bits { background:var(--panel-edge) }
+  [data-theme=light] .rig button:not(:hover) { border-color:#9bb9df }
+  [data-theme=light] #yu-monitor .ym-more { border-color:var(--rule) }
+
+  /* Journal. Warm category labels and a blue timeline on the reading surface. */
+  [data-theme=light] #journal { --jpaper:var(--paper); --jblue:var(--blue); --jlime:var(--acid); color:var(--ink) }
+  [data-theme=light] #journal .j-head {
+    --mesh:#daebff12;
+    background:var(--grid),linear-gradient(108deg,#143c9a,#1c57cb 77%,#1948ae);
+    color:white; border-color:var(--navy)
+  }
+  [data-theme=light] #journal :is(.j-bar,.j-entry,.j-body,.j-entry + .j-entry time),
+  [data-theme=light] #journal .j-entry + .j-entry .j-body::after { border-color:var(--rule) }
+  [data-theme=light] #journal :is(.j-bar button,.j-tools select,.j-tools input) {
+    color:var(--body-ink); background:var(--card-day); border-color:var(--edge-day)
+  }
+  [data-theme=light] #journal .j-tools input::placeholder { color:var(--quiet) }
+  [data-theme=light] #journal .j-bar button[aria-pressed=true],
+  [data-theme=light] #journal :is(.j-end button,.j-read,.j-retry) {
+    background:var(--navy); color:white; border-color:var(--navy)
+  }
+  [data-theme=light] #journal .j-bar button[aria-pressed=true] { color:var(--acid) }
+  [data-theme=light] #journal .j-read[aria-expanded=true] { color:var(--blue); background:var(--blue-wash); border-color:var(--blue) }
+  [data-theme=light] #journal :is(.j-bar button,.j-end button,.j-read,.j-retry):hover {
+    background:var(--acid); color:var(--navy); border-color:var(--navy)
+  }
+  [data-theme=light] #journal :is(time span,.j-meta small,.j-caption) { color:var(--quiet) }
+  [data-theme=light] #journal :is(.j-body,time)::before { border-color:var(--navy) }
+  [data-theme=light] #journal .j-meta span { color:#663c0d; border-color:#b67729; background:#ffe4aa }
+  [data-theme=light] #journal .j-copy p { color:var(--body-ink) }
+  [data-theme=light] #journal .j-note { background:#eaf1ff; padding-block:12px; padding-right:16px }
+  [data-theme=light] #journal .j-main { border-color:var(--navy); background:var(--field) }
+  [data-theme=light] #journal .j-main span { background:var(--navy) }
+  [data-theme=light] #journal .j-meta a:hover { text-decoration:underline; text-underline-offset:4px }
+  [data-theme=light] #journal .j-strip button:hover { border-color:var(--blue) }
+
+  /* Both the scenario picker and the signal player load their layout on demand. */
+  [data-theme=light] #replay {
+    --line:2px solid var(--navy); background:var(--paper); color:var(--ink);
+    scrollbar-color:var(--edge-day) var(--field)
+  }
+  @media (min-width:801px) {
+    [data-theme=light] #replay { box-shadow:7px 7px 0 #071a3c99 }
+  }
+  [data-theme=light] #replay::backdrop { background:var(--shade-day) }
+  [data-theme=light] #replay .rp-head { background:var(--navy) }
+  [data-theme=light] #replay :is(#rp-close,#rp-all) { border-color:var(--panel-edge) }
+  [data-theme=light] #replay :is(#rp-total,.rp-trace-bar small,.rp-projects button:not([aria-pressed=true])) { color:var(--panel-text) }
+  [data-theme=light] #replay[data-case=menu] {
+    --tile:var(--card-day); --tile-edge:var(--navy); --hair:var(--rule);
+    --hint:var(--quiet); --board-bg:var(--grid),var(--board)
+  }
+  [data-theme=light] #replay .rp-number { color:var(--ink); border-color:var(--navy) }
+  [data-theme=light] #replay .rp-scene { background:var(--grid),var(--board) }
+  [data-theme=light] #replay :is(.rp-alarm,.rp-graph,.rp-node,.rp-traces) { background:var(--panel-day); border-color:var(--navy) }
+  [data-theme=light] #replay .rp-floor :is([fill="#11132a"],[fill="#181d36"]) { fill:var(--panel-day) }
+  [data-theme=light] #replay .rp-graph [fill="#2f3546"] { fill:var(--panel-raised) }
+  [data-theme=light] #replay .rp-graph circle[fill="#121318"] { fill:var(--panel-day) }
+  [data-theme=light] #replay :is(.rp-strip,.rp-story) { background:var(--card-day) }
+  [data-theme=light] #replay .rp-marks { background:var(--field) }
+  [data-theme=light] #replay #rp-channels button { border-color:var(--panel-edge) }
+  [data-theme=light] #replay #rp-channels button[aria-pressed=true]:not(:hover) { background:#244573; color:var(--acid) }
+  [data-theme=light] #replay .rp-plot > svg { color:#91a5c4 }
+  [data-theme=light] #replay #rp-guide { border-color:var(--panel-edge); color:#e3eeff }
+  [data-theme=light] #replay .rp-stats > div + div, [data-theme=light] #replay #rp-speed { border-color:var(--edge-day) }
+  [data-theme=light] #replay :is(.rp-stats dt,#rp-detail) { color:var(--body-ink) }
+  [data-theme=light] #replay .rp-note { color:var(--quiet) }
+
+  /* The camera and letter are line drawings. Brand graphics keep their own fills. */
+  [data-theme=light] .art [fill="#101010"] { fill:var(--navy) }
+  [data-theme=light] .art [stroke="#101010"] { stroke:var(--navy) }
+  [data-theme=light] .art [fill="#f5f4ef"] { fill:var(--paper) }
+  [data-theme=light] .art [stroke="#f5f4ef"] { stroke:var(--paper) }
+  [data-theme=light] .art [fill="#193bf1"] { fill:var(--blue) }
+  [data-theme=light] .art [stroke="#193bf1"] { stroke:var(--blue) }
+  [data-theme=light] .art-label b { color:var(--sun-core) }
+  [data-theme=light] :is(#profile .intro,.story) p { color:var(--body-ink) }
+  [data-theme=light] #profile + dl { background:var(--navy); color:white }
+  [data-theme=light] #profile + dl div { border-color:var(--panel-edge) }
+  [data-theme=light] .list details { border-color:var(--rule) }
+  [data-theme=light] .list details > summary { --cue:var(--blue) }
+  [data-theme=light] .list .idx, [data-theme=light] .info i { color:var(--blue) }
+  [data-theme=light] .list summary:hover::after { background:var(--acid); color:var(--ink); border-color:var(--navy) }
+  [data-theme=light] :is(.story small,.back) { color:var(--quiet) }
+  [data-theme=light] .back:hover { color:var(--blue) }
+  [data-theme=light] .info li { border-color:var(--rule) }
+  [data-theme=light] #bio:hover span:last-child { color:var(--navy) }
+
+  /* Gallery. Leave the photographs and the full-screen matte untouched. */
+  [data-theme=light] body:has(#fishStar) { background:var(--paper); color:var(--ink) }
+  [data-theme=light] body:has(#fishStar) :is(.logo .accent,#fishStar,figcaption span:first-child,header a:hover,header button:hover) { color:var(--blue) }
+  [data-theme=light] body:has(#fishStar) :is(.note,figure .exif,.empty) { color:var(--quiet) }
+  [data-theme=light] body:has(#fishStar) header { border-color:var(--rule) }
+  [data-theme=light] body:has(#fishStar) :is(header,main) :focus-visible { outline-color:var(--blue) }
+  [data-theme=light] .works figure button:not(.failed) { background:var(--field) }
+  [data-theme=light] #image-viewer { --accent:var(--acid) }
 }
 
 /* Graphite and amber. The light templates use --blue for links and --acid for
