@@ -100,31 +100,37 @@ body > header:not(:has(#theme-toggle))::after { content:""; flex:0 0 var(--switc
   [data-theme=light] .works figure button:not(.failed) { background:#e9e8e2 }
 }
 
-/* Night palette. Separate text blue from solid controls and drafting surfaces. */
+/* Graphite and amber. The light templates use --blue for links and --acid for
+   highlights. Solid controls with light type need a deeper tone than links. */
 @media screen {
   :root[data-theme=dark] {
     color-scheme:dark;
-    --paper:#0b0d11;
-    --ink:#f3f4f2;
-    --quiet:#c7cbd5;
-    --muted:#acb3c1;
-    --field:#171b23;
-    --raised:#202632;
-    --line-night:#404754;
-    --edge:#8993a5;
-    --blue:#91aaff;
-    --cobalt:#3049ea;
-    --acid:#edff38;
-    --carbon:#080a0e;
+    --paper:#121211;
+    --ink:#f6f1e7;
+    --quiet:#ccc7bc;
+    --muted:#b2aea4;
+    --field:#212121;
+    --raised:#30302f;
+    --line-night:#434341;
+    --edge:#9c978b;
+    --carbon:#0c0c0b;
+    --panel-base:#202122;
+    --panel-line:#716e66;
+    --amber:#ffb64c;
+    --bronze:#80501e;
+    --blue:#f6c477;
+    --acid:var(--amber);
     --switch-face:var(--field);
     --switch-ink:var(--quiet);
     --switch-selected:var(--acid);
     --switch-on:var(--carbon);
     --switch-line:var(--edge);
     --switch-hover:var(--blue);
-    --board:radial-gradient(ellipse at 52% 43%,#173d9a 0%,#102564 52%,#0a1534 95%);
-    --grid:linear-gradient(#89afff14 1px,transparent 1px) center/44px 44px,
-           linear-gradient(90deg,#89afff14 1px,transparent 1px) center/44px 44px;
+    --board:radial-gradient(ellipse at 51% 43%,#3a3936,#292a2b 56%,#1e1f21);
+    --mesh:#f6c47714;
+    --grid:linear-gradient(var(--mesh) 1px,transparent 1px) center/44px 44px,
+           linear-gradient(90deg,var(--mesh) 1px,transparent 1px) center/44px 44px;
+    accent-color:var(--amber);
     color:var(--ink);
     background:var(--paper);
   }
@@ -132,6 +138,9 @@ body > header:not(:has(#theme-toggle))::after { content:""; flex:0 0 var(--switc
   [data-theme=dark] body { background:var(--paper); color:var(--ink) }
   [data-theme=dark] body::after { mix-blend-mode:screen; opacity:.025 }
   [data-theme=dark] ::selection { color:var(--carbon); background:var(--acid) }
+  [data-theme=dark] .skip-main { background:var(--amber); color:var(--carbon) }
+  [data-theme=dark] #intro,
+  [data-theme=dark] :is(.copy > .small,.strip,body > header nav a) { color:var(--quiet) }
   [data-theme=dark] body > :is(header,footer),
   [data-theme=dark] :is(.hero,#about,#bio,#profile,.strip,.info li,.info ul) { border-color:var(--line-night) }
   [data-theme=dark] body > header nav a::after { background:var(--acid) }
@@ -142,15 +151,16 @@ body > header:not(:has(#theme-toggle))::after { content:""; flex:0 0 var(--switc
   [data-theme=dark] .brand .yu-mark circle { fill:var(--paper) }
   [data-theme=dark] .brand .yu-mark path:last-child { stroke:var(--paper) }
   [data-theme=dark] .brand #sun { color:var(--acid) }
+  [data-theme=dark] body :is(a,button,input) { -webkit-tap-highlight-color:#ffb64c2b }
   [data-theme=dark] body :is(a,button,summary,input,select):focus-visible { outline-color:var(--blue) }
   [data-theme=dark] body :is(#lab,#lot,.art,.rig,#evidence,.fp-sim,.ym-plot,dialog) :focus-visible { outline-color:var(--acid) }
   [data-theme=dark] :is(.links a,.under,.actions a,button.copy) { border-color:var(--edge) }
   [data-theme=dark] :is(.links a:first-child,.actions a:first-child,.under) { background:var(--acid); color:var(--carbon); border-color:var(--acid) }
   [data-theme=dark] :is(.links a:hover,.actions a:hover,.under:hover,button.copy:hover,button.copy.done) {
-    background:var(--ink); border-color:var(--ink); color:var(--carbon); box-shadow:4px 4px var(--cobalt)
+    background:var(--ink); border-color:var(--ink); color:var(--carbon); box-shadow:4px 4px var(--bronze)
   }
   [data-theme=dark] #bio:hover { color:var(--carbon) }
-  [data-theme=dark] #bio:hover span:last-child { color:#193bf1 }
+  [data-theme=dark] #bio:hover span:last-child { color:#51300b }
 
   /* Keep the sun's original rays, hit area and spring. Pull to uncover the whole disc. */
   [data-theme=dark] .eyebrow::before { background:var(--acid) }
@@ -167,32 +177,122 @@ body > header:not(:has(#theme-toggle))::after { content:""; flex:0 0 var(--switc
   [data-theme=dark] .name .sun-home::after { background:var(--acid) }
   [data-theme=dark] .name .pulling .sun-drag .sun-face { mask-image:none }
   [data-theme=dark] .name .pulling .sun-drag::after { background:var(--carbon) }
-  [data-theme=dark] #lab, [data-theme=dark] #lot,
-  [data-theme=dark] .art { background:var(--grid),var(--board); border-color:#34476e }
-  [data-theme=dark] #lab::before { opacity:.56 }
-  [data-theme=dark] #lab .floor { background:#112967 }
-  [data-theme=dark] #lab .rail button:not(#stop):not([aria-pressed=true]):not(:hover) { border-color:#b1c6ff }
-  [data-theme=dark] #lab :is(figcaption,.panel) { border-color:#7a90c1 }
-  [data-theme=dark] #hmi { box-shadow:4px 4px #060e26; border:1px solid #52668a }
-  [data-theme=dark] #lot .parkbar { border-color:#7a90c1 }
-  [data-theme=dark] #lab .key:hover:not(.on) { background:#e3eaff }
-  [data-theme=dark] .replay-link:is(:hover,:focus-visible) { color:#12249c }
-  [data-theme=dark] #profile + dl { background:var(--field); border-color:var(--line-night) }
+
+  /* Drawings use the same drafting paper on the home, about and contact pages. */
+  [data-theme=dark] :is(#lab,#lot,.art) {
+    background:var(--grid),var(--board); color:var(--ink); border-color:var(--line-night)
+  }
+  [data-theme=dark] .replay-link:is(:hover,:focus-visible) { background:var(--ink); color:var(--bronze) }
+  [data-theme=dark] #profile + dl { background:var(--field); color:var(--ink); border-color:var(--line-night) }
   [data-theme=dark] :is(dl div,details) { border-color:var(--line-night) }
   [data-theme=dark] details > summary { --cue:var(--blue) }
-  [data-theme=dark] details[open] > summary::after { background:var(--cobalt); border-color:var(--cobalt) }
+  [data-theme=dark] details[open] > summary::after { background:var(--bronze); border-color:var(--bronze) }
   [data-theme=dark] details > summary:hover::after { background:var(--acid); border-color:var(--acid); color:var(--carbon) }
   [data-theme=dark] .art a:focus-visible { outline-offset:-4px }
-  [data-theme=dark] .works figure button:not(.failed) { background:#12151b }
+  [data-theme=dark] .art [fill="#193bf1"] { fill:var(--amber) }
+  [data-theme=dark] .art [stroke="#193bf1"] { stroke:var(--amber) }
+  /* Only the two embedded F marks on the envelope and photo index. */
+  [data-theme=dark] .art image[href="felix-f-08.svg"],
+  [data-theme=dark] .logo img[src="felix-f-08.svg"] { filter:invert(1) hue-rotate(-20deg) saturate(.78) }
+  [data-theme=dark] #fishStar,
+  [data-theme=dark] body:has(#fishStar) :is(.accent,figcaption span:first-child,.logo:hover,#close:hover,.failed,.image-retry) { color:var(--amber) }
+  [data-theme=dark] body:has(#fishStar) .note { color:var(--quiet) }
+  [data-theme=dark] .works figure button:not(.failed) { background:var(--carbon) }
   [data-theme=dark] .works :is(.exif,.empty) { color:var(--muted) }
+  [data-theme=dark] #image-viewer { --accent:var(--amber); background:var(--paper); color:var(--ink) }
+  [data-theme=dark] #image-viewer::backdrop,
+  [data-theme=dark] #image-viewer .iv-stage { background:var(--carbon) }
+  [data-theme=dark] #image-viewer :is(.iv-caption,.iv-bar) { border-color:var(--line-night) }
+  [data-theme=dark] #image-viewer :is(#iv-hint,.iv-wait,.iv-caption small) { color:var(--quiet) }
+  [data-theme=dark] #image-viewer :is(button,a):not(.iv-close,:hover) {
+    background:var(--field); color:var(--ink); border-color:var(--edge)
+  }
 
-  /* Project index, model controls and the ThingsBoard-style simulation. */
+  /* The player clones the live SVGs and prefixes their IDs with re-. Scope
+     presentation attributes to drawings only, keeping photos and data intact. */
+  [data-theme=dark] :is(#lab,#lot,#replay,#yu-monitor,.rig,.art) [fill="#edff38"] { fill:var(--amber) }
+  [data-theme=dark] :is(#lab,#lot,#replay,#yu-monitor,.rig,.art) [stroke="#edff38"] { stroke:var(--amber) }
+  [data-theme=dark] :is(#art,#replay #re-art) polygon:not(.pointer,.re-pointer) { stroke:var(--carbon) }
+  [data-theme=dark] :is(#art,#re-art) :is([fill="#ffffff"],[fill="#faf8ec"],[fill="#eeeeec"]) { fill:var(--ink) }
+  [data-theme=dark] :is(#art,#re-art) :is([fill="#252942"],[fill="#20253b"]) { fill:var(--raised) }
+  [data-theme=dark] :is(#art,#re-art) :is([fill="#111120"],[fill="#192b38"],[fill="#233950"]) { fill:var(--carbon) }
+  [data-theme=dark] :is(#art,#re-art) :is([fill="#626b90"],[fill="#a1a5b8"],[fill="#a4c9d4"]) { fill:var(--edge) }
+  [data-theme=dark] :is(#art,#re-art) [fill="#faffae"] { fill:#fbd191 }
+  [data-theme=dark] :is(#art,#re-art) [fill="#cbd73a"] { fill:#d09643 }
+  [data-theme=dark] :is(#art,#re-art) :is([stroke="#284735"],[stroke="#21354a"]) { stroke:var(--carbon) }
+  [data-theme=dark] :is(#art,#re-art) :is([stroke="#b6c0ff"],[stroke="#c9caff"],[stroke="#b8c8b7"]) { stroke:var(--quiet) }
+  [data-theme=dark] :is(#art,#re-art) [stroke="#8c8d9a"] { stroke:var(--edge) }
+  [data-theme=dark] #lab.eng .lit polygon { fill:var(--amber) }
+
+  /* The illuminated floor and the emergency latch have distinct signals. */
+  [data-theme=dark] #lab::before { opacity:.36 }
+  [data-theme=dark] #lab :is(.small,.rack,.panel p,figcaption),
+  [data-theme=dark] #lab button:where(:not(.on,[aria-pressed=true],:hover)) { color:var(--ink) }
+  [data-theme=dark] #lab .floor { background:var(--panel-base) }
+  [data-theme=dark] #lab :is(.key,#reset,#fault) { border-color:var(--edge) }
+  [data-theme=dark] #lab :is(.key,#reset,#fault):enabled:not(.on,[aria-pressed=true]):hover { background:var(--ink); color:var(--carbon) }
+  [data-theme=dark] #lab .key:disabled:not(.on) { background:transparent; color:var(--quiet) }
+  [data-theme=dark] #lab :is(.key.on,#fault[aria-pressed=true]),
+  [data-theme=dark] #lab.alarm #reset { background:var(--amber); color:var(--carbon); border-color:var(--amber) }
+  [data-theme=dark] #lab :is(figcaption,.panel) { border-color:var(--panel-line) }
+  [data-theme=dark] #lab .digit { background:var(--carbon); border-color:var(--panel-line) }
+  [data-theme=dark] #lab .seg:not(.active) { stroke:var(--raised) }
+  [data-theme=dark] #lab .seg.active { filter:drop-shadow(0 0 3px #ffb64c7a) }
+  [data-theme=dark] #lab.alarm .seg.active { stroke:#ff7465; filter:drop-shadow(0 0 3px #ff746580) }
+  [data-theme=dark] #lab #stop { background:#2e1715; color:#ff9b91; border:1.5px solid #e97f73; box-shadow:none }
+  [data-theme=dark] #lab #stop::before { background:#ff7465 }
+  [data-theme=dark] #lab #stop:hover,
+  [data-theme=dark] #lab.alarm :is(#stop,#status),
+  [data-theme=dark] #replay .rp-alarm[data-alert=true] { background:#9b291f; color:white }
+  [data-theme=dark] #lab #stop:hover::before,
+  [data-theme=dark] #lab.alarm #stop::before { background:currentColor }
+  [data-theme=dark] #audioBtn line[stroke-width="9"] { stroke:var(--panel-base) }
+  [data-theme=dark] #lab.ring .waves path { animation-name:amber-wave; stroke:var(--amber) }
+  [data-theme=dark] #lab.alarm .waves path { stroke:#ff7465 }
+  @keyframes amber-wave { 0%,100% { opacity:.25 } 45% { opacity:1 } }
+
+  /* Parking, range meters and the ThingsBoard-style simulation. */
+  [data-theme=dark] :is(#yard,#re-yard) [color="#edff38"] { color:var(--amber) }
+  [data-theme=dark] :is(#yard,#re-yard) [fill="#252738"] { fill:#262729 }
+  [data-theme=dark] :is(#yard,#re-yard) :is([fill="#080d28"],[fill="#111b31"],[fill="#191c2c"]) { fill:var(--carbon) }
+  [data-theme=dark] :is(#yard,#re-yard) [fill="#aaff41"] { fill:#53ef97 }
+  [data-theme=dark] :is(#yard,#re-yard) [stroke="#a9dfff"] { stroke:var(--quiet) }
+  [data-theme=dark] #yard .near .echo { stroke:var(--amber) }
+  [data-theme=dark] #lot :is(.small,.hint) { color:var(--ink) }
+  [data-theme=dark] #lot .parkbar { border-color:var(--panel-line) }
+  [data-theme=dark] #lot .pick { background:var(--carbon); color:var(--ink); border-color:var(--edge) }
+  [data-theme=dark] #lot .parkbar .pick[aria-pressed=true] { background:var(--amber); color:var(--carbon); border-color:var(--amber) }
+  [data-theme=dark] #lot .hit.sel:not([aria-disabled=true],:focus-visible) { stroke:var(--amber) }
+  [data-theme=dark] #lot .hit:focus-visible { stroke:white; stroke-dasharray:none }
+  [data-theme=dark] #lot #leave { background:var(--ink) }
+  [data-theme=dark] #lot .parkbar button:enabled:hover { outline:2px solid var(--ink); outline-offset:2px }
+  [data-theme=dark] #hmi, [data-theme=dark] #tripDetail:not([hidden]) { background:var(--carbon); color:var(--ink) }
+  [data-theme=dark] #hmi { box-shadow:4px 4px var(--carbon); border:1px solid var(--panel-line) }
+  [data-theme=dark] #hmi .row { border-color:var(--line-night) }
+  [data-theme=dark] #hmi small { color:var(--quiet) }
+  [data-theme=dark] #hmi .read { background:var(--raised) }
+  [data-theme=dark] #hmi .read i { background:var(--edge) }
+  [data-theme=dark] #hmi strong { color:var(--amber) }
+  [data-theme=dark] #hmi .detected i { background:var(--amber) }
+  [data-theme=dark] #tb { background:var(--carbon); color:var(--ink); border-color:var(--line-night) }
+  [data-theme=dark] #tb :is(header,footer,.tbValue,.tbControl) { background:var(--field); color:var(--ink) }
+  [data-theme=dark] #tb :is(.tbGrid,.tbTop) > :not(.tbValue,.tbControl), [data-theme=dark] #tb #tbMode {
+    background:var(--raised); color:var(--quiet)
+  }
+  [data-theme=dark] #tb header span { color:var(--muted) }
+  [data-theme=dark] #tb :is(.tbLamp,#tbMode) i:not(.on) { background:radial-gradient(#62625d,#434341 65%,#222220) }
+
+  /* Project index and FinPulse. */
   [data-theme=dark] #projects > h2 { background:var(--field); color:var(--ink) }
   [data-theme=dark] #projects.showcase > details { border-color:var(--line-night) }
   [data-theme=dark] .showcase :is(.work-cover,.work-more,.work-slot) { border-color:var(--edge) }
-  [data-theme=dark] .work-cover .number:not(:only-child) { color:var(--carbon); border-color:var(--carbon) }
+  [data-theme=dark] .work-cover { background:repeating-linear-gradient(135deg,var(--raised) 0 12px,var(--field) 12px 24px) }
+  [data-theme=dark] .work-cover .number,
+  [data-theme=dark] #projects .case-cover span { background:var(--amber); color:var(--carbon); border-color:var(--carbon) }
+  [data-theme=dark] #projects .case-cover:is(:hover,:focus-visible) { box-shadow:inset 0 0 0 4px var(--amber) }
+  [data-theme=dark] #projects .case-cover:is(:hover,:focus-visible) span { background:var(--ink); color:var(--carbon) }
   [data-theme=dark] :is(.showcase .work-launch,.ym-menu > button[aria-pressed=true]) {
-    background:var(--cobalt); border-color:var(--cobalt); color:white
+    background:var(--bronze); border-color:var(--bronze); color:var(--ink)
   }
   [data-theme=dark] .showcase details[open] .work-more { background:var(--raised); color:var(--ink) }
   [data-theme=dark] .showcase :is(summary:hover .work-more,.work-launch:hover,.work-close:hover) {
@@ -201,26 +301,29 @@ body > header:not(:has(#theme-toggle))::after { content:""; flex:0 0 var(--switc
   [data-theme=dark] #projects .inset { background:var(--field); color:var(--ink); border-color:var(--line-night); border-left:4px solid var(--acid) }
   [data-theme=dark] #projects .build-gallery figure > div { background:var(--field) }
   [data-theme=dark] #projects .slide-select:not(.ym-switch) {
-    --marker:var(--cobalt); --active:white; --fg:var(--ink);
+    --marker:var(--bronze); --active:var(--ink); --fg:var(--ink);
     background:var(--field); border-color:var(--edge)
   }
-  [data-theme=dark] .fp-mark { background:var(--field) }
+  [data-theme=dark] #projects .ym-switch {
+    --marker:var(--amber); --active:var(--carbon); --fg:var(--ink);
+    background:var(--raised); border-color:var(--panel-line)
+  }
+  [data-theme=dark] :is(.fp-mark,.fp-sim) { background:var(--field); color:var(--ink) }
+  [data-theme=dark] :is(.fp-heading,.fp-data,.ym-axis) { color:var(--quiet) }
+  [data-theme=dark] .fp-data div { background:var(--raised); border-color:var(--panel-line) }
+  [data-theme=dark] .fp-closed :is(.fp-window,.fp-out) { color:var(--muted) }
+  [data-theme=dark] :is(.fp-controls,.gap-probe) { border-color:var(--line-night) }
+  [data-theme=dark] .fp-map .fp-fork .sample-pulse { stroke:var(--amber) }
+  [data-theme=dark] #yu-monitor .ym-viewer figure a { background:var(--carbon) }
+  [data-theme=dark] #yu-monitor .ym-more { border-color:var(--line-night) }
   [data-theme=dark] #yu-monitor .ym-viewer figure > div { box-shadow:4px 4px var(--carbon) }
   [data-theme=dark] #yu-monitor .ym-plot { color:var(--ink); background:var(--field) }
   [data-theme=dark] #yu-monitor .ym-plot p { color:var(--quiet) }
-  [data-theme=dark] .fp-sim { background:var(--field) }
-  [data-theme=dark] #tb { background:#0f141e; color:var(--ink); border-color:var(--line-night) }
-  [data-theme=dark] #tb :is(header,footer,.tbValue,.tbControl) { background:var(--field); color:var(--ink) }
-  [data-theme=dark] #tb :is(.tbGrid,.tbTop) > :not(.tbValue,.tbControl), [data-theme=dark] #tb #tbMode {
-    background:var(--raised); color:var(--quiet)
-  }
-  [data-theme=dark] #tb header span { color:var(--muted) }
-  [data-theme=dark] #tb :is(.tbLamp,#tbMode) i:not(.on) { background:radial-gradient(#555e6e,#363f4e 65%,#222732) }
 
-  /* Journal dates and cards remain easy to scan against the black page. */
-  [data-theme=dark] #journal { --jpaper:var(--paper); --jblue:var(--blue); color:var(--ink) }
+  /* Journal timeline and related entries. */
+  [data-theme=dark] #journal { --jpaper:var(--paper); --jblue:var(--blue); --jlime:var(--amber); color:var(--ink) }
   [data-theme=dark] #journal .j-head,
-  [data-theme=dark] #read { background:var(--grid),linear-gradient(110deg,#101e4a,#142f81); border-color:#34476e }
+  [data-theme=dark] #read { background:var(--grid),linear-gradient(110deg,var(--panel-base),#37332e); color:var(--ink); border-color:var(--line-night) }
   [data-theme=dark] #journal :is(.j-bar,.j-entry,.j-body,.j-entry + .j-entry time),
   [data-theme=dark] #journal .j-entry + .j-entry .j-body::after { border-color:var(--line-night) }
   [data-theme=dark] #journal :is(.j-bar button,.j-tools select,.j-tools input,.j-end button,.j-read,.j-retry) {
@@ -234,52 +337,86 @@ body > header:not(:has(#theme-toggle))::after { content:""; flex:0 0 var(--switc
   }
   [data-theme=dark] #journal :is(time span,.j-meta small,.j-caption) { color:var(--muted) }
   [data-theme=dark] #journal .j-meta span { color:var(--carbon); border-color:var(--acid) }
-  [data-theme=dark] #journal .j-main { border-color:var(--line-night) }
+  [data-theme=dark] #journal .j-main { border-color:var(--line-night); background:var(--carbon) }
   [data-theme=dark] #journal .j-main span { background:var(--carbon) }
   [data-theme=dark] #journal :is(.j-body,time)::before { border-color:var(--carbon) }
 
   /* Case studies. Keep the thin dark outlines on pins and labels over real photos. */
   [data-theme=dark] .case-path { border-color:var(--line-night) }
-  [data-theme=dark] :is(.case-switch a[aria-current] small,.case-actions a:first-child,.photo-placeholder,#progress) {
-    background:var(--cobalt); border-color:var(--cobalt)
+  [data-theme=dark] :is(.case-switch a[aria-current] small,.case-actions a:first-child,.photo-placeholder) {
+    background:var(--bronze); border-color:var(--bronze); color:var(--ink)
   }
+  [data-theme=dark] #progress { background:var(--amber) }
+  [data-theme=dark] .case-actions a:not(:first-child) { border-color:var(--edge) }
   [data-theme=dark] :is(.section-nav b,.investigation .scope) { color:var(--muted) }
+  [data-theme=dark] .section-nav [aria-current] b { color:inherit }
   [data-theme=dark] #share-message:not(:empty) { background:var(--raised) }
-  [data-theme=dark] :is(#evidence,.rig) { background:var(--field) }
+  [data-theme=dark] :is(#evidence,.rig) { background:var(--field); color:var(--ink) }
   [data-theme=dark] #evidence, [data-theme=dark] .journal-card img { box-shadow:5px 5px var(--carbon) }
-  [data-theme=dark] .plate-back { background:radial-gradient(#ffffff47 .7px,transparent .8px) 0 0 / 9px 9px,#142f81 }
+  [data-theme=dark] .plate { background:var(--carbon) }
+  [data-theme=dark] .plate-back { background:radial-gradient(#ffffff30 .7px,transparent .8px) 0 0 / 9px 9px,var(--panel-base) }
   [data-theme=dark] .callout svg path:first-child { stroke:var(--carbon) }
   [data-theme=dark] :is(.callout i,.divider b) { border-color:var(--carbon) }
   [data-theme=dark] .pin::before { background:var(--carbon) }
   [data-theme=dark] .pin[aria-pressed=true] { color:var(--carbon) }
   [data-theme=dark] .pin[aria-pressed=true]::before { background:var(--acid); border-color:var(--carbon) }
-  [data-theme=dark] .pin:not([aria-pressed=true]):hover::before { background:var(--cobalt) }
+  [data-theme=dark] .pin:not([aria-pressed=true]):hover::before { background:var(--bronze) }
   [data-theme=dark] #evidence :focus-visible, [data-theme=dark] .rig button:focus-visible { box-shadow:inset 0 0 0 6px var(--carbon) }
   [data-theme=dark] :is(.case-actions a,.test-actions button,.case-refs a,.figure-tools button,.case-labels button,.jump a,.pin-toggle):hover,
   [data-theme=dark] .journal-card:hover .entry-link { background:var(--acid); color:var(--carbon); border-color:var(--acid) }
+  [data-theme=dark] :is(.test-result,.clock,.connection span,.bits span) { color:var(--ink) }
+  [data-theme=dark] :is(.instrument small,.sample-time,.chart-times) { color:var(--quiet) }
+  [data-theme=dark] .bits { background:var(--line-night) }
+  [data-theme=dark] :is(.instrument,.bits div) { background:var(--raised); border-color:var(--line-night) }
+  [data-theme=dark] :is(.rig-title,.case-labels,.case-labels button,.figure-tools button) { border-color:var(--line-night) }
+  [data-theme=dark] :is(.test-actions button,.pin-toggle) { border-color:var(--edge) }
+  [data-theme=dark] .rig [fill="#363744"] { fill:var(--line-night) }
+  [data-theme=dark] .rig :is([stroke="#646a7f"],[stroke="#696e83"]) { stroke:var(--edge) }
+  [data-theme=dark] .rig .mini-gate { border-color:var(--edge) }
+  [data-theme=dark] [data-frozen=true] .connection { border-color:var(--edge) }
 
   /* Replay styles are loaded on demand, after this file. */
   [data-theme=dark] #replay {
     --line:2px solid var(--line-night);
     background:var(--paper); color:var(--ink);
-    border-color:#657187;
+    border-color:var(--edge);
+    scrollbar-color:var(--edge) var(--carbon);
     box-shadow:7px 7px 0 #000a
   }
-  [data-theme=dark] #replay::backdrop { background:#03050bd9 }
-  [data-theme=dark] #replay :is(.rp-head,.rp-marks) { background:var(--carbon) }
+  [data-theme=dark] #replay::backdrop { background:#0c0c0bd9 }
+  [data-theme=dark] #replay :is(.rp-head,.rp-marks,.rp-alarm,.rp-graph) { background:var(--carbon) }
+  [data-theme=dark] #replay :is(#rp-picker-title,.rp-head,.rp-ticks,.rp-scene) { color:var(--ink) }
+  [data-theme=dark] #replay :is(#rp-total,.rp-trace-bar small,.rp-projects button:not([aria-pressed=true])) { color:var(--quiet) }
   [data-theme=dark] #replay .rp-scene { background:var(--grid),var(--board) }
+  [data-theme=dark] #replay .rp-node { background:var(--carbon); color:var(--ink); border-color:var(--panel-line) }
+  [data-theme=dark] #replay .rp-floor :is([fill="#11132a"],[fill="#181d36"]) { fill:var(--carbon) }
+  [data-theme=dark] #replay .rp-floor [stroke="#0a1238"] { stroke:var(--panel-line) }
+  [data-theme=dark] #replay :is([stroke="#b6c0ff"],[stroke="#8393ec"]) { stroke:var(--edge) }
+  [data-theme=dark] #replay .rp-graph [fill="#2f3546"] { fill:var(--raised) }
+  [data-theme=dark] #replay .rp-graph [fill="#422f29"] { fill:#4a302b }
+  [data-theme=dark] #replay .rp-graph circle[fill="#121318"] { fill:var(--carbon) }
   [data-theme=dark] #replay :is(.rp-strip,.rp-stats,.rp-story) { background:var(--field) }
-  [data-theme=dark] #replay :is(.rp-variants button[aria-pressed=true],.rp-strip #rp-play,.rp-marks [aria-pressed=true]) { background:var(--cobalt) }
+  [data-theme=dark] #replay :is(.rp-variants button[aria-pressed=true],.rp-strip #rp-play,.rp-marks [aria-pressed=true]) {
+    background:var(--bronze); color:var(--ink)
+  }
+  [data-theme=dark] #replay .rp-traces { background:var(--carbon); color:var(--ink) }
+  [data-theme=dark] #replay #rp-channels button { border-color:var(--line-night) }
+  [data-theme=dark] #replay #rp-channels button[aria-pressed=true] { background:var(--raised); color:var(--amber) }
+  [data-theme=dark] #replay .rp-plot > svg { color:var(--edge) }
+  [data-theme=dark] #replay #rp-channels button:not([aria-pressed=true]) .rp-fill svg { color:#80dbc4 }
+  [data-theme=dark] #replay #rp-guide { border-color:var(--line-night); color:var(--ink) }
   [data-theme=dark] #replay .rp-stats > div + div { border-color:var(--line-night) }
   [data-theme=dark] #replay .rp-stats dt { color:var(--quiet) }
   [data-theme=dark] #replay .rp-stats > div:nth-child(3),
-  [data-theme=dark] #replay:is([data-case=lift],[data-view=gaps]) .rp-stats > div:nth-child(2) { color:var(--acid); background:#293126 }
+  [data-theme=dark] #replay:is([data-case=lift],[data-view=gaps]) .rp-stats > div:nth-child(2) { color:var(--amber); background:#382c1e }
   [data-theme=dark] #replay:is([data-case=lift],[data-view=gaps]) .rp-stats > div:nth-child(3) { color:var(--ink); background:var(--field) }
   [data-theme=dark] #replay #rp-speed { border-color:var(--edge) }
-  [data-theme=dark] #replay .rp-strip #rp-play:enabled:hover { background:var(--acid); color:var(--carbon) }
+  [data-theme=dark] #replay .rp-strip #rp-play:enabled:hover,
+  [data-theme=dark] #replay #rp-channels button:enabled:hover { background:var(--amber); color:var(--carbon) }
+  [data-theme=dark] #replay #rp-channels button:enabled:hover .rp-plot svg { color:var(--carbon) }
   [data-theme=dark] #replay :is(#rp-detail,.rp-note) { color:var(--quiet) }
-  [data-theme=dark] #rp-range::-webkit-slider-runnable-track { background:linear-gradient(90deg,var(--blue) var(--fill),#474c59 var(--fill)) }
-  [data-theme=dark] #rp-range::-moz-range-track { background:linear-gradient(90deg,var(--blue) var(--fill),#474c59 var(--fill)) }
+  [data-theme=dark] #rp-range::-webkit-slider-runnable-track { background:linear-gradient(90deg,var(--blue) var(--fill),var(--panel-line) var(--fill)) }
+  [data-theme=dark] #rp-range::-moz-range-track { background:linear-gradient(90deg,var(--blue) var(--fill),var(--panel-line) var(--fill)) }
 }
 @media screen and (prefers-reduced-motion:reduce) {
   [data-theme=dark] .name .sun-home .sun-drag:active .sun-face { mask-image:none }
