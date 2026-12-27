@@ -66,7 +66,7 @@
 .pv-pins-toggle { float:right; margin:0 0 6px 14px; padding:0 12px; min-height:44px; border:1px solid var(--pv-rule);
   font:bold 14px/1.35 Arial,"Microsoft YaHei",sans-serif; color:var(--pv-action); cursor:pointer }
 .pv-pins-toggle[aria-pressed=true],.pv-pins-toggle:hover {background:var(--acid);color:#111}
-.pv-point-info { clear:both; padding-top:10px; margin-top:10px; border-top:1px solid var(--pv-rule); font:15px/1.55 Arial,"Microsoft YaHei",sans-serif }
+.pv-point-info { display:block; clear:both; padding-top:10px; margin-top:10px; border-top:1px solid var(--pv-rule); font:15px/1.55 Arial,"Microsoft YaHei",sans-serif }
 .pv-point-info b { color:var(--pv-action);display:block; margin-bottom:3px }
 #projects .pv-overview figure figcaption:has(.pv-pins-toggle) { min-height:60px }
 @media (max-width:900px) {

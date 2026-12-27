@@ -301,12 +301,13 @@
     const speedX=-pullX*impulse, speedY=-pullY*impulse
     const start=performance.now()
     // Closed form damped spring keeps the same trajectory at any frame rate.
+    // Decay rotation back to 0 so the dark-mode crescent settles upright without snapping in park().
     function stepFlight(now) {
       const t=(now-start)/1000
       if (t>=1.08) return park()
       const fall=Math.exp(-5.6*t), c=Math.cos(17*t), s=Math.sin(17*t)
-      const spin=(tap ? 60 : (startX<0 ? 90 : -90))
-      place(fall*(startX*c+speedX*s),fall*(startY*c+speedY*s),spin*(1-fall*(c+.32*s)))
+      const spin=(tap ? 55 : (startX<0 ? 110 : -110))
+      place(fall*(startX*c+speedX*s),fall*(startY*c+speedY*s),spin*fall*s)
       flight=requestAnimationFrame(stepFlight)
     }
     flight=requestAnimationFrame(stepFlight)

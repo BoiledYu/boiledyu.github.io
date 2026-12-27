@@ -25,7 +25,7 @@
       [59,80,'Arduino','Arduino 控制板','The board sits below the breadboard beside the USB lead.','控制板在面包板下方，旁边是 USB 线。',34,86]
     ],
     '9d3bf3f4f74fa70660dbd50cf3c8d2acf821f6b3':[
-      [78,20,'Gate indicator','闸门指示灯','Gate Open is dark in this still image. This is a layout reference.','截图中的 Gate Open 是暗的。原图用来说明界面布局。',92,32],
+      [78,20,'Gate indicator','闸门指示灯','Gate Open is off in this layout capture; compare it with live LabVIEW signals during testing.','截图中的 Gate Open 为暗态，调试时需对照 LabVIEW 实时信号核对。',92,32],
       [19,55,'P1 distance','P1 测距','The distance and the red and green indicators share one row.','P1 距离与红绿指示灯在同一行。',8,47],
       [19,88,'Entrance','入口','The entrance reading has its own row below P1 and P2.','入口检测独立显示在 P1、P2 下方。',8,78]
     ],
@@ -46,12 +46,18 @@
     const frame=photo.closest('a').parentElement
     frame.classList.add('pv-annotated')
     const overlay=make('div','pv-points')
-    const label=make('div','pv-point-info')
+    const label=make('output','pv-point-info')
     label.setAttribute('aria-live','polite')
-    const toggle=button('','pv-pins-toggle',()=>{open=!open;refresh()})
+    const revealLabel=()=>{
+      if(!open)return
+      requestAnimationFrame(()=>{
+        label.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+      })
+    }
+    const toggle=button('','pv-pins-toggle',()=>{open=!open;refresh();revealLabel()})
     let open=false,selected=0
     const marks=spots.map(([x,y],i)=>{
-      const b=button('','pv-pin',()=>{selected=i;refresh()},two(i+1))
+      const b=button('','pv-pin',()=>{selected=i;refresh();revealLabel()},two(i+1))
       b.style.left=x+'%';b.style.top=y+'%'
       overlay.append(b)
       return b

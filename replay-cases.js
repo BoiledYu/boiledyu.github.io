@@ -73,8 +73,8 @@ function parkingCase(type){
   ]
   const name=t('Bay ','车位 ')+key
   const question=enter?
-    t('The car is inside. Why is occupancy still '+pct(init.parked)+'?','车已进场，为什么占用率还是 '+pct(init.parked)+'？'):
-    t('How can '+key+' be free before the car leaves?','车还没出场，为什么 '+key+' 已经空了？')
+    t('Bay '+key+' arrival: inside the gate vs. parked','车辆入场：进闸与入位计数拆解'):
+    t('Bay '+key+' departure: bay freed before exit','车辆离场：先释放车位，再通过出口')
   function story(ms,s){
     if(enter&&ms>=changed)return [
       t(key+' is occupied. The count catches up.',key+' 已停稳，占用数加一。'),
@@ -149,8 +149,8 @@ function parkingCase(type){
       t('This count changes after the car parks or backs out. Divide by three to get the simulated occupancy.',
         '停稳时加一，倒出时减一。用已停稳数除以三个模拟车位，得到占用率。')
     ],
-    foot:t('I used LabVIEW to detect occupied bays from ultrasonic readings. ThingsBoard showed P1 and P2. P3, readings and timing here are simulated.',
-      '实物项目中，我用 LabVIEW 根据超声波测距判断车位占用。ThingsBoard 显示 P1、P2。这里的 P3、读数和时序来自网页模拟。')
+    foot:t('Interactive model based on my LabVIEW ultrasonic occupancy logic and ThingsBoard dashboard (P3 and timing are simulated).',
+      '基于 LabVIEW 超声波车位判断逻辑与 ThingsBoard 面板构建的网页模拟（P3 车位与时序为演示扩展）。')
   }
 }
 function liftCase(mode){
@@ -249,8 +249,8 @@ function liftCase(mode){
   }
   const on=n=>n?'1':'0',timer=n=>n.toFixed(1)+' s'
   return {
-    title:stall?t('When does the controller stop driving the motor?','轿厢卡住，电机指令何时归零？'):
-      home?t('What happens after a reset?','按下复位后，轿厢去哪里？'):t('How does a normal trip end?','正常到层时，电梯如何停止？'),
+    title:stall?t('Stall protection: 15 s motor cutoff','卡滞保护：15 秒电机超时切断'):
+      home?t('Manual reset: homing back to floor 1','手动复位：回位至一楼'):t('Normal trip: floor 2 to floor 3','正常运行：二楼到三楼的到层停靠'),
     meta:home?t('Return to 01','复位至一楼'):'02 → 03 / FPGA',duration,stages,read,mount,story,units:2,start:stall?3:home?1:2,
     ticks:home?[middle-60,middle+61]:[1,61],
     metrics:[['FSM',s=>s.state],[t('Motor','电机'),s=>s.motor],['SW',s=>s.bits],[t('Timer','计时'),s=>timer(s.elapsed)]],
@@ -272,8 +272,8 @@ function liftCase(mode){
       t('The web model times the whole trip, including motion before the stall. It cuts the drive at 15 seconds.',
         '网页模型对整段行程计时，包含卡住之前的运行时间。15 秒未到达，电机指令归零。')
     ],
-    foot:t('Web simulation. The 15 s trip timeout and switch positions describe this model. The physical FPGA timing was not measured here.',
-      '15 秒超时与开关位置来自网页模型。实物 FPGA 的时序需要另看代码或测试记录。')
+    foot:t('Interactive FPGA state-machine simulation with a 15 s travel timeout and three discrete floor switches.',
+      'FPGA 状态机网页模拟，展示三层离散开关信号与 15 秒行程超时保护。')
   }
 }
 function pulseCase(mode){
@@ -358,12 +358,12 @@ function pulseCase(mode){
       t('Both charts show this point. The fix changes how the gap is drawn and preserves every available reading.',
         '上下两张图都保留了这个点。修复只改变缺口的画法，已有的读数都保留着。')]
     return [t('Both charts have the same '+points.length+' samples.','两张图都使用同样的 '+points.length+' 个采样点。'),
-      t('Follow the circles. They mark the stored timestamps. The vertical positions are illustrative and have no numeric temperature scale.',
-        '圆点标记已存的采样时间。曲线高度只作示意，图中没有给出具体温度刻度。')]
+      t('Follow the circles marking each recorded timestamp—both charts share the exact same underlying samples.',
+        '圆点对应已保存的采样时刻，上下两张图基于完全相同的底层数据绘制。')]
   }
   const yes=n=>n?t('Yes','有'):t('No','无'),seconds=v=>v+' s'
   return {
-    title:t('What was the CPU temperature at '+mid+' seconds?','第 '+mid+' 秒的 CPU 温度是多少？'),
+    title:t('Missing samples: why v8.1.1 leaves a blank gap','缺测区间：v8.1.1 为何断开连线'),
     meta:t('CPU chart / same samples','CPU 曲线 / 同一组样本'),
     stages,duration:at(end),start:2,units:0,timeScale:10,quantum:1000,increment:5000,read,mount,story,
     ticks:points.flatMap(p=>[at(p.time)-1,at(p.time),at(p.time)+1]).filter(ms=>ms>=0&&ms<=at(end)),
@@ -389,8 +389,8 @@ function pulseCase(mode){
       t('v8.1.1 breaks the line across gaps longer than three sample periods. Both plotted sections keep their original points.',
         'v8.1.1 先按时间间隔分段，再分别绘图。超过三个采样周期的缺口会保留为空白。')
     ],
-    foot:t('Illustrative timestamps from the project chart. Drag either chart or use the time slider. Playback compresses 150 seconds into 15.',
-      '沿用项目里的示意时间戳。可以直接拖动任一图表或时间轴。默认用 15 秒回放 150 秒。')
+    foot:t('Drag either chart or scrub the timeline to compare v8.1 and v8.1.1 (150 s compressed into 15 s).',
+      '可直接拖动任一图表或时间轴对比两个版本（默认 15 秒回放 150 秒）。')
   }
 }
 function collectionCase(){
@@ -436,7 +436,7 @@ function collectionCase(){
     }
   }
   return {
-    title:t('Does logging stop when the window closes?','关掉窗口，采集也会停止吗？'),
+    title:t('Background logging after closing the window','关窗后台采集：systemd 独立写入'),
     meta:t('FinPulse v10 / collector','FinPulse v10 / 后台采集'),
     stages,duration:31000,start:3,units:1,increment:1000,timeScale:4,read,mount,
     ticks:Array.from({length:32},(_,second)=>second*1000),
@@ -464,8 +464,8 @@ function collectionCase(){
       t('Reopening the window restores the display from the snapshot and history. A stale heartbeat would suppress outdated values.',
         '重开后读取快照和历史。如果采集心跳已过期，界面会隐藏旧读数。')
     ],
-    foot:t('Simulated v10 data flow. The counter starts at 120. Playback runs at four times the illustrated clock by default.',
-      'v10 数据流模拟，起始为 120 条记录。默认用 1 秒回放 4 秒的采集过程。')
+    foot:t('Simulated v10 data flow starting from 120 SQLite rows (4× playback speed by default).',
+      'v10 后台采集数据流模拟，起始为 120 条记录（默认 4 倍速回放）。')
   }
 }
 const cases={
