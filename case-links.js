@@ -6,6 +6,8 @@
   window.FelixCases=Object.freeze({href,paths})
   if(!document.getElementById('projects'))return
   document.addEventListener('DOMContentLoaded',()=>{
+    // The shared project sheet owns the cover and includes the case link inside.
+    if (window.setupWorkViews && typeof window.HTMLDialogElement?.prototype.showModal==='function') return
     const rows=document.querySelectorAll('#projects.showcase > details[data-project-id]')
     const tasks=[]
     for(const row of rows){

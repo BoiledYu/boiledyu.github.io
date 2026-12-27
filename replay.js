@@ -61,6 +61,15 @@
     requestAnimationFrame(focus)
   }
   function close(dest,mode,goToModel){
+    // Local project view: leave the replay history before switching the model.
+    if(goToModel&&from&&history.state?.replay&&window.openWorkModel){
+      const anchor=from.anchor
+      window.addEventListener('popstate',()=>{
+        requestAnimationFrame(()=>window.openWorkModel(dest,mode,anchor))
+      },{once:true})
+      history.go(history.state.viaMenu?-2:-1)
+      return
+    }
     if(from&&!goToModel&&history.state?.replay){
       // Return through the real history entry, without stacking duplicate anchors.
       history.go(history.state.viaMenu?-2:-1)

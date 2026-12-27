@@ -4,6 +4,7 @@
   const list = document.getElementById('projects')
   if (!list) return
   const studio = location.protocol==='about:'
+  const sheets = !!window.setupWorkViews && typeof window.HTMLDialogElement?.prototype.showModal==='function'
   const rows = [...list.querySelectorAll(':scope > details[data-project]')]
   const zh = () => document.documentElement.lang === 'zh'
   const str = (en, cn) => zh() ? cn : en
@@ -60,7 +61,8 @@
     const cover = document.createElement('span')
     cover.className = 'work-cover'
     cover.setAttribute('aria-hidden','true')
-    const photo = row.querySelector('.project-media figure img')
+    const photo = row.querySelector('.project-media figure[data-cover] img')||row.querySelector('.project-media figure img')
+    if(!photo) cover.classList.add('no-photo')
     cover.append(number)
     head.prepend(cover)
     if (photo) {
@@ -107,7 +109,7 @@
     row.append(end)
     row.addEventListener('toggle', () => {
       if (!row.open) row.querySelectorAll('video').forEach(v=>v.pause())
-      if (!row.open && !studio) {
+      if (!row.open && !studio && !sheets) {
         const hash=location.hash
         const target = destinations.has(hash) && document.querySelector(destinations.get(hash))
         if (target && row.contains(target)) history.replaceState(null,'','#projects')
@@ -157,7 +159,7 @@
   }
   // Use each uploaded caption so reordering or adding media needs no JS updates.
   for (const row of rows) {
-    if (row.id === 'yu-monitor') continue
+    if (sheets||row.querySelector('.ym-menu')) continue
     const gallery = row.querySelector('.project-media')
     const figures = [...row.querySelectorAll('figure[data-media]')]
     if (!gallery || !figures.length) continue
@@ -197,7 +199,8 @@
   }
   for (const group of list.querySelectorAll('.build-picker, .fp-versions, .fp-tabs, .ym-switch')) indicator(group)
   const monitor = document.getElementById('yu-monitor')
-  if (monitor?.querySelector('.ym-menu')) {
+  // A cached pre-template homepage still owns its FinPulse media menu.
+  if (!sheets&&monitor?.querySelector('.ym-menu')) {
     const options = monitor.querySelectorAll('.ym-menu > button')
     selectMedia.set(monitor,i=>{
       options[i]?.click()
@@ -208,7 +211,8 @@
   // Full-size originals still work as ordinary links without JavaScript.
   // Return to the photo that was actually viewed, including across versions.
   function openPhoto(row, clicked) {
-    const figures = [...row.querySelectorAll('figure[data-media]')]
+    const scope = clicked.closest('.pv-visual')||row
+    const figures = [...scope.querySelectorAll('figure[data-media]')]
     const pictures = figures.filter(f=>f.querySelector('a img'))
     let index = pictures.indexOf(clicked)
     if (index<0) return
@@ -219,7 +223,7 @@
       })
       FelixMedia.open({items,index,label:row.querySelector('h3').textContent,trigger:clicked.querySelector('img'),onClose:i=>{
         const f=pictures[i]
-        selectMedia.get(row)?.(figures.indexOf(f))
+        selectMedia.get(scope)?.(figures.indexOf(f))
         f.querySelector('a').focus({preventScroll:true})
         f.scrollIntoView({behavior:'instant',block:'nearest'})
       }})
@@ -268,7 +272,7 @@
     light.onclose = ()=>{
       light.remove()
       const current = pictures[index]
-      selectMedia.get(row)?.(figures.indexOf(current))
+      selectMedia.get(scope)?.(figures.indexOf(current))
       current.querySelector('a').focus({preventScroll:true})
       current.scrollIntoView({behavior:'instant',block:'nearest'})
     }
@@ -344,6 +348,10 @@
     const back = text('a','build-link','View screenshots ↑','查看界面截图 ↑')
     back.href='#finpulse'
     monitor.querySelector('.ym-case')?.append(back)
+  }
+  if (sheets) {
+    document.addEventListener('DOMContentLoaded',()=>window.setupWorkViews({list,rows,layout,text,str,studio,models:demos,selectMedia}),{once:true})
+    return
   }
   function reveal(hash) {
     const target = destinations.has(hash) && document.querySelector(destinations.get(hash))

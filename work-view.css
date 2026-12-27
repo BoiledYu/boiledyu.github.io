@@ -1,0 +1,292 @@
+/* Shared project dialog. The index stays at a stable height. */
+/* The lazy journal thumbnails already have width and height. Reserve their
+   column before decoding so a wrapped caption cannot move the next entry. */
+#journal .j-gallery:has(.j-main img[data-catalog-size]),
+#journal .j-main:has(img[data-catalog-size]) { width:100% }
+#journal .j-main img[data-catalog-size] { width:100%; height:auto; object-fit:contain }
+html.viewing-work { overflow:hidden; scrollbar-gutter:stable; scroll-behavior:auto }
+#projects.work-index {
+  --pv-rule:var(--line-night,#bcbcb6);
+  --pv-rail:var(--edge,#888885);
+  --pv-muted:var(--quiet,#454443);
+  --pv-action:var(--amber,var(--blue));
+  --pv-head:var(--carbon,#ebeae4);
+  --pv-on:var(--carbon,#fff);
+  --pv-base:var(--field,#fff);
+}
+#projects .has-view .work-more::after {
+  width:auto; height:auto; background:none; content:"→"; transform:none; font:21px/1 Arial,sans-serif
+}
+#projects.work-index .work-launch::after {
+  content:""; width:0; height:0; border-block:6px solid transparent; border-left:9px solid currentColor
+}
+#projects.work-index details.has-view[open]>summary .work-more { background:transparent; color:var(--ink) }
+#projects .work-sheet:not([open]) { display:none }
+#projects .work-sheet {
+  position:fixed; inset:0; margin:auto; padding:0;
+  width:min(1156px,95vw); max-width:none; height:min(822px,93dvh); max-height:none;
+  display:flex; flex-direction:column; overflow:hidden; overscroll-behavior:contain;
+  border:2px solid var(--pv-rail); color:var(--ink); background:var(--paper);
+  text-align:left; letter-spacing:0; text-transform:none; font:16px/1.45 Arial,"Microsoft YaHei",sans-serif;
+  box-shadow:7px 7px 0 #08080899;
+  --space:clamp(17px,2vw,32px)
+}
+.work-sheet::backdrop { background:rgb(8 8 8 / .78) }
+#projects .work-sheet[aria-modal=true] {
+  z-index:1000; box-shadow:7px 7px 0 #08080899,0 0 0 100vmax rgb(8 8 8 / .78)
+}
+#projects .work-sheet [hidden] { display:none!important }
+.pv-top,.pv-line,.pv-tabs,.pv-close,.pv-tab,.pv-lang { display:flex; align-items:center }
+.pv-top { background:var(--pv-head); padding:10px var(--space); gap:14px; border-bottom:1px solid var(--pv-rule) }
+.pv-number { color:#101010; border:1px solid #101010; font:700 20px/1 Consolas,monospace; background:var(--acid); flex:none; padding:10px 9px }
+#projects .pv-top .pv-name {
+  margin:0 auto 0 0; font:800 clamp(21px,2vw,30px)/1.15 Arial,"Microsoft YaHei",sans-serif;
+  letter-spacing:-.035em; text-transform:none; text-wrap:pretty; min-width:0
+}
+#projects .pv-top .pv-name:lang(zh) { letter-spacing:-.02em }
+.work-sheet :is(.pv-lang,.pv-close,.pv-tab){
+  color:var(--ink); background:none; border:none; min-height:44px; padding:0; flex:none;
+  justify-content:center; font:bold 15px/1.2 Arial,"Microsoft YaHei",sans-serif; letter-spacing:0
+}
+.work-sheet .pv-lang { min-width:44px; font-size:14px }
+.work-sheet .pv-close { gap:12px; border-left:1px solid var(--pv-rule); padding:0 2px 0 22px; min-width:44px }
+.pv-close::after {
+  content:""; width:22px; height:22px; transform:rotate(45deg);
+  background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat
+}
+.pv-line { background:var(--paper); border-bottom:1px solid var(--pv-rule); padding-inline:var(--space) }
+.pv-tabs { gap:clamp(26px,3.5vw,52px) }
+.work-sheet .pv-tab { position:relative; color:var(--pv-muted); font-size:16px; min-height:54px }
+.work-sheet .pv-tab[aria-selected=true] { color:var(--pv-action) }
+.work-sheet .pv-tab[aria-selected=true]::after { content:""; height:4px; position:absolute; inset:auto 0 -1px; background:currentColor }
+.work-sheet :is(.pv-tab,.pv-close,.pv-lang):hover { color:var(--pv-action) }
+#projects .work-sheet :is(.pv-tab,.pv-close,.pv-lang):focus-visible { outline:2px solid var(--pv-action); outline-offset:-1px }
+.pv-body { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--pv-rail) var(--paper) }
+.pv-panel { padding:var(--space); min-width:0 }
+.pv-copy,.pv-visual { min-width:0 }
+.pv-overview { display:grid; grid-template-columns:minmax(0, .88fr) minmax(0,1.25fr); align-items:start; gap:clamp(24px,3.4vw,58px) }
+.pv-overview .detail { display:block; padding:0 }
+.pv-overview .detail p,.pv-overview .parkintro { max-width:65ch; font:400 17px/1.6 Arial,"Microsoft YaHei",sans-serif; margin:0; color:var(--ink); letter-spacing:0 }
+.pv-overview .detail .inset { margin-top:22px; box-shadow:none; border:1px solid var(--pv-rule); border-left:4px solid var(--pv-action) }
+.pv-overview .inset em { display:block; font:bold 14px/1.3 Arial,"Microsoft YaHei",sans-serif; margin:0 0 7px }
+.pv-overview .detail .inset p { color:inherit; font-size:16px; line-height:1.5 }
+.pv-overview .under { margin-top:18px }
+.pv-story { display:inline-flex; min-height:44px; align-items:center; justify-content:center; margin:14px 0 0;
+  color:var(--pv-action); text-decoration:underline; text-underline-offset:5px; font-weight:bold }
+.pv-story:hover { background:var(--acid); color:#101010 }
+#projects .pv-overview .build-gallery { margin:0!important; padding:0!important }
+#projects .pv-overview .build-gallery figure:not([hidden]) { display:block }
+#projects .pv-overview .build-gallery figure>div { aspect-ratio:1.55 }
+#projects .pv-overview .build-gallery figure figcaption { font-size:16px; max-width:none; padding-bottom:0!important }
+#projects .pv-overview .build-gallery figure figcaption b.small { margin-bottom:5px; font-size:13px }
+#projects .pv-overview .build-picker { margin:0 0 14px }
+#projects .pv-overview .bay-note { margin-top:18px; color:var(--pv-muted); border-color:var(--pv-rule)!important; font-size:14px!important }
+#yu-monitor .pv-run .ym-case { padding:0 }
+#yu-monitor .pv-run .ym-grid { padding:18px 0 }
+#yu-monitor .pv-run .ym-copy h4 { font-size:clamp(24px,2.1vw,38px) }
+#yu-monitor .pv-run .ym-copy p { font-size:16px }
+
+/* The first screen pairs the model with its controls. Switching to telemetry
+   keeps the same car, sensor readings and gate state. */
+.work-sheet[data-work=parking] .pv-run,.work-sheet[data-work=lift] .pv-run { padding:0; height:100% }
+#projects .pv-run #lot {
+  margin:0; border:0; padding:16px var(--space); min-height:100%; display:flex; flex-direction:column; justify-content:center; gap:13px
+}
+#projects .pv-run #lot .console { grid-template-columns:minmax(0,1fr) clamp(238px,25%,310px); gap:22px; margin:0 }
+#projects .pv-run #lot #yard { width:100%; max-height:clamp(250px,calc(93dvh - 414px),412px) }
+#projects .pv-run #lot #hmi { padding:14px }
+#projects .pv-run #lot #hmi .row { padding:4px 0 }
+#projects .pv-run #lot #tripSteps { margin:5px 0 0 }
+#projects .pv-run #lot #tripDetail { margin:0 }
+#projects .pv-run #lot .hint { margin:0; font-size:14px }
+#projects .pv-run #lot .parkbar { margin:0; padding:12px 0 0 }
+#projects .pv-run #lot #parkstate { font-weight:700 }
+.work-sheet .pv-dash { padding:0; min-height:100%; background:var(--pv-head) }
+#projects .pv-dash #tb { margin:0; min-height:100% }
+#projects .pv-dash .tbGrid { grid-template-rows:repeat(6,clamp(66px,calc((93dvh - 300px)/6),86px)); max-width:990px; padding:15px; gap:8px }
+#projects .pv-dash #tb :is(header,footer) { padding:12px var(--space); min-height:44px }
+#projects .pv-run #lab { border:0; margin:0; min-height:100%; padding:14px var(--space); gap:8px }
+#projects .pv-run #lab #art { height:clamp(286px,calc(93dvh - 319px),500px); margin:0; transform:none }
+#projects .pv-run #lab #machine { max-width:710px; width:100%; margin:auto }
+#projects .pv-run #lab .rail { margin-bottom:0 }
+#projects .pv-run #lab .floor { right:0 }
+#projects .pv-run #lab .panel { margin:0 }
+#projects .pv-run #lab.eng #art { height:clamp(280px,calc(93dvh - 441px),384px) }
+#projects .pv-run #lab figcaption { padding:10px 0 0 }
+#projects .pv-run #lab figcaption .replay-link { margin:0 auto 0 0 }
+@media(max-height:815px) and (min-width:901px) {
+  #projects .pv-run #lot { padding-block:8px; gap:8px }
+  #projects .pv-run #lot #hmi { font-size:12px; padding:10px }
+  #projects .pv-run #lot #hmi .row { padding:3px 0 }
+  #projects .pv-run #lot #hmi small { margin-top:8px }
+  .work-sheet .pv-tab { min-height:46px }
+  .work-sheet .pv-top { padding-block:7px }
+}
+@media(max-width:900px) {
+  html.viewing-work { scrollbar-gutter:auto }
+  #projects .work-sheet,.work-sheet[data-work=lift] { width:100%; height:100dvh; max-height:none; border:0; box-shadow:none }
+  .work-sheet .pv-overview { grid-template-columns:1fr; gap:20px }
+  #projects .pv-run #lot .console { display:grid; grid-template-columns:minmax(0,1fr) 42%; gap:15px }
+  #projects .pv-run #lot #hmi { display:block }
+  #projects .pv-run #lot #hmi small { margin-top:10px }
+  .work-sheet .pv-top { padding:8px var(--space); padding-top:max(8px,env(safe-area-inset-top)); gap:10px }
+  .pv-number { font-size:17px; padding:8px }
+  .work-sheet .pv-tab { min-height:48px; font-size:15px }
+  .pv-body { padding-bottom:env(safe-area-inset-bottom) }
+  .pv-overview .detail p,.pv-overview .parkintro { font-size:16px }
+  #projects .pv-run #lab #art { height:clamp(270px,calc(100dvh - 305px),61vw); max-height:none }
+}
+@media(max-width:680px) {
+  #projects .work-sheet { --space:16px }
+  .work-sheet .pv-top { gap:9px; padding-right:5px }
+  .work-sheet .pv-close { padding:0; gap:0 }
+  .work-sheet .pv-close span { display:none }
+  .work-sheet .pv-close::after { width:19px; height:19px }
+  .work-sheet .pv-lang { margin-right:-7px; font-size:13px }
+  #projects .work-sheet .pv-top .pv-name { font-size:clamp(17px,4.6vw,21px); line-height:1.15 }
+  .pv-number { padding:7px 6px; font-size:15px }
+  .pv-tabs { gap:0; width:100%; justify-content:space-between }
+  .work-sheet .pv-tab { font-size:14px; padding:0 4px }
+  .work-sheet:not([data-work=parking]) .pv-tab { flex:1 }
+  #projects .pv-run #lot { gap:9px; padding-block:9px 12px; justify-content:flex-start }
+  #projects .pv-run #lot .console { display:contents }
+  #projects .pv-run #lot #hmi { display:grid; grid-template-columns:1fr 1fr; gap:12px; order:1; margin:0; padding:12px }
+  #projects .pv-run #lot #hmi small { margin-top:0 }
+  #projects .pv-run #lot #hmi .row { padding:4px 0 }
+  #projects .pv-run #lot #tripSteps { margin:0 }
+  #projects .pv-run #lot #parkstate { margin:2px auto }
+  #projects .pv-run #lot .parkbar { padding-top:10px; gap:7px }
+  #projects .pv-run #lot #yard { max-height:36dvh }
+  #projects .pv-run #lab { justify-content:center }
+  #projects .pv-run #lab #machine { margin:8px auto; flex:none }
+  #projects .pv-run #lab #art,#projects .pv-run #lab.eng #art { height:auto; max-height:min(55dvh,500px) }
+  #projects .pv-run #lab .rail button { min-height:44px }
+  #projects .pv-dash .tbGrid { gap:5px; padding:10px 6px; grid-template-rows:repeat(6,clamp(65px,10dvh,77px)) }
+}
+@media(min-width:681px) and (max-width:900px) {
+  #projects .pv-run #lot { gap:8px; padding-block:10px }
+  #projects .pv-run #lot #hmi { padding:10px }
+}
+@media(max-width:370px) {
+  #projects .work-sheet { --space:11px }
+  .work-sheet .pv-top { gap:6px }
+  .work-sheet .pv-tab { font-size:13px; padding:0 2px }
+  #projects .pv-run #lot #hmi { padding:9px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .work-sheet[open] { animation:pv-show .16s ease-out }
+  @keyframes pv-show { from { opacity:.5; transform:translateY(6px) } }
+}
+
+/* The same reading layout is used for every page, including older projects. */
+.work-sheet .pv-name { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere }
+#projects .pv-line { padding-right:0; padding-left:0 }
+#projects .pv-tabs {
+  position:relative; min-width:0; max-width:100%; padding:0 var(--space); align-items:stretch;
+  gap:clamp(23px,3vw,44px); overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:thin;
+  scrollbar-color:var(--pv-rail) transparent
+}
+#projects .work-sheet .pv-tab {
+  flex:0 0 auto; max-width:min(70vw,282px); min-width:52px; line-height:1.28;
+  padding:6px 0; white-space:normal; overflow-wrap:anywhere; text-align:center
+}
+#projects .work-sheet .pv-tab::after { bottom:0 }
+#projects .pv-overview { gap:clamp(26px,3.2vw,48px); min-height:0; padding:clamp(24px,2.5vw,40px) var(--space) }
+#projects .pv-overview.pv-reading,#projects .pv-overview.pv-image-only { display:block }
+.pv-reading .pv-copy { max-width:700px; margin-inline:auto }
+.pv-image-only .pv-visual { max-width:760px; margin-inline:auto }
+#projects .pv-tech {
+  margin:0 0 19px; padding:0 0 14px; color:var(--pv-action); border-bottom:1px solid var(--pv-rule);
+  font:bold 14px/1.45 Consolas,"Microsoft YaHei",monospace; text-transform:none; letter-spacing:.02em
+}
+#projects .pv-copy { overflow-wrap:anywhere }
+#projects .pv-copy p:not(.bay-note) {
+  white-space:pre-line; margin:0; font:400 18px/1.6 Arial,"Microsoft YaHei",sans-serif;
+  max-width:68ch; letter-spacing:0; color:var(--ink); text-wrap:pretty
+}
+#projects .pv-copy:lang(zh) p:not(.bay-note){ line-height:1.85; letter-spacing:.005em }
+#projects .pv-copy .parkintro { padding:0; max-width:none }
+#projects .pv-copy .pv-story { margin:14px 19px 0 0; font-size:16px; letter-spacing:0 }
+#projects .pv-copy .pv-story:hover { color:#101010 }
+#projects .pv-copy .work-extras { margin-top:18px; padding-top:18px; border-top:1px solid var(--pv-rule) }
+#projects .pv-copy .fp-links { margin-top:10px }
+#projects .pv-copy .fp-links a { min-height:38px; font:700 15px/1.4 Arial,sans-serif }
+#projects .pv-overview .bay-note { font:400 14px/1.55 Arial,sans-serif; margin:18px 0 0 }
+#projects .pv-visual { position:sticky; top:var(--space) }
+#projects .pv-overview .build-gallery { display:block!important }
+#projects .pv-overview .build-gallery figure {
+  margin:0; padding:0; border:none; box-shadow:none; background:transparent; overflow:visible; text-align:left
+}
+#projects .pv-overview .build-gallery figure>div {
+  aspect-ratio:1.5; max-height:clamp(230px,48dvh,478px); width:100%; background:var(--pv-base)!important;
+  border:1px solid var(--pv-rule)!important; overflow:hidden; display:grid; align-items:stretch; grid-template-rows:minmax(0,1fr)
+}
+#projects .pv-overview figure :is(a,img,video) { min-height:0; min-width:0; width:100%; height:100%; object-fit:contain!important; max-height:none!important }
+#projects .pv-overview .build-gallery figure figcaption {
+  display:block!important; font:400 15px/1.55 Arial,"Microsoft YaHei",sans-serif; margin:0; padding-top:13px!important;
+  text-align:left; overflow-wrap:anywhere; text-transform:none; letter-spacing:0; color:var(--pv-muted)
+}
+#projects .pv-overview .build-gallery figure figcaption[hidden] { display:none!important }
+#projects .pv-overview .build-gallery figure figcaption b.small:not(:empty) {
+  display:inline; margin-right:11px; font:bold 13px/1.45 Consolas,monospace; color:var(--pv-action)
+}
+#projects .pv-overview .build-gallery figure figcaption b:empty { display:none }
+#projects .pv-overview figure:has(video) .media-caption::after { content:none }
+#projects .pv-overview .fp-mark { display:inline-block; margin:0 7px 3px 0; font:700 12px/1.45 Consolas,monospace; color:var(--paper); background:var(--ink) }
+.pv-film,.pv-thumbs { display:flex; align-items:center; gap:8px; min-width:0 }
+.pv-film { margin-top:18px; border-top:1px solid var(--pv-rule); padding-top:14px }
+.pv-thumbs { flex:1; padding:2px; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--pv-rail) transparent; overscroll-behavior-x:contain }
+#projects .pv-film button {
+  flex:none; background:none; border:1px solid var(--pv-rule); color:var(--ink); box-shadow:none; padding:0;
+  min-height:44px; min-width:44px; display:grid; place-items:center
+}
+#projects .pv-film .pv-thumb { width:94px; padding:3px; gap:3px }
+#projects .pv-film .pv-thumb:is(:hover,[aria-pressed=true]) { border-color:var(--pv-action); color:var(--pv-action); box-shadow:0 0 0 1px var(--pv-action) }
+#projects .pv-film .pv-thumb :is(img,.pv-play) { height:48px; max-width:100%; width:100%; object-fit:cover; background:var(--pv-base); display:grid; place-items:center }
+#projects .pv-thumb-label { width:100%; min-width:0; max-width:84px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font:700 12px/1.45 Arial,sans-serif; letter-spacing:0; text-transform:none }
+#projects .pv-film .pv-arrow { width:44px; height:44px; border-radius:50% }
+#projects .pv-film .pv-arrow:hover { background:var(--pv-action); border-color:var(--pv-action); color:var(--pv-on) }
+.pv-arrow::after { content:""; width:10px; height:10px; border:solid currentColor; border-width:2px 2px 0 0; transform:translateX(-2px) rotate(45deg) }
+.pv-prev::after { transform:translateX(2px) rotate(-135deg) }
+.pv-blind { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.pv-all { position:relative; margin-left:auto; flex:none; font:700 12px/1 Consolas,monospace; color:var(--pv-action); border-left:1px solid var(--pv-rule); height:44px; min-width:65px; display:flex; align-items:center; justify-content:center; gap:6px }
+.pv-all::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg) }
+.pv-all select { cursor:pointer; position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; font-size:16px }
+.pv-all:focus-within { outline:2px solid var(--pv-action); outline-offset:-2px }
+.pv-top { position:relative }
+#projects .pv-share { display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; border:0; color:var(--ink); background:none; margin-right:-12px }
+#projects .pv-share:hover { color:var(--pv-action) }
+.pv-share::before,.pv-share::after { content:""; grid-area:1/1; width:11px; height:6px; border:2px solid currentColor; border-radius:10px; transform:rotate(-45deg) translateX(-5px) }
+.pv-share::before { transform:rotate(-45deg) translateX(5px) }
+.pv-notice:not(:empty) { position:absolute; z-index:3; right:var(--space); top:calc(100% + 8px); padding:9px 12px; background:var(--ink); color:var(--paper); font:700 14px/1.3 Arial,sans-serif }
+#projects .work-cover.no-photo {
+  color:var(--ink); background:repeating-linear-gradient(-45deg,transparent 0 12px,var(--pv-rule) 12px 13px),var(--pv-head)
+}
+#projects .work-cover.no-photo .number { position:static; font-size:clamp(20px,3vw,38px); margin:auto; border:1px solid currentColor }
+#projects .work-cover.no-photo { display:grid; place-content:center }
+#projects .work-actions:not(:has(.work-slot)) .work-more { grid-column:1/-1 }
+#projects .pv-run #lab { width:min(100%,820px); margin:auto }
+@media(max-width:900px){
+  #projects .pv-overview { grid-template-columns:minmax(0,1fr); gap:20px; max-width:760px; margin-inline:auto; padding:22px var(--space) }
+  #projects .pv-visual { position:static }
+  #projects .pv-copy p:not(.bay-note) { font-size:16px }
+  #projects .pv-copy:lang(zh) p:not(.bay-note) { line-height:1.7 }
+  #projects .pv-tech { font-size:13px; margin-bottom:13px; padding-bottom:10px }
+  #projects .pv-copy .pv-story { margin:5px 12px 0 0; font-size:15px }
+  #projects .pv-overview .bay-note { margin-top:10px }
+  #projects .pv-overview .build-gallery figure figcaption { font-size:14px; padding-top:9px!important }
+}
+@media(max-width:680px){
+  #projects .pv-share { margin-right:-9px }
+  #projects .pv-tabs { gap:20px; justify-content:start; padding-inline:var(--space); scrollbar-width:none }
+  #projects .work-sheet .pv-tab { font-size:14px }
+  #projects .pv-overview { padding-block:16px 28px; gap:16px }
+  #projects .pv-film { gap:5px; margin-top:14px; padding-top:10px }
+  #projects .pv-film .pv-thumb { width:76px }
+  #projects .pv-thumb-label { max-width:66px }
+  #projects .pv-film .pv-thumb :is(img,.pv-play) { height:40px }
+}
+@media(max-width:390px){
+  #projects .pv-tabs { gap:14px }
+  #projects .work-sheet .pv-tab { min-width:0; font-size:13px }
+}
