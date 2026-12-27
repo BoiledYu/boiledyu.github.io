@@ -1,56 +1,37 @@
-// Public route names remain independent of Studio titles, media order and row numbers.
+// One public route per project. The three old case URLs are inbound aliases only.
 ;(()=>{
-  const paths=Object.freeze({lift:'elevator.html',parking:'parking.html',finpulse:'finpulse.html'})
-  const zh=()=>document.documentElement.lang==='zh'
-  const href=id=>Object.hasOwn(paths,id)?paths[id]+(zh()?'?lang=zh':''):''
-  window.FelixCases=Object.freeze({href,paths})
-  if(!document.getElementById('projects'))return
-  document.addEventListener('DOMContentLoaded',()=>{
-    // The shared project sheet owns the cover and includes the case link inside.
-    if (window.setupWorkViews && typeof window.HTMLDialogElement?.prototype.showModal==='function') return
-    const rows=document.querySelectorAll('#projects.showcase > details[data-project-id]')
-    const tasks=[]
-    for(const row of rows){
-      const key=row.dataset.projectId
-      const title=row.querySelector('summary h3')
-      const cover=row.querySelector('summary .work-cover')
-      if(!href(key)||!cover||!title)continue
-      const link=document.createElement('a')
-      link.className='case-cover'
-      link.style.gridRow=row.style.gridRow
-      const badge=document.createElement('span')
-      link.append(badge)
-      // The photo link is outside the disclosure button and the editable row.
-      const demo=row.previousElementSibling
-      ;(demo?.matches('.work-launch')?demo:row).before(link)
-      const details=document.createElement('a')
-      details.className='case-detail'
-      row.querySelector('.detail .inset')?.append(details)
-      const align=()=>{
-        const r=cover.getBoundingClientRect(),parent=row.getBoundingClientRect()
-        link.style.marginTop=(r.top-parent.top)+'px'
-        link.style.marginLeft=(r.left-parent.left)+'px'
-        link.style.width=r.width+'px'
-        link.style.height=r.height+'px'
-        badge.textContent=(zh()?'项目案例':r.width<124?'Case':'Case study')+' ↗'
-      }
-      const sync=()=>{
-        details.href=link.href=href(key)
-        details.textContent=zh()?'阅读完整案例 ↗':'Read case study ↗'
-        link.setAttribute('aria-label',(zh()?'项目案例 · ':'Case study · ')+title.textContent.trim())
-        align()
-      }
-      tasks.push(sync)
-      if(window.ResizeObserver){
-        const measure=new ResizeObserver(align)
-        measure.observe(row.querySelector('summary'))
-        measure.observe(cover)
-      }
-      sync()
+  const projects=document.getElementById('projects')
+  if(!projects)return
+  const visible=new Set([...projects.querySelectorAll(':scope > details[data-project-id]:not([hidden])')].map(row=>row.dataset.projectId))
+  const has=key=>visible.has(key)
+  if(!has('lift')||!has('finpulse')){
+    const intro=document.getElementById('intro')
+    if(intro){
+      intro.dataset.en='I study automation at McMaster University. Here are my projects and engineering notes.'
+      intro.dataset.z='我在麦克马斯特大学学习自动化。这里记录了我的作品和工程实践。'
+      intro.textContent=document.documentElement.lang==='zh'?intro.dataset.z:intro.dataset.en
     }
-    const refresh=()=>tasks.forEach(fn=>fn())
-    window.addEventListener('resize',refresh)
-    document.fonts?.ready.then(refresh)
-    document.getElementById('lang').addEventListener('click',refresh)
-  },{once:true})
+  }
+  const href=(key,page='')=>has(key)?'#build-'+key+(page?'/'+page:''):''
+  window.FelixCases=Object.freeze({has,href})
+  // Do not follow a bookmark into an unlisted model or an empty project sheet.
+  function guard(event){
+    const requested=location.hash.slice(1)
+    const key=requested.startsWith('build-')?requested.slice(6).split('/')[0]:
+      /^(lab|lift(?:-.*)?)$/.test(requested)?'lift':
+      /^(lot|dashboard|parking(?:-.*)?)$/.test(requested)?'parking':
+      /^(yu-monitor|finpulse(?:-.*)?)$/.test(requested)?'finpulse':''
+    if((key&&!has(key))||(requested==='replays'&&!['lift','parking','finpulse'].some(has))){
+      // A freshly published custom link may arrive in an already open older
+      // tab. Keep that fragment for Reload until the document is re-read.
+      if(!event||!requested.startsWith('build-')||['lift','parking','finpulse'].includes(key))
+        history.replaceState(null,'','#projects')
+      projects.scrollIntoView({behavior:'instant'})
+    }
+  }
+  if(location.protocol!=='about:'){
+    guard()
+    window.addEventListener('popstate',guard)
+    window.addEventListener('hashchange',guard)
+  }
 })()

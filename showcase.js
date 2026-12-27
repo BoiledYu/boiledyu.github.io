@@ -4,8 +4,29 @@
   const list = document.getElementById('projects')
   if (!list) return
   const studio = location.protocol==='about:'
+  if(!studio){
+    const header=document.querySelector('body > header')
+    const destinations=['projects','journal'].map(key=>[header?.querySelector('nav a[href="#'+key+'"]'),document.getElementById(key)])
+    if(header&&destinations.every(([a,s])=>a&&s)){
+      let frame=0,active
+      const update=()=>{
+        frame=0
+        const marker=Math.max(0,header.getBoundingClientRect().bottom)+34
+        const bottom=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-2
+        const next=destinations.findLast(([a,section])=>section.getBoundingClientRect().top<=marker||bottom&&section.id==='journal'&&location.hash==='#journal')?.[0]
+        if(next===active)return
+        active?.removeAttribute('aria-current')
+        active=next
+        active?.setAttribute('aria-current','location')
+      }
+      const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)}
+      for(const evt of ['scroll','resize','pageshow','hashchange'])addEventListener(evt,schedule,{passive:true})
+      if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body)
+      schedule()
+    }
+  }
   const sheets = !!window.setupWorkViews && typeof window.HTMLDialogElement?.prototype.showModal==='function'
-  const rows = [...list.querySelectorAll(':scope > details[data-project]')]
+  const rows = [...list.querySelectorAll(':scope > details[data-project]:not([hidden])')]
   const zh = () => document.documentElement.lang === 'zh'
   const str = (en, cn) => zh() ? cn : en
   const text = (tag, cls, en, cn) => {
@@ -22,7 +43,7 @@
   const demos = {
     lift: ['#lab', 'Try elevator', '操作电梯'],
     parking: ['#parking', 'Try parking', '模拟停车'],
-    finpulse: ['#finpulse-demo', 'Run demo', '试运行']
+    finpulse: ['#finpulse-demo', 'Try monitor', '模拟监控']
   }
   const measure = []
   const selectMedia = new Map()
@@ -119,6 +140,7 @@
   }
   list.classList.add('showcase')
   rows.forEach(project)
+  if (!rows.length) list.append(text('p','work-empty','No projects on display yet.','暂时没有展示的作品。'))
   const layout = () => measure.forEach(fn=>fn())
   layout()
   window.addEventListener('resize',layout)
@@ -332,7 +354,7 @@
   }
   const liftTitle = document.querySelector('#lab figcaption > span')
   if (liftTitle) {
-    const link = text('a','build-link','Three-floor elevator ↘','三层电梯详情 ↘')
+    const link = text('a','build-link','Explore this elevator →','了解这个项目 →')
     link.href='#build-lift'
     liftTitle.replaceWith(link)
   }

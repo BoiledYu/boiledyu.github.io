@@ -480,4 +480,7 @@ if(byId('finpulse-demo')&&document.querySelectorAll('#fp-gaps .ym-plot svg circl
     types:()=>[['gaps',t('Chart gap','曲线缺测')],['collect',t('Logging','后台采集')]]}
 }
 
+for(const key of Object.keys(cases)){
+  if(window.FelixCases&&!FelixCases.has(key))delete cases[key]
+}
 export {cases,t,two,clip,make,btn,svg}

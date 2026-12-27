@@ -9,10 +9,10 @@ modal.innerHTML=[
   '<div class="rp-menu-title"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 1v22l16-11zM18 1v22l16-11z"/></svg>',
   '<h2 id="rp-picker-title" tabindex="-1"></h2><span id="rp-total"></span></div>',
   '<button type="button" id="rp-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span></span></button>',
-  '<div class="rp-projects"></div><div class="rp-tools"><button id="rp-lang"></button>',
+  '<div class="rp-projects"></div><div class="rp-tools"><button id="rp-back" type="button"></button><button id="rp-lang"></button>',
   '<button id="rp-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div>',
   '<div id="rp-picker"></div>',
-  '<div class="rp-main"><div class="rp-heading"><h2 id="rp-title" tabindex="-1"></h2><div class="rp-variants"></div></div>',
+  '<div class="rp-main"><div class="rp-heading"><div class="rp-title-wrap"><div id="rp-state"></div><h2 id="rp-title" tabindex="-1"></h2></div><div class="rp-variants"></div></div>',
   '<div class="rp-layout">',
   '<div class="rp-scene"><div class="rp-scene-bar"><span id="rp-meta"></span><span id="rp-sim"></span></div><div id="rp-board"></div></div>',
   '<dl class="rp-stats"></dl>',
@@ -25,7 +25,7 @@ modal.innerHTML=[
   '<div class="rp-story"><div id="rp-index" aria-hidden="true"></div><div><h3 id="rp-summary"></h3><p id="rp-detail"></p></div></div>',
   '<div class="rp-traces"><div class="rp-trace-bar"><span></span><small></small></div><div id="rp-channels"></div>',
   '<div id="rp-guide"></div></div></div>',
-  '<div class="rp-note"><span></span><button id="rp-back" type="button"></button></div>',
+  '<div class="rp-note"><span></span></div>',
   '<div id="rp-announce" aria-live="polite" aria-atomic="true"></div></div>'
 ].join('')
 document.body.append(modal)
@@ -45,6 +45,9 @@ function updateControls(){
   const label=run?t('Pause','暂停'):intro?t('Play from start','从头播放'):moment>=view.duration?
     t('Replay','重新播放'):moment===0?t('Play','播放'):t('Resume','继续')
   text(q('#rp-play span'),label)
+  const status=run?t('Playing','正在播放'):intro?t('Paused at a key moment','已暂停在关键时刻'):
+    moment===view.duration?t('Replay complete','回放结束'):t('Paused','已暂停')
+  text(q('#rp-state'),cases[project].label()+'  /  '+status)
   q('#rp-play path').setAttribute('d',run?'M4 3H8V17H4ZM12 3H16V17H12Z':'M5 2L18 10L5 18Z')
   play.dataset.running=String(Boolean(run))
   text(speed,rate+'×')
@@ -203,8 +206,10 @@ const picker=q('#rp-picker')
 function commonLabels(){
   text(q('#rp-lang'),t('中文','EN'))
   setLabel(q('#rp-lang'),t('Switch to Chinese','切换到英文'))
-  setLabel(q('#rp-close'),t('Close replay','关闭回放'))
-  const label=t('All replays','全部案例')
+  setLabel(q('#rp-close'),history.state?.viaMenu?t('Back to all scenarios','返回全部场景'):
+    document.querySelector('dialog.work-sheet[open]')?t('Back to project','返回项目'):
+      t('Back to selected work','返回作品选'))
+  const label=t('All replays','全部场景')
   text(q('#rp-all span'),label)
   setLabel(q('#rp-all'),label)
 }
@@ -261,7 +266,7 @@ function menuItems(){
     ]]
   ].filter(([id])=>cases[id])
 }
-function choose(translate=false){
+function choose(translate=false,restore){
   const previous=project
   if(previous&&previous!=='menu')stop()
   project='menu'
@@ -272,8 +277,8 @@ function choose(translate=false){
   clearPicker()
   commonLabels()
   const groups=menuItems(),count=groups.reduce((n,g)=>n+g[3].length,0)
-  text(q('#rp-picker-title'),t('Replays','案例回放'))
-  text(q('#rp-total'),t(groups.length+' projects / '+count+' scenarios',groups.length+' 个项目 / '+count+' 个案例'))
+  text(q('#rp-picker-title'),t('Scenario replays','场景回放'))
+  text(q('#rp-total'),t(groups.length+' projects / '+count+' scenarios',groups.length+' 个项目 / '+count+' 个场景'))
   let target
   groups.forEach(([id,name,tech,options],index)=>{
     const group=make('div','rp-group')
@@ -300,14 +305,15 @@ function choose(translate=false){
       item.onpointerenter=e=>{if(e.pointerType==='mouse')preview.cue(key)}
       item.onfocus=()=>{if(item.matches(':focus-visible'))preview.cue(key)}
       list.append(item)
-      if(id===previous&&(type===key||type==='last'&&key==='in'))target=item
+      if(restore?id===restore.key&&key===restore.mode:id===previous&&(type===key||type==='last'&&key==='in'))target=item
     }
   })
   if(!translate){
     modal.scrollTop=0
     if(target){
       target.focus({preventScroll:true})
-      target.scrollIntoView({block:'nearest',behavior:'instant'})
+      if(Number.isFinite(restore?.y))modal.scrollTop=restore.y
+      else target.scrollIntoView({block:'nearest',behavior:'instant'})
     }else q('#rp-picker-title').focus({preventScroll:true})
   }
 }
@@ -328,7 +334,7 @@ function build(active,mode,preserve=false){
   text(q('.rp-note span'),view.foot)
   text(q('.rp-trace-bar span'),t('Signal trace','信号追踪'))
   text(q('.rp-trace-bar small'),t('Select or drag a trace','点选看说明 · 横拖定位'))
-  text(q('#rp-back'),t('Try the model','自己试试')+' ↗')
+  text(q('#rp-back'),t('Try it','自己试试')+' →')
   commonLabels()
   setLabel(prev,t('Previous step','上一步'));setLabel(next,t('Next step','下一步'))
   setLabel(range,t('Replay time','回放时间'))
@@ -388,9 +394,10 @@ export function hide(){
  q('#rp-board').replaceChildren()
  syncDemo();syncAudio()
 }
-export function show(id,mode,setURL,done){
+export const position=()=>({project,type,moment,intro,y:modal.scrollTop})
+export function show(id,mode,setURL,done,restore){
  navigate=setURL;exit=done
- if(id==='menu')choose()
+ if(id==='menu')choose(false,restore)
  else {
    if(!cases[id])throw Error('Project not available')
    build(id,mode)
@@ -401,7 +408,16 @@ export function show(id,mode,setURL,done){
    syncDemo();syncAudio()
    if(id==='menu')q('#rp-picker-title').focus({preventScroll:true})
  }
- if(id!=='menu')q('#rp-title').focus({preventScroll:true})
+ if(id!=='menu'){
+    q('#rp-title').focus({preventScroll:true})
+    if(restore?.project===id&&restore.type===mode&&Number.isFinite(restore.moment)){
+      intro=restore.intro
+      render(restore.moment,true)
+      updateControls()
+      modal.scrollTop=restore.y
+      q('#rp-back').focus({preventScroll:true})
+    }
+  }
 }
 function close(move=false){exit(project==='menu'?'#projects':cases[project].model,type,move)}
 byId('lang').addEventListener('click',()=>{

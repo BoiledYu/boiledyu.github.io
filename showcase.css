@@ -4,6 +4,15 @@
 .skip-main:focus { transform:none }
 #main:focus, #lab:focus, #lot:focus, #tb:focus, .ym-viewer:focus, .ym-case:focus { outline:none }
 body > header { padding-inline:3.5%; height:70px; gap:12px }
+/* Keep the same five destinations reachable while reading a long entry.
+   Reserve exactly the header height for deep links and keyboard focus. */
+@media (min-height:480px) {
+  html { scroll-padding-top:70px }
+  body > header { position:sticky; top:0; z-index:16; background:var(--paper) }
+}
+@media (min-height:480px) and (max-width:800px) {
+  html { scroll-padding-top:62px }
+}
 body > header .brand { min-height:44px; min-width:44px; justify-content:flex-start; font-size:22px }
 body > header nav { display:flex; gap:clamp(16px,2.6vw,46px); align-items:center; font:bold 14px/1 Arial,"Microsoft YaHei",sans-serif; letter-spacing:-.02em }
 body > header nav :is(a,#lang) { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; border:0; position:relative; white-space:nowrap }

@@ -404,3 +404,25 @@ html.reading-replay { overflow:hidden;scroll-behavior:auto;scrollbar-gutter:stab
 @media(prefers-reduced-motion:no-preference){
  #replay[open] #rp-picker { animation:rp-sheet .18s ease-out }
 }
+
+/* Keep the two distinct exits in reach without scrolling through the traces. */
+#replay #rp-state { font:700 13px/1.4 var(--mono); letter-spacing:.02em; color:var(--amber,var(--blue));margin-bottom:6px }
+#replay .rp-head #rp-back { color:var(--acid);font-size:14px;text-decoration:none;margin-inline:0 6px }
+#replay[data-case=menu] #rp-back { display:none }
+#replay .rp-head #rp-back:hover { text-decoration:underline;text-underline-offset:4px }
+#replay .rp-heading { padding-block:13px }
+@media(max-width:820px) {
+ #replay:not([data-case=menu]) .rp-head { padding:3px 8px }
+ #replay .rp-head .rp-projects {display:none}
+ #replay .rp-head #rp-all span { display:inline }
+ #replay .rp-head #rp-all { padding:0 10px 0 4px;font-size:14px;border:0 }
+ #replay .rp-title-wrap { width:100% }
+ #replay .rp-heading {padding-block:11px}
+ #replay #rp-state { font-size:12px;margin-bottom:5px }
+ #replay .rp-head #rp-back {padding:0 9px}
+}
+@media(max-width:380px) {
+ #replay .rp-head #rp-all,#replay .rp-head #rp-back { font-size:12px;padding:0 4px }
+ #replay #rp-all svg { width:15px }
+ #replay .rp-tools #rp-close {margin-left:0}
+}

@@ -58,6 +58,15 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
     const sync=()=>{
       if(!item.dialog.open)return
       const bar=item.bar,css=getComputedStyle(bar)
+      // Keep both rows visible for short titles on phones. Arbitrary or long
+      // Studio page names retain the scrollable strip and native all-pages menu.
+      const count=item.tabs.length
+      const fit=line.clientWidth<=620&&count>=4&&count<=6&&item.tabs.every(t=>{
+        const title=t.button.textContent.trim()
+        return [...title].reduce((n,c)=>n+(c.charCodeAt(0)>255?1:.54),0)<=9
+      })
+      bar.dataset.grid=fit?String(count):''
+      if(fit){wrap.hidden=true;bar.scrollLeft=0;return}
       const need=item.tabs.reduce((n,t)=>n+t.button.offsetWidth,0)+
         parseFloat(css.columnGap)*(item.tabs.length-1)+parseFloat(css.paddingLeft)+parseFloat(css.paddingRight)
       wrap.hidden=need<=line.clientWidth+1
@@ -139,6 +148,7 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
       if(video)video.preload='none'
       if(photo)photo.alt=str(en||names[0],zh||names[1])
       gallery.append(f)
+      if(photo)window.ProjectTools?.annotate(f)
       if(!rail)continue
       const b=control(rail,'pv-thumb')
       if(photo){
@@ -194,16 +204,18 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
       if(first){
         const link=copy.querySelector('.project-link')
         if(link){link.removeAttribute('style');link.className='pv-story project-link';copy.append(link)}
-        const jump=copy.querySelector('#try')
-        if(jump){
-          jump.replaceChildren(text('span','','Run the model','试运行电梯'))
-          delete jump.dataset.z
-          delete jump.dataset.en
-          jump.className='pv-story'
-        }
+        copy.querySelector('#try')?.remove()
         const extras=row.querySelector('.work-extras')
+        const actions=node('div','pv-actions',copy)
+        if(item.demo){
+          const [hash,en,zh]=models[key]
+          const launch=text('a','pv-try',en,zh)
+          launch.href=hash
+          actions.append(launch)
+          if(!studio)window.addProjectReplay?.(key,actions)
+        }
+        if(link)actions.append(link)
         if(extras)copy.append(extras)
-        if(window.FelixCases?.href(key))item.story=node('a','pv-story',copy)
         const note=row.querySelector('.bay-note')
         if(note)copy.append(note)
       }else if(!body.textContent.trim()){
@@ -211,6 +223,16 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
         pane.classList.add('pv-image-only')
       }
       mediaStage(pane,photos)
+      if(!first)window.ProjectTools?.narrative(pane,copy,body,key,pid,pair)
+      if(!studio&&(first||pid==='notes')) {
+        const related=node('div','pv-related',copy)
+        related.dataset.forWork=key
+        if(!first&&sections.some(([pid])=>pid==='check')){
+          const a=text('a','pv-story','Try the comparison →','动手核对 →')
+          a.href=intro.hash+'/check'
+          related.append(a)
+        }
+      }
     }
     pages?.remove()
     originals?.remove()
@@ -226,7 +248,7 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
     // One hit area for the entire introduction, including the photo.
     head.setAttribute('aria-haspopup','dialog')
     demo?.setAttribute('aria-haspopup','dialog')
-    head.querySelector('.work-more').replaceChildren(text('span','','Overview','项目介绍'))
+    head.querySelector('.work-more').replaceChildren(text('span','','Project details','项目详情'))
     row.classList.add('has-view')
     const dialog=item.dialog=node('dialog','work-sheet',row)
     dialog.dataset.work=key
@@ -294,12 +316,8 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
       i.label.textContent=i.title.textContent.trim()
       i.labelMenu()
       if(i.share)i.share.title=str('Copy page link','复制本页链接')
-      i.head.setAttribute('aria-label',i.label.textContent+' · '+str('Overview','项目介绍'))
+      i.head.setAttribute('aria-label',i.label.textContent+' · '+str('Project details','项目详情'))
       i.demo?.setAttribute('aria-label',i.demo.textContent+' · '+i.label.textContent)
-      if(i.story){
-        i.story.href=window.FelixCases.href(i.key)
-        i.story.textContent=str('Read full case study ↗','阅读完整案例 ↗')
-      }
       i.row.querySelectorAll('figure[data-media]').forEach(f=>{
         const media=f.querySelector('img,video')
         const value=f.querySelector('.media-caption').textContent.trim()||str(f.dataset.shortEn||'Project image',f.dataset.shortZh||'项目图片')
@@ -308,9 +326,12 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
       })
       i.lang.textContent=str('中文','EN')
       i.lang.setAttribute('aria-label',str('Switch to Chinese','切换英文'))
-      const home=!from||list.contains(from.anchor)
-      i.close.querySelector('span').textContent=home?str('Back to work','返回作品选'):str('Close','关闭')
-      i.close.setAttribute('aria-label',home?str('Back to selected work','返回作品选'):str('Close project','关闭项目'))
+      const label=from?.place==='hero'?str('Back to home','返回首页'):
+        from?.place==='journal'?str('Back to journal','返回日记'):
+        from?.place==='replay'?str('Back to replay','返回回放'):str('Back to work','返回作品选')
+      i.close.querySelector('span').textContent=label
+      i.close.setAttribute('aria-label',label)
+      i.close.title=label
     }
     layout()
     if(shown)revealWithin(shown.item.bar,shown.button)
@@ -347,6 +368,7 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
     }
     if(placeholder.isConnected){
       lift.querySelector('.build-link').hidden=false
+      // Diagnostics belong to the full simulator, even if they were open on exit.
       placeholder.replaceWith(lift)
     }
     item.row.open=false
@@ -384,9 +406,18 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
     if(!dest||shown===dest)return
     if(studio){display(dest);return}
     if(!shown){
-      from={anchor,y:scrollY,hash:location.hash}
-      history.pushState({workView:true,y:scrollY,ref:from.hash,viaIntro:anchor===dest.item.head},'',dest.hash)
-    }else history.replaceState(history.state,'',dest.hash)
+      // Resolve origin before moving the live elevator into the dialog.
+      const place=anchor?.closest('.hero')?'hero':anchor?.closest('#journal')?'journal':
+        /^#(?:replays|parking-replay|parking-exit|lift-replay|lift-normal|lift-reset|finpulse-replay|finpulse-logging)$/.test(location.hash)?'replay':'work'
+      // A return to an already open entry must not run its share-link scroller.
+      if(place==='journal')history.replaceState({...history.state,journalAt:location.hash},'',location.href)
+      from={anchor,y:scrollY,hash:location.hash,place}
+      history.pushState({workView:true,y:scrollY,ref:from.hash,place,viaIntro:anchor===dest.item.head,
+        entryId:anchor?.closest('article')?.id},'',dest.hash)
+    }else {
+      const {workPosition,...state}=history.state||{}
+      history.replaceState(state,'',dest.hash)
+    }
     display(dest)
   }
   function restore(useOrigin=true){
@@ -402,7 +433,7 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
     history.replaceState(history.state,'',url)
     const align=()=>{
       if(token!==serial||shown)return
-      const target=origin?.anchor||item.head
+      const target=origin?.anchor?.isConnected?origin.anchor:item.head
       target.focus({preventScroll:true})
       if(origin)window.scrollTo({top:origin.y,behavior:'instant'})
       else item.head.scrollIntoView({block:'center',behavior:'instant'})
@@ -423,16 +454,31 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
     history.replaceState(null,'','#projects')
     restore()
   }
+  function reenter(dest,state){
+    const anchor=state.place==='hero'?lift?.querySelector('.build-link'):
+      state.place==='journal'?id(state.entryId)?.querySelector('.j-project'):
+      state.viaIntro?dest.item.head:dest.item.demo
+    return {anchor:anchor||dest.item.head,y:state.y,hash:state.ref,place:state.place}
+  }
   function reconcile(){
     const hash=location.hash
     const dest=route.get(hash)||(hash.startsWith('#build-')&&hash.includes('/')?route.get(hash.split('/')[0]):null)
     if(dest){
       if(shown===dest)return
       if(!shown&&history.state?.workView){
-        from={anchor:history.state.viaIntro?dest.item.head:(dest.item.demo||dest.item.head),y:history.state.y,hash:history.state.ref}
+        from=reenter(dest,history.state)
       }
       display(dest)
-    }else if(shown&&!/^#(?:replays|parking-replay|parking-exit|lift-replay|lift-normal|lift-reset|finpulse-replay|finpulse-logging)$/.test(hash)){
+      const position=history.state?.workPosition
+      if(position?.hash===hash){
+        dest.item.area.scrollTop=position.y
+        dest.panel.querySelector('.j-related')?.focus({preventScroll:true})
+      }
+    }else if(shown){
+      if(/^#(?:replays|parking-replay|parking-exit|lift-replay|lift-normal|lift-reset|finpulse-replay|finpulse-logging)$/.test(hash)){
+        if(from?.place==='replay'){dismiss();from=null}
+        return
+      }
       if(from&&hash===from.hash)restore()
       else {dismiss();from=null}
     }
@@ -443,9 +489,15 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
     if(shown&&link.matches('.j-related')){
       e.preventDefault()
       const fragment=link.hash
+      // If this is the article that opened the project, avoid stacking duplicates.
+      if(from?.place==='journal'&&history.state?.entryId===fragment.slice(1)){
+        exit()
+        return
+      }
+      history.replaceState({...history.state,workPosition:{hash:location.hash,y:shown.item.area.scrollTop}},'',location.href)
       dismiss()
       from=null
-      history.pushState(null,'',fragment)
+      history.pushState({journalFrom:location.hash},'',fragment)
       id('journal').locate?.()
       const article=id(fragment.slice(1))
       if(article){
@@ -453,6 +505,11 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
         article.focus({preventScroll:true})
         article.scrollIntoView({behavior:'instant',block:'start'})
       }
+      return
+    }
+    if(link.matches('.j-project')&&history.state?.journalFrom?.split('/')[0]===link.hash){
+      e.preventDefault()
+      history.back()
       return
     }
     if(!route.has(link.hash))return
@@ -469,7 +526,11 @@ window.setupWorkViews = function ({list,rows,layout,text,str,studio,models,selec
     if(shown===dest)display(dest)
     else go(dest,anchor)
   }
-  language.addEventListener('click',refresh)
+  language.addEventListener('click',()=>{
+    if(from?.place==='journal'&&shown&&history.state?.workView)from=reenter(shown,history.state)
+    refresh()
+  })
+  window.dispatchEvent(new Event('work-ready'))
   window.addEventListener('resize',()=>shown?.item.arrange())
   list.classList.add('work-index')
   refresh()

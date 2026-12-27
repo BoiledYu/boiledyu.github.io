@@ -17,16 +17,27 @@ function journalView(root,entries,preview=false){
    return btn
  }
  const formatter=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
- const rows=entries.map(entry=>({...entry,stamp:formatter.format(new Date(entry.publishedAt))}))
+ const rows=entries.filter(e=>preview||!e.hidden).map(entry=>({...entry,stamp:formatter.format(new Date(entry.publishedAt))}))
  const state=root.filters??={topic:'',month:'',q:'',limit:3}
  state.expanded??=new Set()
  state.selected??=new Map()
- const project=!preview&&document.querySelector('#yu-monitor [data-journal-entry]')
- const related=project&&rows.find(r=>r.id===project.dataset.journalEntry)
- if(project){
-   const links=project.closest('details').querySelector('.fp-links')
-   links.querySelector('.j-related')?.remove()
-   if(related)add(links,'a','j-related',t('读开发日记 ↓','Read the journal ↓')).href='#entry-'+related.id
+ const pulse=!preview&&document.querySelector('#ym-study')?.content.querySelector('[data-journal-entry]')?.dataset.journalEntry
+ // Entries written before the project selector keep their original links.
+ const forEntry=entry=>entry.projectId??(entry.id===root.dataset.parkingEntry?'parking':entry.id===pulse?'finpulse':null)
+ if(!preview){
+   const connect=()=>{
+     document.querySelectorAll('[data-for-work]').forEach(area=>{
+       area.querySelector('.j-related')?.remove()
+       const matches=rows.filter(row=>forEntry(row)===area.dataset.forWork)
+       if(!matches.length)return
+       const label=matches.length>1?t('阅读最新日记 ↓','Read latest entry ↓'):t('阅读工程日记 ↓','Read journal ↓')
+       const link=add(area,'a','pv-story j-related',label)
+       link.href='#entry-'+matches[0].id
+       link.title=pick(matches[0].title)
+     })
+   }
+   connect()
+   if(!document.querySelector('.work-index'))window.addEventListener('work-ready',connect,{once:true})
  }
  root.replaceChildren()
  const head=add(root,'div','j-head')
@@ -152,11 +163,15 @@ function journalView(root,entries,preview=false){
      }
      sync()
    }
-   if(related===row)add(actions,'a','j-project',t('查看 FinPulse ↑','Explore FinPulse ↑')).href='#finpulse'
    if(!preview&&window.FelixCases){
-     const projectId=related===row?'finpulse':root.dataset.parkingEntry===row.id?'parking':null
-     const page=FelixCases.href(projectId)
-     if(page)add(actions,'a','j-project j-case',t('读项目案例 ↗','Read case study ↗')).href=page
+     const key=forEntry(row),page=FelixCases.href(key)
+     if(page){
+       const title=document.getElementById('build-'+key)?.querySelector('h3')?.textContent.trim()
+       const label=t('项目详情','Project details')+(title?' · '+title:'')
+       const link=add(actions,'a','j-project',label)
+       link.href=page
+       link.setAttribute('aria-haspopup','dialog')
+     }
    }
    if(!row.media.length)return
    const gallery=add(grid,'div','j-gallery')
@@ -231,12 +246,16 @@ function journalView(root,entries,preview=false){
  let entries
  const draw=()=>{if(entries)journalView(root,entries)}
  document.getElementById('lang').addEventListener('click',draw)
- window.addEventListener('hashchange',()=>root.locate?.())
+ window.addEventListener('hashchange',()=>{
+   if(history.state?.journalAt!==location.hash)root.locate?.()
+ })
  async function load(){
    try{
      const r=await fetch('journal.json',{cache:'no-cache'})
      if(!r.ok)throw Error()
-     entries=await r.json()
+     entries=(await r.json()).filter(row=>!row.hidden)
+     if(location.hash.startsWith('#entry-')&&!entries.some(row=>location.hash==='#entry-'+row.id))
+       history.replaceState(null,'','#journal')
      draw()
      if(location.hash==='#journal')root.scrollIntoView({behavior:'instant'})
      else root.locate?.()

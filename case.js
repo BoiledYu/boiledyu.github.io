@@ -1,11 +1,8 @@
-// Independent URLs keep editorial copy in the HTML. Studio fields and image order
-// follow the current homepage. Only plain text and allowed public media paths leave the template.
+// Optional equipment in the standard project sheet. Copy and photographs come from Studio.
 ;(()=>{
-  const id=document.documentElement.dataset.case
+  const t=(en,zh)=>document.documentElement.lang==='zh'?zh:en
   const q=(s,root=document)=>root.querySelector(s)
   const qa=(s,root=document)=>[...root.querySelectorAll(s)]
-  let chinese=new URLSearchParams(location.search).get('lang')==='zh'
-  const t=(en,zh)=>chinese?zh:en
   const two=n=>String(n).padStart(2,'0')
   function make(tag,cls='',content){
     const e=document.createElement(tag)
@@ -20,116 +17,6 @@
     b.onclick=fn
     return b
   }
-  function local(file){
-    const u=new URL(file,location.href)
-    if(chinese)u.searchParams.set('lang','zh')
-    else u.searchParams.delete('lang')
-    return u.pathname+u.search+u.hash
-  }
-  const cnValue=el=>{
-    const escaped=el.dataset.z||''
-    const literal=make('textarea')
-    literal.innerHTML=escaped.replaceAll('<','&lt;')
-    return literal.value
-  }
-  const field=el=>{
-    if(!el)return ''
-    const cn=cnValue(el),en=el.textContent.trim()
-    return t(en||cn,cn||en)
-  }
-  const labels=qa('[data-cn],[data-z]').map(el=>({el,en:el.textContent,zh:el.dataset.cn||el.dataset.z}))
-  const heading=labels.find(({el})=>el.parentElement===q('#project-name'))
-  const sun=q('#sun')
-  for(let i=0;i<17;i++){
-    const a=Math.PI*i/16
-    sun.innerHTML+='<path d="M'+[28+9*Math.cos(a),34-9*Math.sin(a)]+'L'+[28+25*Math.cos(a),34-25*Math.sin(a)]+'"/>'
-  }
-  sun.innerHTML+='<path d="M2 39H54M16 34H40"/>'
-  let row,lookupFailed=false,gallery=[],selected=0,tab=0,note,rootTemplate,showPins=true
-  const evidence=q('#evidence')
-  const mode={frozen:true,gate:false,last:true,time:8,remoteAt:5,lift:1,divider:50}
-  function language(){
-    document.documentElement.lang=t('en','zh')
-    for(const {el,en,zh} of labels)el.textContent=t(en,zh)
-    // Let each short Chinese clause move as a unit on narrow screens.
-    if(chinese)for(const title of qa('.investigation h2 [data-cn],#build h2 [data-cn]')){
-      const clauses=title.textContent.split(/(?<=，)/)
-      if(clauses.length>1)title.replaceChildren(...clauses.map(text=>make('span','clause',text)))
-    }
-    q('.brand').setAttribute('aria-label',t('Felix Sun','孙泽宇'))
-    q('#lang').textContent=t('中文','EN')
-    q('#lang').setAttribute('aria-label',t('Switch to Chinese','切换到英文'))
-    q('#share').title=t('Copy case link','复制案例链接')
-    q('.section-nav').setAttribute('aria-label',t('Sections','页内导航'))
-    if(heading)q('#project-name').textContent=t(heading.en,heading.zh)
-    if(q('.missing-case'))q('.missing-case').textContent=t('This project is no longer listed.','该项目已从作品选中移除。')
-    if(row){
-      const title=field(q('summary h3',row))
-      const tech=field(q('summary .small',row))
-      if(title)q('#project-name').textContent=title
-      if(tech)q('#project-tech').textContent=tech
-      const role=field(q(':scope > .contribution',row))
-      q('.role').hidden=!role
-      q('#project-role').textContent=role
-    }
-    const title=q('#project-name').textContent.trim()
-    document.title=title+' — '+t('Felix Sun','孙泽宇')
-    if(id==='finpulse'&&title.includes(' · ')){
-      const [lead,...end]=title.split(' · ')
-      q('#project-name').replaceChildren(make('span','product',lead),make('small','',end.join(' · ')))
-    }
-    for(const a of qa('a[href]')){
-      if(a.origin!==location.origin||a.getAttribute('href').startsWith('#'))continue
-      a.href=local(a.href)
-    }
-    if(row||lookupFailed)renderEvidence()
-    if(note)renderNote()
-    experiment()
-    progress()
-  }
-  q('#lang').onclick=()=>{
-    chinese=!chinese
-    history.replaceState(null,'',local(location.href))
-    q('#share-message').replaceChildren()
-    language()
-  }
-  let copied
-  q('#share').onclick=async e=>{
-    if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
-    e.preventDefault()
-    const msg=q('#share-message')
-    const url=new URL(local(location.href),location.origin)
-    // A shared project link opens at the current section in the current language.
-    try{
-      await navigator.clipboard.writeText(url.href)
-      msg.textContent=t('Link copied','链接已复制')
-      clearTimeout(copied)
-      copied=setTimeout(()=>msg.replaceChildren(),1800)
-    }catch{window.prompt(t('Copy this project link','复制项目链接'),url.href)}
-  }
-  const sections=qa('.section-nav a')
-  function progress(){
-    const height=document.documentElement.scrollHeight-innerHeight
-    q('#progress').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,height)))+')'
-    let active=sections[0]
-    for(const sec of sections){
-      if(sec.hidden)continue
-      if(q(sec.hash)?.getBoundingClientRect().top<Math.min(150,innerHeight*.35))active=sec
-    }
-    if(scrollY>=height-3&&height>0)active=sections.filter(a=>!a.hidden).at(-1)
-    for(const sec of sections){
-      if(sec===active)sec.setAttribute('aria-current','location')
-      else sec.removeAttribute('aria-current')
-    }
-  }
-  let frame
-  function updateScroll(){
-    if(!frame)frame=requestAnimationFrame(()=>{frame=0;progress()})
-  }
-  addEventListener('scroll',updateScroll,{passive:true})
-  addEventListener('resize',updateScroll)
-  new ResizeObserver(updateScroll).observe(q('main'))
-
   // Callouts belong to the exact photograph. A new photo never inherits another image's labels.
   const pins={
     '473bf3c372f7be44dee9c05f058e2f6a83560b0e':[
@@ -153,136 +40,68 @@
       [74,80,'Demo data','模拟数据','The device panel identifies this v10 screenshot as a demo.','设备栏标明这张 v10 截图使用模拟数据。',90,72]
     ]
   }
-  const sourceTag=fig=>{
-    const kind=fig.dataset.sourceType
-    if(kind==='demo'||kind==='device')return [fig.dataset.version,kind==='demo'?t('Simulated data','模拟数据'):t('On device','实机截图')].filter(Boolean).join(' · ')
-    if(fig.dataset.media.includes('9d3bf3f4f74f'))return t('Original dashboard','仪表盘原图')
-    if(pins[fig.dataset.media.slice(14,-4)]&&id!=='finpulse')return t('Prototype','实物原型')
-    return t('Project image','项目图片')
+  function annotate(figure){
+    const photo=q('img',figure),spots=pins[figure.dataset.media.slice(14,-4)]
+    if(!photo||!spots)return
+    const frame=photo.closest('a').parentElement
+    frame.classList.add('pv-annotated')
+    const overlay=make('div','pv-points')
+    const label=make('div','pv-point-info')
+    label.setAttribute('aria-live','polite')
+    const toggle=button('','pv-pins-toggle',()=>{open=!open;refresh()})
+    let open=false,selected=0
+    const marks=spots.map(([x,y],i)=>{
+      const b=button('','pv-pin',()=>{selected=i;refresh()},two(i+1))
+      b.style.left=x+'%';b.style.top=y+'%'
+      overlay.append(b)
+      return b
+    })
+    frame.append(overlay)
+    const cap=q('figcaption',figure)
+    cap.hidden=false
+    cap.prepend(toggle)
+    cap.after(label)
+    function fit(){
+      const w=photo.clientWidth,h=photo.clientHeight
+      if(!w||!h||!photo.naturalWidth)return
+      const scale=Math.min(w/photo.naturalWidth,h/photo.naturalHeight)
+      overlay.style.width=photo.naturalWidth*scale+'px'
+      overlay.style.height=photo.naturalHeight*scale+'px'
+    }
+    function refresh(){
+      toggle.setAttribute('aria-pressed',String(open))
+      const name=open?t('Hide labels','隐藏标注'):t('Show labels','查看标注')
+      toggle.textContent=toggle.title=name
+      toggle.setAttribute('aria-label',name)
+      overlay.hidden=label.hidden=!open
+      marks.forEach((b,i)=>{
+        b.setAttribute('aria-pressed',String(selected===i))
+        b.title=t(spots[i][2],spots[i][3])
+        b.setAttribute('aria-label',two(i+1)+' · '+b.title)
+      })
+      const [,,en,zh,detail,explain]=spots[selected]
+      label.replaceChildren(make('b','',two(selected+1)+' / '+t(en,zh)),document.createTextNode(t(detail,explain)))
+      fit()
+    }
+    photo.addEventListener('load',fit)
+    if(window.ResizeObserver)new ResizeObserver(fit).observe(photo)
+    q('#lang').addEventListener('click',refresh)
+    refresh()
   }
-  function renderEvidence(){
-    evidence.replaceChildren()
-    if(!gallery.length){
-      const box=make('div','photo-placeholder')
-      if(lookupFailed){
-        box.append(make('p','',t('Images could not be loaded.','未能载入项目图片。')),button(t('Retry','重试'),'try-again',loadProjects))
-      }else{
-        const link=make('a','',t('View all current projects ↗','查看当前项目 ↗'))
-        link.href=local('index.html#projects');box.append(link)
-      }
-      evidence.append(box)
-      return
+  function attach(id,section){
+    if(!['lift','parking','finpulse'].includes(id))return
+    const mode={frozen:true,gate:false,last:true,time:8,remoteAt:5,lift:1,divider:50}
+    const rig=make('div','rig')
+    rig.dataset.case=id
+    const heading=make('div','rig-title'),panel=make('div','pv-test')
+    rig.append(heading,panel)
+    section.append(rig)
+    function update(){
+      const name=id==='lift'?t('Floor switches','楼层开关'):id==='parking'?t('Gate signal','闸门信号'):t('Chart comparison','曲线对照')
+      heading.replaceChildren(make('b','',name),make('span','',t('Web simulation','网页模拟')))
+      experiment()
     }
-    const entries=gallery.map(fig=>({
-      src:fig.dataset.media,tag:sourceTag(fig),
-      caption:field(q('.media-caption',fig))||q('img',fig).alt||q('#project-name').textContent
-    }))
-    const item=entries[selected]
-    const controls=make('div','figure-tools')
-    const count=make('span','',two(selected+1)+' / '+two(entries.length))
-    controls.append(make('b','figure-tag',item.tag),count)
-    function move(delta,focus){
-      selected=(selected+delta+entries.length)%entries.length
-      tab=0;renderEvidence()
-      if(focus)q('.'+focus,evidence)?.focus({preventScroll:true})
-    }
-    if(entries.length>1){
-      controls.append(button(t('Previous image','上一张'),'case-prev',()=>move(-1,'case-prev'),'←'),
-        button(t('Next image','下一张'),'case-next',()=>move(1,'case-next'),'→'))
-    }
-    const full=button(t('View original image','查看原图'),'view-full',enlarge,t('Zoom ↗','放大 ↗'))
-    controls.append(full)
-    const stage=make('div','plate-back')
-    const plate=make('div','plate')
-    const img=new Image()
-    const size=window.FelixMedia?.sourceFor(item.src)
-    plate.style.setProperty('--ratio',size?size[0]/size[1]:1.5)
-    img.alt=item.caption;img.fetchPriority='high'
-    const picture=make('a','case-pic')
-    picture.href=item.src;picture.target='_blank';picture.rel='noopener'
-    picture.setAttribute('aria-label',t('Enlarge image','放大图片')+' · '+item.caption)
-    picture.onclick=e=>{
-      if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!window.FelixMedia)return
-      e.preventDefault();enlarge(e)
-    }
-    function enlarge(event){
-      if(!window.FelixMedia)return window.open(item.src,'_blank','noopener')
-      const restore=event?.currentTarget===picture?'.case-pic':'.view-full'
-      FelixMedia.open({items:entries,index:selected,label:document.title.split(' — ')[0],trigger:img,onClose:i=>{
-        if(selected!==i){selected=i;tab=0;renderEvidence()}
-        q(restore,evidence)?.focus({preventScroll:true})
-      }})
-    }
-    picture.append(img)
-    plate.append(picture);stage.append(plate)
-    const caption=make('figcaption','case-caption')
-    caption.setAttribute('aria-live','polite')
-    const markers=pins[item.src.split('/').at(-1).replace(/\.jpg$/,'')]
-    const switcher=make('div','case-labels')
-    const active=[]
-    const legend=make('div','pin-note')
-    const overlay=make('div','callouts')
-    function explain(n){
-      tab=n
-      const pin=markers[n]
-      if(showPins)legend.replaceChildren(make('strong','',two(n+1)+' / '+t(pin[2],pin[3])),make('span','',t(pin[4],pin[5])))
-      else legend.textContent=item.caption
-      active.forEach((b,j)=>{
-        b.setAttribute('aria-pressed',String(n===j))
-        b.parentElement.classList.toggle('current',n===j)
-      })
-    }
-    if(markers){
-      plate.append(overlay)
-      const toggle=button('','pin-toggle',()=>{showPins=!showPins;refreshMarkers()})
-      caption.append(legend,toggle)
-      function refreshMarkers(){
-        overlay.hidden=!showPins
-        const label=showPins?t('Hide labels','隐藏标注'):t('Show labels','显示标注')
-        toggle.textContent=toggle.title=label
-        toggle.setAttribute('aria-label',label)
-        explain(tab)
-      }
-      markers.forEach((entry,i)=>{
-        const [x,y,,,,,left,top]=entry
-        const group=make('div','callout')
-        group.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M'+left+' '+top+' L'+x+' '+y+'"/><path d="M'+left+' '+top+' L'+x+' '+y+'"/></svg>'
-        const dot=make('i')
-        dot.style.left=x+'%';dot.style.top=y+'%'
-        const pin=button(two(i+1)+' · '+t(entry[2],entry[3]),'pin',()=>explain(i),two(i+1))
-        pin.style.left=left+'%';pin.style.top=top+'%'
-        group.append(dot,pin);overlay.append(group);active.push(pin)
-      })
-      refreshMarkers()
-    }else caption.append(make('span','',item.caption))
-    const failed=()=>{
-      stage.replaceChildren(button(t('Reload image ↻','重新加载原图 ↻'),'try-again',()=>renderEvidence()))
-      caption.textContent=item.caption
-    }
-    img.onload=()=>plate.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)
-    if(window.FelixMedia)FelixMedia.setImage(img,item.src,'(max-width: 810px) 93vw, min(51vw, 790px)',failed)
-    else{img.onerror=failed;img.src=item.src}
-    evidence.append(controls,stage,caption)
-    if(entries.length>1){
-      const selectedFig=gallery[selected]
-      gallery.forEach((fig,i)=>{
-        const figLabel=t(fig.dataset.shortEn,fig.dataset.shortZh)||entries[i].caption.split(' · ')[0]
-        const b=button(entries[i].tag+' · '+figLabel,'case-select',()=>{
-          if(selected!==i){move(i-selected);q('.case-select[aria-pressed=true]',evidence).focus({preventScroll:true})}
-        },entries.length>3?two(i+1):figLabel)
-        b.setAttribute('aria-pressed',String(fig===selectedFig))
-        switcher.append(b)
-      })
-      evidence.append(switcher)
-    }
-    evidence.onkeydown=e=>{
-      if(!['ArrowLeft','ArrowRight'].includes(e.key)||entries.length<2)return
-      e.preventDefault();move(e.key==='ArrowRight'?1:-1,'view-full')
-    }
-  }
-
   function experiment(){
-    const panel=q('#experiment')
     panel.replaceChildren()
     const visual=make('div','test-visual'),actions=make('div','test-actions'),result=make('p','test-result')
     result.setAttribute('aria-live','polite')
@@ -368,12 +187,12 @@
       }
       actions.append(...buttons);draw()
     }else{
-      const points=qa('.ym-plot svg circle[cx]',rootTemplate?.querySelector('#ym-study')?.content||document)
+      const points=qa('.ym-plot svg circle[cx]',document.querySelector('#ym-study')?.content||document)
         .map(p=>[Number(p.getAttribute('cx')),Number(p.getAttribute('cy'))]).sort((a,b)=>a[0]-b[0])
       const split=points.findIndex(([x],i)=>i>0&&x-points[i-1][0]>120)
       if(points.length!==12||split<1){
         const a=make('a','',t('Open chart replay ↗','打开曲线回放 ↗'))
-        a.href=local('index.html#finpulse-replay')
+        a.href='#finpulse-replay'
         panel.replaceChildren(a);return
       }
       const before=points[split-1],after=points[split]
@@ -414,99 +233,42 @@
       slider.oninput=draw;draw()
     }
   }
-
-  function renderNote(){
-    const area=q('#read')
-    const pick=pair=>t(pair[1]||pair[0],pair[0]||pair[1])
-    const link=make('a','journal-card')
-    link.href=local('index.html#entry-'+note.id)
-    const body=make('div')
-    const tag=make('div','case-kicker',t('Engineering journal','工程日记'))
-    const stamp=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Toronto'}).format(new Date(note.publishedAt)).replaceAll('-','.')
-    tag.append(make('small','',stamp))
-    const text=pick(note.body)
-    const start=text.split(/\n\s*\n/)[0]
-    const preview=Array.from(start).length>(chinese?120:250)?Array.from(start).slice(0,chinese?110:236).join('')+'…':start
-    body.append(tag,make('h2','',pick(note.title)),make('p','',preview),make('b','entry-link',t('Read the entry ↗','阅读日记 ↗')))
-    link.append(body)
-    const attachment=note.media.find(m=>/^project-media\/[a-f0-9]{40}\.jpg$/.test(m.path))
-    if(attachment){
-      const photo=new Image()
-      photo.alt=pick(attachment.caption)
-      photo.loading='lazy'
-      if(window.FelixMedia)FelixMedia.setImage(photo,attachment.path,'(max-width: 700px) 90vw, 36vw',()=>photo.remove())
-      else photo.src=attachment.path
-      link.append(photo)
-    }
-    area.replaceChildren(link);area.hidden=false
-    q('.jump-note').href=link.href
-    q('.jump-note').hidden=false
-    q('.to-journal').hidden=false
+    q('#lang').addEventListener('click',update)
+    update()
   }
-  const cancelled=new AbortController()
-  for(const kind of ['wheel','touchstart','pointerdown','keydown'])addEventListener(kind,()=>cancelled.abort(),{once:true,passive:true,signal:cancelled.signal})
-  async function loadProjects(){
-    lookupFailed=false
-    const entries=id==='lift'?null:fetch('journal.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
-    try{
-      const response=await fetch('index.html',{cache:'no-cache'})
-      if(!response.ok)throw Error('Homepage unavailable')
-      const inert=make('template')
-      inert.innerHTML=await response.text()
-      rootTemplate=inert.content
-      const rows=qa('#projects > details[data-project-id]',rootTemplate)
-      if(!rows.length)throw Error('Missing project data')
-      row=rows.find(r=>r.dataset.projectId===id)
-      if(!row){
-        q('.hero-case').hidden=true
-        q('.section-nav').hidden=true
-        q('#check').hidden=q('#build').hidden=true
-        q('#overview').insertBefore(make('p','missing-case',t('This project is no longer listed.','该项目已从作品选中移除。')),q('.hero-case'))
-        q('.next-case').hidden=true
-        document.documentElement.dataset.ready='removed'
-        cancelled.abort()
+  // Ordinary blank lines separate sections. Incomplete or free-form text also works.
+  function narrative(pane,copy,body,key,kind,pair){
+    if(!['lift','parking','finpulse'].includes(key)||!['check','design'].includes(kind)||!body)return
+    const [en,zh]=pair(body)
+    const content=make('div','pv-narrative')
+    body.replaceWith(content)
+    const check=kind==='check'
+    const standalone=pane.classList.contains('pv-reading')
+    pane.classList.add(check?'pv-check':'pv-design')
+    if(check){
+      if(standalone)pane.classList.remove('pv-reading')
+      attach(key,standalone?pane:copy)
+    }
+    function draw(){
+      const parts=t(en,zh).trim().split(/\n\s*\n/).filter(Boolean)
+      content.replaceChildren()
+      if(!parts.length)return
+      if(parts.length>1)content.append(make('h4','',parts.shift()))
+      if(check){
+        for(const p of parts)content.append(make('p','',p))
         return
       }
-      q('.path-number').textContent=two(rows.indexOf(row)+1)
-      for(const a of qa('[data-switch]')){
-        const pos=rows.findIndex(r=>r.dataset.projectId===a.dataset.switch)
-        a.hidden=pos<0
-        if(pos>=0)q('small',a).textContent=two(pos+1)
+      const steps=make('ol','pv-steps')
+      for(const part of parts){
+        const step=make('li'),lines=part.split('\n')
+        if(lines.length>1)step.append(make('b','',lines.shift()))
+        step.append(make('p','',lines.join('\n')))
+        steps.append(step)
       }
-      const next=q('.next-case')
-      if(qa('[data-switch]').some(a=>a.hidden&&a.pathname===next.pathname))next.hidden=true
-      gallery=qa('figure[data-media]',row).filter(f=>q('img',f)&&/^project-media\/[a-f0-9]{40}\.jpg$/.test(f.dataset.media))
-      if(id==='finpulse'){
-        const source=q('.project-link',row)?.getAttribute('href')
-        const link=q('.case-refs a[href^="https://github.com/"][href$="finpulse-monitor"]')
-        if(link){
-          if(/^https:\/\/github\.com\/BoiledYu\/[\w.-]+\/?$/i.test(source))link.href=source
-          else link.remove()
-        }
-      }
-    }catch{
-      lookupFailed=true
+      content.append(steps)
     }
-    language()
-    if(entries){
-      const key=id==='parking'?rootTemplate?.querySelector('#journal')?.dataset.parkingEntry:
-        rootTemplate?.querySelector('#ym-study')?.content.querySelector('[data-journal-entry]')?.dataset.journalEntry
-      const rows=await entries
-      if(Array.isArray(rows))note=key&&rows.find(r=>r.id===key)
-      if(note)renderNote()
-    }
-    const hash=location.hash
-    // The native fragment jump can happen before the journal exists or before
-    // translated headings and the gallery have their final height.
-    if(['#check','#build','#read'].includes(hash)&&!cancelled.signal.aborted&&!q(hash).hidden){
-      await document.fonts?.ready
-      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
-      if(!cancelled.signal.aborted&&location.hash===hash)q(hash).scrollIntoView({behavior:'instant'})
-    }
-    cancelled.abort()
-    document.documentElement.dataset.ready=lookupFailed?'fallback':'yes'
-    updateScroll()
+    q('#lang').addEventListener('click',draw)
+    draw()
   }
-  language()
-  loadProjects()
+  window.ProjectTools={narrative,annotate}
 })()

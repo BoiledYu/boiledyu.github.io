@@ -17,8 +17,9 @@ html.viewing-work { overflow:hidden; scrollbar-gutter:stable; scroll-behavior:au
 #projects .has-view .work-more::after {
   width:auto; height:auto; background:none; content:"→"; transform:none; font:21px/1 Arial,sans-serif
 }
-#projects.work-index .work-launch::after {
-  content:""; width:0; height:0; border-block:6px solid transparent; border-left:9px solid currentColor
+#projects.work-index .work-launch::after,.pv-try::after {
+  content:"";width:18px;height:18px;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M4 3l6 17 3-7 7-3L4 3zm9 10 7 7'/%3E%3C/svg%3E") center/contain no-repeat
 }
 #projects.work-index details.has-view[open]>summary .work-more { background:transparent; color:var(--ink) }
 #projects .work-sheet:not([open]) { display:none }
@@ -290,3 +291,47 @@ html.viewing-work { overflow:hidden; scrollbar-gutter:stable; scroll-behavior:au
   #projects .pv-tabs { gap:14px }
   #projects .work-sheet .pv-tab { min-width:0; font-size:13px }
 }
+
+/* The hero is a short hands-on preview. Engineering controls live inside the sheet. */
+.hero #lab :is(#mode,.replay-link,.panel) { display:none!important }
+.hero #lab figcaption { justify-content:flex-end }
+.hero #lab .build-link { display:inline-flex;align-items:center;min-height:44px }
+#projects details[hidden],#projects.work-index details[hidden] { display:none!important }
+.work-empty { padding-block:38px;font:18px/1.6 Arial,sans-serif }
+.pv-actions { display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:24px }
+#projects .pv-actions .pv-try,#projects .pv-actions .replay-link { display:inline-flex;justify-content:center;align-items:center;gap:12px;min-height:44px;border:1px solid var(--pv-action);padding:9px 16px;font:700 15px/1.25 Arial,"Microsoft YaHei",sans-serif;letter-spacing:0;text-transform:none }
+#projects .pv-actions .pv-try { color:var(--pv-on); background:var(--pv-action) }
+#projects .pv-actions .replay-link { color:var(--pv-action);background:transparent }
+#projects .pv-actions :is(.pv-try,.replay-link):hover {background:var(--acid);color:#111;border-color:var(--acid)}
+#projects .pv-copy .pv-actions .pv-story {margin:0 0 0 6px}
+#projects .pv-related:empty,.pv-actions:empty {display:none}
+#projects .pv-related {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+#projects .pv-copy .pv-related .pv-story {margin:0;font-size:15px}
+body:has(#projects > details[hidden][data-project=lift]) .hero {grid-template-columns:1fr;min-height:auto}
+body:has(#projects > details[hidden][data-project=lift]) :is(.hero #lab,.hero .strip) {display:none!important}
+body:has(#projects > details[hidden][data-project=lift]) .hero .copy {padding-block:clamp(28px,4vw,60px);min-height:0}
+@media(max-width:680px){
+ .pv-actions {gap:8px;margin-top:16px}
+ #projects .pv-actions .pv-try,#projects .pv-actions .replay-link {padding:9px 11px;gap:7px;font-size:14px}
+ #projects .pv-copy .pv-actions .pv-story {margin:0 10px 0 0}
+ #projects .pv-related {margin-top:4px}
+}
+@media(max-width:390px){
+ #projects .pv-actions .pv-try,#projects .pv-actions .replay-link {padding:8px 9px;gap:5px;font-size:13px}
+}
+
+#projects .pv-line:has([data-grid]:not([data-grid=""])) { min-height:0;height:auto }
+#projects .pv-tabs[data-grid]:not([data-grid=""]) {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:100%;
+  padding-inline:6px; background:linear-gradient(var(--pv-rule),var(--pv-rule)) 50% 50%/100% 1px no-repeat
+}
+#projects .pv-tabs[data-grid]:not([data-grid=""]) .pv-tab {
+  grid-column:span 2; min-width:0;min-height:44px;height:auto;justify-content:center;
+  padding:6px 4px; max-width:none; width:100%;font-size:clamp(12px,3.5vw,14px)
+}
+#projects .pv-tabs[data-grid="4"] .pv-tab:nth-child(n),#projects .pv-tabs[data-grid="5"] .pv-tab:nth-child(n+4) { grid-column:span 3 }
+#projects .pv-tabs[data-grid]:not([data-grid=""]) .pv-tab[aria-selected=true] { background:color-mix(in srgb,var(--pv-action) 9%,transparent) }
+
+
+#projects #lot .replay-link[aria-disabled=true] { cursor:wait;background:transparent;color:inherit;border:1px solid currentColor }
+#projects #lot .replay-link[aria-disabled=true]::before { display:none }
