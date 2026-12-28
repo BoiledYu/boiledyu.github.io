@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Journal — Felix Sun</title>
+<meta name="description" content="Felix Sun’s engineering notes, project reflections, debugging logs, and Linux study notes.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-08.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boiledyu.github.io/journal.html">
+<meta property="og:title" content="Engineering Journal — Felix Sun">
+<meta property="og:description" content="Project debugging logs, engineering reflections, and Linux study notes.">
+<meta property="og:image" content="https://boiledyu.github.io/felix-sun-08.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--paper:#f5f4ef;--ink:#101010;--rule:#101010;--quiet:#454545;--blue:#193bf1;--acid:#edff38}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,'Microsoft YaHei',sans-serif}
+body:after{content:'';pointer-events:none;position:fixed;inset:0;opacity:.055;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.9' d='M0 0h160v160H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+header,main,footer{width:min(100%,1800px);margin:auto}
+header,nav,.brand,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:0 3.5%;font:bold 14px Arial,sans-serif;text-transform:uppercase;letter-spacing:-.03em}
+header{height:70px;border-bottom:3px solid}nav{gap:32px}
+.brand{font:900 22px 'Arial Black',Arial,sans-serif;letter-spacing:-1.5px;gap:9px}
+.brand svg{width:37px;stroke-width:3}
+a,button{color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;font:inherit;padding:0}
+nav a[aria-current]{border-bottom:3px solid var(--blue)}
+#lang{padding-left:18px;border-left:1px solid}
+a:hover,button:hover{color:var(--blue)}
+footer{padding:26px 3.5%;border-top:3px solid;flex-wrap:wrap;gap:12px}
+html[lang=zh] .brand{letter-spacing:0}
+.brand .yu-mark{display:none}html[lang=zh] .brand #sun{display:none}html[lang=zh] .brand .yu-mark{display:block;stroke-width:0}html[lang=zh] .brand .yu-mark path:last-child{stroke-width:2}
+@media(max-width:760px){header{height:60px}.brand{font-size:0;gap:0}nav{gap:16px;font-size:12px}footer{font-size:12px}}
+@media(max-width:600px){body>header nav{gap:clamp(7px,2.6vw,16px);font-size:clamp(10px,3vw,12px)}body>header #lang{padding-left:8px}}
+</style>
+<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="journal.css">
+<link rel="preload" as="style" href="theme.css" id="theme-sheet"><script src="theme.js"></script>
+<a class="skip-main" href="#main" data-z="跳至主要内容">Skip to content</a>
+<header><a class="brand" href="index.html" aria-label="Felix Sun"><svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" id="sun"></svg><svg class="yu-mark" aria-hidden="true" viewBox="0 0 56 44" fill="currentColor" stroke="none"><path d="M2 22Q17 0 39 18L53 8V36L39 26Q17 44 2 22Z"/><circle cx="15" cy="20" r="2.8" fill="#f5f4ef"/><path d="M23 13Q31 22 23 31" stroke="#f5f4ef" stroke-width="2" fill="none"/></svg><span data-z="孙泽宇">Felix Sun</span></a><nav><a href="index.html#projects" data-z="作品">Work</a><a href="journal.html" aria-current="page" data-z="日记">Journal</a><a href="about.html" data-z="关于">About</a><a href="contact.html" data-z="联系">Contact</a><button id="lang">中文</button></nav></header>
+<main id="main" tabindex="-1">
+<section id="journal" data-journal-page="true" data-parking-entry="87a50600daf3430fa76e6dee0f46b3b4" data-finpulse-entry="9af86a248d9045c3bc78b9c2380dd25d" aria-label="Engineering Journal" data-z-aria="工程日记"></section>
+</main>
+<footer><a href="index.html" data-z="← 返回首页">← Home</a><a href="#" data-z="返回顶部 ↑">Back to top ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+for(let i=0;i<17;i++){let r=Math.PI*i/16;$('sun').innerHTML+='<path d="M'+[28+9*Math.cos(r),34-9*Math.sin(r)]+' L'+[28+25*Math.cos(r),34-25*Math.sin(r)]+'"/>'}
+$('sun').innerHTML+='<path d="M2 39H54 M16 34H40"/>'
+let zh=new URLSearchParams(location.search).get('lang')==='zh'
+function applyLang(){
+ document.documentElement.lang=zh?'zh':'en'
+ document.querySelector('.brand').setAttribute('aria-label',zh?'孙泽宇':'Felix Sun')
+ document.title=zh?'工程日记 — 孙泽宇':'Engineering Journal — Felix Sun'
+ document.querySelectorAll('[data-z]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=zh?e.dataset.z:e.dataset.en})
+ document.querySelectorAll('[data-z-aria]').forEach(e=>{if(!e.dataset.enAria)e.dataset.enAria=e.getAttribute('aria-label')||'';e.setAttribute('aria-label',zh?e.dataset.zAria:e.dataset.enAria)})
+ $('lang').textContent=zh?'EN':'中文'
+ document.querySelectorAll('header a,footer a').forEach(a=>{
+  const raw=a.dataset.path??=a.getAttribute('href')
+  if(!raw||raw.startsWith('#'))return
+  const [file,hash]=raw.split('#')
+  a.href=file+(zh?'?lang=zh':'')+(hash?'#'+hash:'')
+ })
+}
+applyLang()
+$('lang').onclick=()=>{
+ zh=!zh
+ applyLang()
+ const u=new URL(location.href)
+ if(zh)u.searchParams.set('lang','zh')
+ else u.searchParams.delete('lang')
+ history.replaceState(history.state,'',u)
+}
+</script>
+<script defer src="thumbs.js"></script>
+<script defer src="viewer.js"></script>
+<script defer src="journal.js?v=topics20261228"></script>
+<style>html[lang=zh] :is(.yu-mark,.fish-key){touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:pointer}html[lang=zh] .holding-fish{background:linear-gradient(currentColor,currentColor) left bottom/100% 3px no-repeat;animation:fishhold .9s linear}@keyframes fishhold{from{background-size:0 3px}}</style><script>(()=>{let timer,key,id,x,y;const target=e=>document.documentElement.lang==='zh'?e.target.closest('.fish-key,.yu-mark'):null;function cancel(){clearTimeout(timer);key?.classList.remove('holding-fish');key=null}document.addEventListener('pointerdown',e=>{cancel();if(!e.isPrimary||e.button!==0||!(key=target(e)))return;id=e.pointerId;x=e.clientX;y=e.clientY;key.classList.add('holding-fish');timer=setTimeout(()=>{if(key?.isConnected&&document.documentElement.lang==='zh')location.assign('/admin/');cancel()},900)});document.addEventListener('pointermove',e=>{if(key&&e.pointerId===id&&Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});for(const event of ['pointerup','pointercancel','pagehide'])window.addEventListener(event,cancel,true);window.addEventListener('blur',cancel);window.addEventListener('scroll',cancel);for(const event of ['contextmenu','dragstart'])document.addEventListener(event,e=>{if(target(e))e.preventDefault()})})()</script>
+<script defer crossorigin="anonymous" referrerpolicy="no-referrer" src="https://boiledyu-studio.boiledyu.workers.dev/visit.js?v=journal"></script>
+</html>

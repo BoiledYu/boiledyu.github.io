@@ -345,35 +345,52 @@ body > header:not(:has(#theme-toggle))::after { content:""; flex:0 0 var(--switc
   [data-theme=light] #yu-monitor .ym-more { border-color:var(--rule) }
 
   /* Journal. Warm category labels and a blue timeline on the reading surface. */
-  [data-theme=light] #journal { --jpaper:var(--paper); --jblue:var(--blue); --jlime:var(--acid); color:var(--ink) }
+  [data-theme=light] #journal { --jpaper:var(--paper); --jblue:var(--blue); --jlime:var(--acid); --jcard:var(--card-day); --jrule:var(--edge-day); --jmuted:var(--quiet); color:var(--ink) }
   [data-theme=light] #journal .j-head {
     --mesh:#daebff12;
     background:var(--grid),linear-gradient(108deg,#143c9a,#1c57cb 77%,#1948ae);
     color:white; border-color:var(--navy)
   }
-  [data-theme=light] #journal :is(.j-bar,.j-entry,.j-body,.j-entry + .j-entry time),
-  [data-theme=light] #journal .j-entry + .j-entry .j-body::after { border-color:var(--rule) }
+  [data-theme=light] #journal :is(.j-bar,.j-crumb,.j-topic-bar,.j-stream-foot,.j-swiss-grid,.j-rail-stats) { border-color:var(--rule) }
+  [data-theme=light] #journal .j-tl-head { border-color:var(--navy) }
+  [data-theme=light] #journal .j-feat-card { background:var(--card-day); border-color:var(--edge-day); box-shadow:3px 3px 0 #102a6312 }
+  [data-theme=light] #journal .j-feat-card:hover { border-color:var(--blue); background:#fff }
+  [data-theme=light] #journal .j-feat-thumb { border-color:var(--rule); background:var(--field) }
+  [data-theme=light] #journal .j-topic-pill { background:var(--card-day); border-color:var(--edge-day); border-left-color:var(--blue); box-shadow:2px 2px 0 #102a630f }
+  [data-theme=light] #journal .j-topic-pill:hover { border-color:var(--navy); background:#fff }
+  [data-theme=light] #journal .j-hover-plate { background:var(--card-day); border-color:var(--navy); box-shadow:6px 6px 0 #071a3c2e }
+  [data-theme=light] #journal .j-hover-plate-cap { background:var(--navy); color:var(--acid) }
+  [data-theme=light] #journal .j-index-link:hover,
+  [data-theme=light] #journal a.j-series-row:hover { background:var(--blue-wash) }
   [data-theme=light] #journal :is(.j-bar button,.j-tools select,.j-tools input) {
     color:var(--body-ink); background:var(--card-day); border-color:var(--edge-day)
   }
   [data-theme=light] #journal .j-tools input::placeholder { color:var(--quiet) }
   [data-theme=light] #journal .j-bar button[aria-pressed=true],
-  [data-theme=light] #journal :is(.j-end button,.j-read,.j-retry) {
+  [data-theme=light] #journal .j-sort-toggle button[aria-pressed=true],
+  [data-theme=light] #journal :is(.j-end button,.j-all-link,.j-project,.j-retry,.j-series-stream) {
     background:var(--navy); color:white; border-color:var(--navy)
   }
-  [data-theme=light] #journal .j-bar button[aria-pressed=true] { color:var(--acid) }
-  [data-theme=light] #journal .j-read[aria-expanded=true] { color:var(--blue); background:var(--blue-wash); border-color:var(--blue) }
-  [data-theme=light] #journal :is(.j-bar button,.j-end button,.j-read,.j-retry):hover {
+  [data-theme=light] #journal .j-bar button[aria-pressed=true],
+  [data-theme=light] #journal .j-sort-toggle button[aria-pressed=true] { color:var(--acid) }
+  [data-theme=light] #journal :is(.j-bar button,.j-end button,.j-all-link,.j-project,.j-retry,.j-copy-link,.j-series-stream):hover {
     background:var(--acid); color:var(--navy); border-color:var(--navy)
   }
-  [data-theme=light] #journal :is(time span,.j-meta small,.j-caption) { color:var(--quiet) }
-  [data-theme=light] #journal :is(.j-body,time)::before { border-color:var(--navy) }
-  [data-theme=light] #journal .j-meta span { color:#663c0d; border-color:#b67729; background:#ffe4aa }
-  [data-theme=light] #journal .j-copy p { color:var(--body-ink) }
-  [data-theme=light] #journal .j-note { background:#eaf1ff; padding-block:12px; padding-right:16px }
+  [data-theme=light] #journal .j-pin { background:var(--navy); color:var(--acid); border-color:var(--navy) }
+  [data-theme=light] #journal .j-cat { color:#663c0d; border-color:#b67729; background:#ffe4aa }
+  [data-theme=light] #journal :is(.j-topic-chip,.j-topic-tag) { color:var(--blue); border-color:#9bb9df; background:#eaf1ff }
+  [data-theme=light] #journal a.j-topic-tag:hover { background:var(--blue); color:#fff; border-color:var(--blue) }
+  [data-theme=light] #journal :is(.j-step,.j-stream-num) { background:var(--navy); color:var(--acid); border-color:var(--navy) }
+  [data-theme=light] #journal :is(.j-stream-card,.j-series-box,.j-toc-chip) { background:var(--card-day); border-color:var(--edge-day) }
+  [data-theme=light] #journal .j-series-box { border-left-color:var(--blue) }
+  [data-theme=light] #journal .j-series-item.is-current .j-series-row { background:#eaf1ff }
+  [data-theme=light] #journal .j-toc-chip:hover { border-color:var(--blue); background:var(--blue-wash) }
+  [data-theme=light] #journal .j-article-body p { color:var(--body-ink) }
+  [data-theme=light] #journal .j-note { background:#eaf1ff; border-left-color:var(--blue) }
   [data-theme=light] #journal .j-main { border-color:var(--navy); background:var(--field) }
   [data-theme=light] #journal .j-main span { background:var(--navy) }
-  [data-theme=light] #journal .j-meta a:hover { text-decoration:underline; text-underline-offset:4px }
+  [data-theme=light] #journal .j-pager a { background:var(--card-day); border-color:var(--edge-day) }
+  [data-theme=light] #journal .j-pager a:hover { border-color:var(--blue); background:var(--blue-wash) }
   [data-theme=light] #journal .j-strip button:hover { border-color:var(--blue) }
 
   /* Both the scenario picker and the signal player load their layout on demand. */
@@ -659,25 +676,57 @@ body > header:not(:has(#theme-toggle))::after { content:""; flex:0 0 var(--switc
   [data-theme=dark] #yu-monitor .ym-plot p { color:var(--quiet) }
 
   /* Journal timeline and related entries. */
-  [data-theme=dark] #journal { --jpaper:var(--paper); --jblue:var(--blue); --jlime:var(--amber); color:var(--ink) }
+  [data-theme=dark] #journal { --jpaper:var(--paper); --jblue:var(--blue); --jlime:var(--amber); --jcard:var(--field); --jrule:var(--line-night); --jmuted:var(--muted); color:var(--ink) }
   [data-theme=dark] #journal .j-head,
   [data-theme=dark] #read { background:var(--grid),linear-gradient(110deg,var(--panel-base),#37332e); color:var(--ink); border-color:var(--line-night) }
-  [data-theme=dark] #journal :is(.j-bar,.j-entry,.j-body,.j-entry + .j-entry time),
-  [data-theme=dark] #journal .j-entry + .j-entry .j-body::after { border-color:var(--line-night) }
-  [data-theme=dark] #journal :is(.j-bar button,.j-tools select,.j-tools input,.j-end button,.j-read,.j-retry) {
-    color:var(--ink); background:var(--field); border-color:var(--edge)
+  [data-theme=dark] #journal :is(.j-bar,.j-crumb,.j-topic-bar,.j-stream-foot,.j-swiss-grid,.j-rail-stats) { border-color:var(--line-night) }
+  [data-theme=dark] #journal .j-tl-head { border-color:var(--edge) }
+  [data-theme=dark] #journal .j-feat-card { background:var(--panel-base); border-color:var(--panel-line); box-shadow:3px 3px 0 #00000055 }
+  [data-theme=dark] #journal .j-feat-card:hover { border-color:var(--amber); background:var(--raised) }
+  [data-theme=dark] #journal .j-feat-thumb { border-color:var(--line-night); background:var(--carbon) }
+  [data-theme=dark] #journal .j-topic-pill { background:var(--panel-base); border-color:var(--panel-line); border-left-color:var(--amber) }
+  [data-theme=dark] #journal .j-topic-pill:hover { border-color:var(--amber); background:var(--raised) }
+  [data-theme=dark] #journal .j-hover-plate { background:var(--panel-base); border-color:var(--amber); box-shadow:6px 6px 0 #00000088 }
+  [data-theme=dark] #journal .j-hover-plate-cap { background:var(--carbon); color:var(--amber) }
+  [data-theme=dark] #journal .j-sec-kicker,
+  [data-theme=dark] #journal .j-tl-year,
+  [data-theme=dark] #journal .j-year-divider b,
+  [data-theme=dark] #journal .j-star,
+  [data-theme=dark] #journal .j-feat-cta span,
+  [data-theme=dark] #journal .j-topic-kicker,
+  [data-theme=dark] #journal .j-topic-pill:hover .j-topic-count,
+  [data-theme=dark] #journal .j-index-link:hover .j-index-title b,
+  [data-theme=dark] #journal .j-index-link:hover .j-index-arrow,
+  [data-theme=dark] #journal .j-crumb-topic,
+  [data-theme=dark] #journal .j-stream-perm,
+  [data-theme=dark] #journal .j-toc-chip b,
+  [data-theme=dark] #journal .j-series-num,
+  [data-theme=dark] #journal .j-series-item.is-current em { color:var(--amber) }
+  [data-theme=dark] #journal .j-index-link:hover,
+  [data-theme=dark] #journal a.j-series-row:hover { background:var(--field) }
+  [data-theme=dark] #journal :is(.j-bar button,.j-tools select,.j-tools input,.j-end button,.j-all-link,.j-project,.j-retry,.j-series-stream,.j-sort-toggle button) {
+    color:var(--ink); background:var(--raised); border-color:var(--edge)
   }
   [data-theme=dark] #journal .j-tools input::placeholder { color:var(--muted) }
   [data-theme=dark] #journal .j-bar button[aria-pressed=true],
-  [data-theme=dark] #journal .j-read[aria-expanded=true] { color:var(--carbon); background:var(--acid); border-color:var(--acid) }
-  [data-theme=dark] #journal :is(.j-bar button,.j-end button,.j-read,.j-retry):hover {
+  [data-theme=dark] #journal .j-sort-toggle button[aria-pressed=true],
+  [data-theme=dark] #journal .j-pin,
+  [data-theme=dark] #journal :is(.j-step,.j-stream-num) { color:var(--carbon); background:var(--amber); border-color:var(--amber) }
+  [data-theme=dark] #journal .j-cat { color:var(--ink); background:var(--raised); border-color:var(--panel-line) }
+  [data-theme=dark] #journal :is(.j-topic-chip,.j-topic-tag) { color:var(--amber); background:#2a251c; border-color:#695331 }
+  [data-theme=dark] #journal a.j-topic-tag:hover { background:var(--amber); color:var(--carbon); border-color:var(--amber) }
+  [data-theme=dark] #journal :is(.j-stream-card,.j-series-box,.j-toc-chip) { background:var(--panel-base); border-color:var(--panel-line) }
+  [data-theme=dark] #journal .j-series-box { border-left-color:var(--amber) }
+  [data-theme=dark] #journal .j-series-item.is-current .j-series-row { background:#2a251c }
+  [data-theme=dark] #journal .j-toc-chip:hover { border-color:var(--amber); background:var(--raised) }
+  [data-theme=dark] #journal :is(.j-bar button,.j-end button,.j-all-link,.j-project,.j-retry,.j-copy-link,.j-series-stream):hover {
     color:var(--carbon); background:var(--ink); border-color:var(--ink)
   }
-  [data-theme=dark] #journal :is(time span,.j-meta small,.j-caption) { color:var(--muted) }
-  [data-theme=dark] #journal .j-meta span { color:var(--carbon); border-color:var(--acid) }
+  [data-theme=dark] #journal .j-note { background:#2a251c; border-left-color:var(--amber) }
   [data-theme=dark] #journal .j-main { border-color:var(--line-night); background:var(--carbon) }
   [data-theme=dark] #journal .j-main span { background:var(--carbon) }
-  [data-theme=dark] #journal :is(.j-body,time)::before { border-color:var(--carbon) }
+  [data-theme=dark] #journal .j-pager a { background:var(--field); border-color:var(--line-night) }
+  [data-theme=dark] #journal .j-pager a:hover { border-color:var(--amber); background:var(--raised) }
 
   /* Case studies. Keep the thin dark outlines on pins and labels over real photos. */
   [data-theme=dark] .case-path { border-color:var(--line-night) }
